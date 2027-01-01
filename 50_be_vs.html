@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>조은쌤퀴즈 - 실전 혼합 50문제 (be동사 vs 일반동사 + 의문사)</title>
+  <!-- Pretendard & Noto Sans KR 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-top: #0b1e4d;
+      --bg-mid: #143687;
+      --bg-bot: #06102b;
+      --accent: #2563eb;
+      --accent-soft: #60a5fa;
+      --spot-color: rgba(56, 189, 248, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: #090d16;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* ================= 메인 래퍼 & 16:9 와이드 스테이지 ================= */
+    .app-container {
+      width: 100%;
+      max-width: 1360px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: padding 0.3s ease;
+    }
+
+    .stage-16-9 {
+      position: relative;
+      width: min(96vw, calc(76vh * 16 / 9), 1240px);
+      aspect-ratio: 16 / 9;
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.65s ease, width 0.3s ease, border-radius 0.3s ease;
+    }
+
+    /* 모바일 세로 화면 대응 */
+    @media (max-width: 768px) {
+      .app-container {
+        padding: 8px;
+        gap: 8px;
+      }
+      .stage-16-9 {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 540px;
+        border-radius: 20px;
+      }
+    }
+
+    /* ================= 녹화용 깔끔모드 ================= */
+    body.clean-mode {
+      background: #000000;
+      justify-content: center;
+    }
+    body.clean-mode .app-container {
+      padding: 0;
+      max-width: none;
+      gap: 0;
+    }
+    body.clean-mode .controls-dock {
+      display: none !important;
+    }
+    body.clean-mode .stage-16-9 {
+      width: min(100vw, calc(100vh * 16 / 9));
+      max-height: 100vh;
+      aspect-ratio: 16 / 9;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .exit-clean-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      opacity: 0.35;
+      transition: opacity 0.2s;
+    }
+    .exit-clean-btn:hover { opacity: 1; }
+    body.clean-mode .exit-clean-btn { display: inline-flex; }
+
+    /* ================= 스테이지 배경 데코 (깔끔한 캔바 스타일) ================= */
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      background: var(--spot-color);
+      transition: background 0.65s ease;
+    }
+    .orb-1 { width: 42%; height: 65%; top: -20%; left: -10%; }
+    .orb-2 { width: 38%; height: 60%; bottom: -22%; right: -8%; }
+
+    .bg-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+    }
+    .ring-1 { width: 320px; height: 320px; top: -110px; right: 6%; }
+    .ring-2 { width: 220px; height: 220px; bottom: -80px; left: 4%; }
+
+    /* 폭발 화면 흔들림 & 스타버스트 */
+    .stage-16-9.screen-shake {
+      animation: stageShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes stageShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-7px, -4px); }
+      30% { transform: translate(7px, 4px); }
+      45% { transform: translate(-5px, 3px); }
+      60% { transform: translate(5px, -3px); }
+      75% { transform: translate(-3px, 2px); }
+    }
+
+    .boom-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+    .boom-overlay.active {
+      animation: boomFlash 0.55s ease-out forwards;
+    }
+    .boom-starburst {
+      font-size: 96px;
+      filter: drop-shadow(0 0 28px rgba(251, 146, 60, 0.95));
+      transform: scale(0.4);
+    }
+    .boom-overlay.active .boom-starburst {
+      animation: starPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes boomFlash {
+      0% { opacity: 1; background: radial-gradient(circle, rgba(255, 237, 213, 0.65) 0%, rgba(249, 115, 22, 0.25) 45%, rgba(0, 0, 0, 0) 80%); }
+      100% { opacity: 0; background: transparent; }
+    }
+    @keyframes starPop {
+      0% { transform: scale(0.35) rotate(-18deg); opacity: 1; }
+      45% { transform: scale(1.35) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1.75) rotate(18deg); opacity: 0; }
+    }
+
+    /* ================= 폭탄 타이머 바 ================= */
+    .fuse-track {
+      position: relative;
+      flex: 1;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 2px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .fuse-fill {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6);
+      transition: width 0.08s linear, background 0.25s ease;
+    }
+    .fuse-fill.warn { background: linear-gradient(90deg, #fb923c, #f97316); }
+    .fuse-fill.danger {
+      background: linear-gradient(90deg, #f87171, #ef4444);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.8);
+    }
+    .fuse-fill.done { background: linear-gradient(90deg, #34d399, #10b981); }
+
+    .bomb-tip {
+      position: absolute;
+      right: -13px;
+      top: 50%;
+      transform: translateY(-54%);
+      font-size: 24px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+      pointer-events: none;
+    }
+    .bomb-tip::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: -2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fde047;
+      box-shadow: 0 0 8px 3px #f97316, 0 0 16px 5px #ef4444;
+      opacity: 0;
+    }
+    .bomb-tip.lit::after {
+      opacity: 1;
+      animation: sparkFlicker 0.16s infinite alternate;
+    }
+    .bomb-tip.shaking {
+      animation: bombShake 0.13s infinite;
+      filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.95));
+    }
+    .bomb-tip.exploded {
+      font-size: 28px;
+      animation: boomIconPop 0.45s ease-out forwards;
+    }
+    .bomb-tip.exploded::after { opacity: 0; }
+
+    @keyframes sparkFlicker { 0% { transform: scale(0.75); opacity: 0.7; } 100% { transform: scale(1.35); opacity: 1; } }
+    @keyframes bombShake {
+      0% { transform: translateY(-54%) rotate(-14deg) scale(1.12); }
+      50% { transform: translateY(-58%) rotate(14deg) scale(1.22); }
+      100% { transform: translateY(-50%) rotate(-12deg) scale(1.12); }
+    }
+    @keyframes boomIconPop {
+      0% { transform: translateY(-54%) scale(0.7); }
+      50% { transform: translateY(-54%) scale(1.45); }
+      100% { transform: translateY(-54%) scale(1.1); }
+    }
+
+    /* ================= 보기 카드 & 단어 칩 ================= */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 3px solid transparent;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .choice-btn:hover {
+      transform: translateY(-1px);
+      background: #f8fafc;
+    }
+    .choice-btn:active {
+      transform: scale(0.99);
+    }
+    .choice-btn.is-correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28), 0 10px 24px rgba(16, 185, 129, 0.32);
+      transform: scale(1.012);
+    }
+    .choice-btn.is-dimmed {
+      opacity: 0.45;
+      transform: scale(0.985);
+    }
+    .choice-btn.is-wrong-picked {
+      background: #fef2f2;
+      border-color: #ef4444;
+      opacity: 0.85;
+      animation: wrongShake 0.4s ease;
+    }
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .word-chip {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+      padding: 10px 20px;
+      font-weight: 900;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.32), 0 10px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    /* 커스텀 스크롤바 */
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <!-- 깔끔모드 해제 버튼 -->
+  <button id="exitCleanBtn" class="exit-clean-btn" title="ESC 키로도 해제 가능">
+    ✕ 깔끔모드 해제 (ESC)
+  </button>
+
+  <div class="app-container">
+    <!-- =========================================================
+         16:9 와이드 퀴즈 스테이지
+         ========================================================= -->
+    <div id="stage" class="stage-16-9">
+      <!-- 배경 데코 -->
+      <div class="stage-bg">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-ring ring-1"></div>
+        <div class="bg-ring ring-2"></div>
+      </div>
+
+      <!-- 폭발 오버레이 -->
+      <div id="boomOverlay" class="boom-overlay">
+        <div class="boom-starburst">💥</div>
+      </div>
+
+      <!-- 스테이지 내부 콘텐츠 -->
+      <div class="relative z-10 flex-1 flex flex-col justify-between px-5 sm:px-8 py-4 sm:py-5 min-h-0">
+
+        <!-- 상단 헤더: 주제 배지 + 유형 배지 + 진행도 -->
+        <header class="flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="bg-white text-slate-900 font-black text-xs sm:text-sm md:text-base px-4 py-1.5 rounded-full shadow-md">
+              <span class="text-blue-600">be동사</span> vs <span class="text-orange-500">일반동사</span>
+            </span>
+            <span id="typeBadge" class="text-white font-black text-xs sm:text-sm md:text-base px-3.5 py-1.5 rounded-full shadow-md bg-sky-500">
+              3지선다
+            </span>
+          </div>
+          <span id="progressBadge" class="text-white font-black text-xs sm:text-sm md:text-base px-4 py-1.5 rounded-full shadow-md shrink-0" style="background: var(--accent);">
+            Q1 / 50
+          </span>
+        </header>
+
+        <!-- ================= 1) 인트로 화면 ================= -->
+        <section id="introView" class="flex-1 flex flex-col items-center justify-center text-center px-4 my-2">
+          <div class="bg-white/95 text-slate-900 rounded-3xl px-8 py-7 max-w-2xl w-full shadow-2xl animate-pop">
+            <p class="text-xs sm:text-sm font-black tracking-widest text-blue-600 uppercase mb-2">ENGLISH GRAMMAR CHALLENGE</p>
+            <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+              실전 혼합 50문제 챌린지!
+            </h1>
+            <div id="introPartPill" class="inline-block bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-sm sm:text-base px-5 py-1.5 rounded-full shadow mb-4">
+              전체 1~50번 · be동사 vs 일반동사 + 의문사
+            </div>
+            <p class="text-slate-600 font-bold text-xs sm:text-sm md:text-base leading-relaxed mb-5">
+              3·4·5지선다 · 빈칸 채우기 · 단어 배열 · 어색한 것 찾기<br />
+              폭탄이 터지기 전에 맞혀보세요! (정답·TIP·영어 음성 바로 공개 🔊)
+            </p>
+            <button id="introStartBtn" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:brightness-110 active:scale-95 text-white font-black text-base sm:text-lg shadow-xl transition cursor-pointer">
+              ▶ 자동 재생 시작하기
+            </button>
+          </div>
+        </section>
+
+        <!-- ================= 2) 퀴즈 메인 화면 ================= -->
+        <section id="quizView" class="hidden flex-1 flex flex-col justify-center gap-2.5 sm:gap-3 my-2 min-h-0">
+          <!-- 문제 카드 -->
+          <div id="questionCard" class="bg-white text-slate-900 rounded-2xl sm:rounded-3xl px-5 sm:px-7 py-3 sm:py-4 shadow-xl animate-pop shrink-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span id="qNumPill" class="text-white font-black text-xs sm:text-sm px-2.5 py-0.5 rounded-full" style="background: var(--accent);">Q1</span>
+              <span id="qInstruction" class="text-slate-500 font-bold text-xs sm:text-sm">우리말에 알맞은 영어 문장을 고르세요.</span>
+            </div>
+            <h2 id="qTitle" class="text-center font-black text-xl sm:text-2xl md:text-[28px] leading-snug tracking-tight text-slate-900 break-keep">
+              너는 어제 방과 후에 피곤했니?
+            </h2>
+            <p id="qSubPrompt" class="hidden text-center font-extrabold text-base sm:text-xl md:text-2xl text-blue-700 mt-1.5 tracking-tight">
+              ____ your brother usually walk to school in the morning?
+            </p>
+          </div>
+
+          <!-- 폭탄 타이머 바 -->
+          <div class="flex items-center gap-3 px-1 shrink-0">
+            <div class="fuse-track">
+              <div id="fuseFill" class="fuse-fill">
+                <span id="bombTip" class="bomb-tip">💣</span>
+              </div>
+            </div>
+            <div id="timerCircle" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-blue-600 font-black text-base sm:text-lg flex items-center justify-center shadow-lg shrink-0">
+              5
+            </div>
+          </div>
+
+          <!-- 보기 영역 (3/4/5지선다, 빈칸, 어색한 것 찾기) -->
+          <div id="choicesContainer" class="flex flex-col gap-2 min-h-0">
+            <!-- JS로 동적 생성 -->
+          </div>
+
+          <!-- 단어 배열 전용 영역 -->
+          <div id="orderContainer" class="hidden flex-col items-center justify-center gap-3 py-2">
+            <div id="wordChipsBox" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              <!-- JS로 단어 칩 생성 -->
+            </div>
+            <div id="orderRevealCard" class="hidden w-full bg-emerald-50 border-[3px] border-emerald-500 rounded-2xl px-6 py-4 text-center shadow-xl animate-pop">
+              <span class="inline-block bg-emerald-500 text-white font-black text-xs px-3 py-0.5 rounded-full mb-1.5">정답 문장!</span>
+              <p id="orderAnswerText" class="text-emerald-900 font-black text-xl sm:text-2xl md:text-3xl tracking-tight"></p>
+            </div>
+          </div>
+
+          <!-- 핵심 문법 TIP 배너 (정답 공개 시 표시) -->
+          <div id="tipBanner" class="hidden bg-amber-300 text-slate-950 rounded-xl sm:rounded-2xl px-4 py-2.5 shadow-xl animate-pop shrink-0">
+            <div class="flex items-center gap-2.5">
+              <span class="bg-slate-950 text-amber-300 font-black text-xs px-2.5 py-0.5 rounded-md shrink-0">TIP</span>
+              <p id="tipText" class="font-extrabold text-xs sm:text-sm md:text-base leading-snug break-keep"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 3) 아웃트로 화면 ================= -->
+        <section id="outroView" class="hidden flex-1 flex flex-col items-center justify-center text-center px-4 my-2">
+          <div class="bg-white/95 text-slate-900 rounded-3xl px-8 py-7 max-w-xl w-full shadow-2xl animate-pop">
+            <div class="text-5xl mb-2">🎉</div>
+            <h2 id="outroTitle" class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">50문제 완주! 수고하셨습니다!</h2>
+            <p class="text-slate-600 font-bold text-sm sm:text-base mb-5">
+              몇 문제 맞히셨나요? 댓글로 점수를 남겨주세요!<br />
+              구독 &amp; 좋아요는 큰 힘이 됩니다 👍
+            </p>
+            <button id="outroReplayBtn" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white font-black text-base shadow-lg transition cursor-pointer">
+              ↻ 처음부터 다시 재생
+            </button>
+          </div>
+        </section>
+
+        <!-- 최하단 고정 워터마크: 조은쌤퀴즈 -->
+        <footer class="flex items-center justify-center pt-1 shrink-0">
+          <div class="inline-flex items-center gap-2 px-5 py-1 rounded-full bg-slate-950/85 border border-yellow-400/45 shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+            <span class="font-black text-xs sm:text-sm tracking-widest" style="color: #facc15;">조은쌤퀴즈</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         외부 컨트롤 도크 (깔끔모드 시 숨김)
+         ========================================================= -->
+    <div class="controls-dock w-full max-w-[1240px] bg-slate-900/95 border border-slate-700/80 rounded-2xl px-3.5 py-2.5 shadow-2xl flex flex-col gap-2">
+      <!-- 1행: 재생 컨트롤 + 타이머 + 오디오/음성 + 정답표/깔끔모드 -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="prevBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer transition">◀ 이전</button>
+          <button id="playPauseBtn" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black cursor-pointer transition min-w-[116px]">▶ 자동 재생 시작</button>
+          <button id="nextBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer transition">다음 ▶</button>
+          <button id="revealNowBtn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer transition">👁 정답 바로 보기</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- 카운트다운 시간 선택 -->
+          <div class="flex items-center bg-slate-800 rounded-xl p-0.5 border border-slate-700">
+            <button data-sec="5" class="dur-btn px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-black cursor-pointer">5초</button>
+            <button data-sec="7" class="dur-btn px-2.5 py-1 rounded-lg text-slate-300 text-xs font-bold cursor-pointer">7초</button>
+            <button data-sec="10" class="dur-btn px-2.5 py-1 rounded-lg text-slate-300 text-xs font-bold cursor-pointer">10초</button>
+          </div>
+
+          <button id="sfxToggleBtn" class="px-3 py-1.5 rounded-xl bg-emerald-600/25 text-emerald-300 border border-emerald-500/40 text-xs font-black cursor-pointer transition">🔊 효과음 ON</button>
+          <button id="ttsToggleBtn" class="px-3 py-1.5 rounded-xl bg-blue-600/30 text-blue-200 border border-blue-500/40 text-xs font-black cursor-pointer transition">🗣 음성읽기 ON</button>
+          <button id="speedToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold cursor-pointer transition">속도: 보통</button>
+          <button id="answerModalBtn" class="px-3 py-1.5 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-500/40 text-xs font-black cursor-pointer transition">📋 50문제 정답표</button>
+          <button id="cleanModeBtn" class="px-3 py-1.5 rounded-xl bg-rose-600/30 hover:bg-rose-600/50 text-rose-200 border border-rose-500/40 text-xs font-black cursor-pointer transition">🎥 깔끔모드</button>
+        </div>
+      </div>
+
+      <!-- 2행: 파트 분할 선택 탭 -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 border-t border-slate-800">
+        <button class="part-btn px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-black cursor-pointer" data-start="0" data-end="49" data-label="전체 1~50번 · be동사 vs 일반동사 + 의문사">전체 (1~50)</button>
+        <button class="part-btn px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer" data-start="0" data-end="9" data-label="1탄 (1~10번) · 실전 혼합 챌린지">1탄 (1~10)</button>
+        <button class="part-btn px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer" data-start="10" data-end="19" data-label="2탄 (11~20번) · 실전 혼합 챌린지">2탄 (11~20)</button>
+        <button class="part-btn px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer" data-start="20" data-end="29" data-label="3탄 (21~30번) · 실전 혼합 챌린지">3탄 (21~30)</button>
+        <button class="part-btn px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer" data-start="30" data-end="39" data-label="4탄 (31~40번) · 실전 혼합 챌린지">4탄 (31~40)</button>
+        <button class="part-btn px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer" data-start="40" data-end="49" data-label="5탄 (41~50번) · 실전 혼합 챌린지">5탄 (41~50)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       50문제 전체 정답표 모달 (검색 & 클릭 이동)
+       ========================================================= -->
+  <div id="answerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-black text-lg text-white">📋 조은쌤퀴즈 실전 혼합 50문제 정답표</h3>
+          <p class="text-xs text-slate-400 font-semibold">문항을 클릭하면 해당 문제로 바로 이동합니다.</p>
+        </div>
+        <button id="closeModalBtn" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-black cursor-pointer">✕</button>
+      </div>
+      <div class="px-5 py-2.5 border-b border-slate-800">
+        <input id="modalSearchInput" type="text" placeholder="문제 번호, 유형, 단어로 검색..."
+          class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+      </div>
+      <div id="modalList" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 실전 혼합 50문제 데이터 (be동사 vs 일반동사 + 의문사)
+       ============================================================ */
+    const QUIZ_DATA = [
+      { id: 1, type: "3지선다", q: "너는 어제 방과 후에 피곤했니?", choices: ["Did you tired after school yesterday?", "Were you tired after school yesterday?", "Was you tired after school yesterday?"], ans: 2, en: "Were you tired after school yesterday?", tip: "tired는 형용사! 주어 you의 과거 be동사는 Were" },
+      { id: 2, type: "빈칸 채우기", q: "빈칸에 알맞은 말을 고르세요.", sub: "____ your brother usually walk to school in the morning?", choices: ["Is", "Do", "Does", "Are"], ans: 3, en: "Does your brother usually walk to school in the morning?", tip: "일반동사 walk + 3인칭 단수 주어(your brother) → Does!" },
+      { id: 3, type: "단어 배열", q: "너는 주말마다 어디에서 축구를 하니?", words: ["play", "do", "where", "you", "soccer", "on weekends"], en: "Where do you play soccer on weekends?", tip: "의문사 + do + 주어 + 동사원형 순서!" },
+      { id: 4, type: "4지선다", q: "그녀는 어젯밤에 그 재미있는 영화를 보지 않았어.", choices: ["She wasn't watch the fun movie last night.", "She didn't watched the fun movie last night.", "She doesn't watch the fun movie last night.", "She didn't watch the fun movie last night."], ans: 4, en: "She didn't watch the fun movie last night.", tip: "과거 일반동사 부정: didn't + 동사원형(watch)!" },
+      { id: 5, type: "어색한 것 찾기", q: "다음 중 어법상 어색한 문장을 고르세요.", choices: ["Are your parents at home right now?", "My best friend doesn't like spicy food.", "He didn't went to the library yesterday.", "There are three apples on the kitchen table."], ans: 3, en: "He didn't go to the library yesterday.", tip: "didn't 뒤에는 반드시 동사원형(go)을 써야 합니다!" },
+      { id: 6, type: "5지선다", q: "너는 매일 저녁에 무엇을 공부하니?", choices: ["What are you study every evening?", "What do you study every evening?", "What does you study every evening?", "What do you studies every evening?", "What is you study every evening?"], ans: 2, en: "What do you study every evening?", tip: "일반동사 study의 의문문: What + do + you + 동사원형!" },
+      { id: 7, type: "빈칸 채우기", q: "빈칸에 알맞은 말을 고르세요.", sub: "Why ____ Jane absent from English class yesterday?", choices: ["was", "did", "were", "does"], ans: 1, en: "Why was Jane absent from English class yesterday?", tip: "absent(결석한)는 형용사 + 단수 주어 Jane의 과거 → was!" },
+      { id: 8, type: "단어 배열", q: "너의 생일 파티는 언제였니?", words: ["your", "was", "when", "birthday", "party"], en: "When was your birthday party?", tip: "의문사 + be동사(was) + 주어(your birthday party)!" },
+      { id: 9, type: "3지선다", q: "우리 반 학생들은 오늘 매우 신이 나지 않았어.", choices: ["Our classmates aren't very excited today.", "Our classmates don't very excited today.", "Our classmates isn't very excited today."], ans: 1, en: "Our classmates aren't very excited today.", tip: "복수 주어(Our classmates) + 형용사(excited) → aren't!" },
+      { id: 10, type: "어색한 것 찾기", q: "다음 중 어법상 어색한 문장을 고르세요.", choices: ["Who is that tall boy near the window?", "Does your sister play the violin well?", "We were very hungry after the soccer game.", "Do you ready for the science test tomorrow?", "Minsu doesn't eat breakfast on Sundays."], ans: 4, en: "Are you ready for the science test tomorrow?", tip: "ready(준비된)는 형용사이므로 be동사 Are를 써야 합니다!" },
+      { id: 11, type: "4지선다", q: "탐은 왜 어제 학교에 늦었니?", choices: ["Why did Tom late for school yesterday?", "Why were Tom late for school yesterday?", "Why was Tom late for school yesterday?", "Why does Tom late for school yesterday?"], ans: 3, en: "Why was Tom late for school yesterday?", tip: "be late for(~에 늦다): 단수 주어 Tom의 과거는 was!" },
+      { id: 12, type: "빈칸 채우기", q: "빈칸에 알맞은 말을 고르세요.", sub: "My little sister ____ watch cartoons before dinner.", choices: ["isn't", "don't", "aren't", "doesn't"], ans: 4, en: "My little sister doesn't watch cartoons before dinner.", tip: "3인칭 단수(My little sister) + 일반동사 watch → doesn't!" },
+      { id: 13, type: "단어 배열", q: "너는 지난 일요일에 누구를 만났니?", words: ["did", "meet", "who", "last Sunday", "you"], en: "Who did you meet last Sunday?", tip: "의문사(Who) + did + 주어(you) + 동사원형(meet)!" },
+      { id: 14, type: "5지선다", q: "그 새로운 도서관은 어디에 있니?", choices: ["Where does the new library?", "Where are the new library?", "Where is the new library?", "Where do the new library?", "Where did the new library?"], ans: 3, en: "Where is the new library?", tip: "장소(~에 있다)를 물을 땐 be동사! 단수 주어 → Where is" },
+      { id: 15, type: "3지선다", q: "그들은 어제 공원에서 강아지를 산책시켰니?", choices: ["Were they walk their dog in the park yesterday?", "Did they walked their dog in the park yesterday?", "Did they walk their dog in the park yesterday?"], ans: 3, en: "Did they walk their dog in the park yesterday?", tip: "일반동사 과거 의문문: Did + 주어 + 동사원형(walk)!" },
+      { id: 16, type: "어색한 것 찾기", q: "다음 중 어법상 어색한 문장을 고르세요.", choices: ["How often do you visit your grandparents?", "There is a big bakery across from my house.", "Does Kevin likes chocolate ice cream?", "The weather wasn't very cold last week."], ans: 3, en: "Does Kevin like chocolate ice cream?", tip: "Does가 이미 3인칭 단수를 표시하므로 뒤엔 동사원형(like)!" },
+      { id: 17, type: "빈칸 채우기", q: "빈칸에 알맞은 말을 고르세요.", sub: "There ____ many colorful flowers in the school garden.", choices: ["is", "are", "was", "do", "does"], ans: 2, en: "There are many colorful flowers in the school garden.", tip: "many colorful flowers(복수 명사) → There are!" },
+      { id: 18, type: "4지선다", q: "너는 보통 어떻게 학교에 가니?", choices: ["How do you usually go to school?", "How are you usually go to school?", "How does you usually go to school?", "How do you usually goes to school?"], ans: 1, en: "How do you usually go to school?", tip: "일반동사 go의 현재 의문문: How + do + you + 동사원형!" },
+      { id: 19, type: "단어 배열", q: "그 수학 시험은 정말 어려웠니?", words: ["really", "the math test", "difficult", "was"], en: "Was the math test really difficult?", tip: "difficult는 형용사 → Was + 주어 + really difficult?" },
+      { id: 20, type: "5지선다", q: "민수는 방과 후에 피아노를 치지 않아.", choices: ["Minsu isn't play the piano after school.", "Minsu don't play the piano after school.", "Minsu doesn't plays the piano after school.", "Minsu doesn't play the piano after school.", "Minsu aren't play the piano after school."], ans: 4, en: "Minsu doesn't play the piano after school.", tip: "3인칭 단수 부정: doesn't + 동사원형(play)!" },
+      { id: 21, type: "3지선다", q: "너의 남동생은 어젯밤에 숙제를 끝냈니?", choices: ["Did your brother finish his homework last night?", "Was your brother finish his homework last night?", "Did your brother finished his homework last night?"], ans: 1, en: "Did your brother finish his homework last night?", tip: "일반동사 과거 의문문: Did + 주어 + 동사원형(finish)!" },
+      { id: 22, type: "어색한 것 찾기", q: "다음 중 어법상 어색한 문장을 고르세요.", choices: ["What time does the first bus arrive here?", "My parents weren't busy last Saturday.", "Are there any clean cups in the kitchen?", "She doesn't afraid of big dogs."], ans: 4, en: "She isn't afraid of big dogs.", tip: "afraid(두려워하는)는 형용사이므로 be동사 isn't를 씁니다!" },
+      { id: 23, type: "4지선다", q: "Q: Did you enjoy the school trip? (알맞은 대답)", choices: ["Yes, I was.", "Yes, I did.", "Yes, I do.", "Yes, I am."], ans: 2, en: "Yes, I did.", tip: "Did로 물으면 대답도 did / didn't로!" },
+      { id: 24, type: "빈칸 채우기", q: "빈칸에 알맞은 말을 고르세요.", sub: "How much ____ these blue sneakers at that store?", choices: ["do", "does", "are", "is"], ans: 3, en: "How much are these blue sneakers at that store?", tip: "가격을 물을 때: How much + be동사! 복수(sneakers) → are" },
+      { id: 25, type: "단어 배열", q: "너는 왜 그렇게 일찍 집에 갔니?", words: ["go", "why", "home", "did", "so early", "you"], en: "Why did you go home so early?", tip: "의문사(Why) + did + 주어(you) + 동사원형(go)!" },
+      { id: 26, type: "5지선다", q: "우리는 일요일 아침에 일찍 일어나지 않아.", choices: ["We aren't get up early on Sunday morning.", "We doesn't get up early on Sunday morning.", "We don't get up early on Sunday morning.", "We didn't got up early on Sunday morning.", "We isn't get up early on Sunday morning."], ans: 3, en: "We don't get up early on Sunday morning.", tip: "복수 주어 We + 일반동사 현재 부정 → don't + 동사원형!" },
+      { id: 27, type: "3지선다", q: "너희 담임 선생님은 매우 친절하시니?", choices: ["Does your homeroom teacher very kind?", "Is your homeroom teacher very kind?", "Are your homeroom teacher very kind?"], ans: 2, en: "Is your homeroom teacher very kind?", tip: "kind는 형용사 + 단수 주어(your homeroom teacher) → Is!" },
+      { id: 28, type: "어색한 것 찾기", q: "다음 중 어법상 어색한 문장을 고르세요.", choices: ["Where did you buy that cool backpack?", "I wasn't at the movie theater yesterday.", "Does your father work at a hospital?", "Why did you so angry this morning?", "There wasn't enough milk in the fridge."], ans: 4, en: "Why were you so angry this morning?", tip: "angry(화난)는 형용사! 주어 you의 과거 be동사는 were" },
+      { id: 29, type: "4지선다", q: "너의 친구들은 어제 파티에서 즐거웠니?", choices: ["Did your friends happy at the party yesterday?", "Was your friends happy at the party yesterday?", "Are your friends happy at the party yesterday?", "Were your friends happy at the party yesterday?"], ans: 4, en: "Were your friends happy at the party yesterday?", tip: "복수 주어(your friends) + 과거(yesterday) + 형용사(happy) → Were!" },
+      { id: 30, type: "빈칸 채우기", q: "빈칸에 알맞은 말을 고르세요.", sub: "What time ____ your English class start every Tuesday?", choices: ["does", "is", "do", "are"], ans: 1, en: "What time does your English class start every Tuesday?", tip: "일반동사 start + 3인칭 단수(your English class) → does!" },
+      { id: 31, type: "단어 배열", q: "너의 가장 친한 친구는 어디에 사니?", words: ["live", "where", "your best friend", "does"], en: "Where does your best friend live?", tip: "3인칭 단수 주어 → Where + does + 주어 + 동사원형(live)!" },
+      { id: 32, type: "3지선다", q: "어제 그 축구 경기는 지루하지 않았어.", choices: ["The soccer game didn't boring yesterday.", "The soccer game weren't boring yesterday.", "The soccer game wasn't boring yesterday."], ans: 3, en: "The soccer game wasn't boring yesterday.", tip: "boring(지루한)은 형용사 + 단수 주어 과거 → wasn't!" },
+      { id: 33, type: "5지선다", q: "Q: Were your brothers at the park yesterday? (알맞은 대답)", choices: ["No, they didn't.", "No, they aren't.", "No, they wasn't.", "No, they weren't.", "No, they don't."], ans: 4, en: "No, they weren't.", tip: "Were로 물었으므로 복수 과거 be동사 weren't로 대답!" },
+      { id: 34, type: "4지선다", q: "그녀는 점심으로 무엇을 먹었니?", choices: ["What did she eat for lunch?", "What was she eat for lunch?", "What did she ate for lunch?", "What does she ate for lunch?"], ans: 1, en: "What did she eat for lunch?", tip: "과거 일반동사 의문문: What + did + 주어 + 동사원형(eat)!" },
+      { id: 35, type: "어색한 것 찾기", q: "다음 중 어법상 어색한 문장을 고르세요.", choices: ["My cat doesn't sleep on my bed at night.", "When does the summer vacation begin?", "There is two big windows in my room.", "Did you bring your umbrella this morning?"], ans: 3, en: "There are two big windows in my room.", tip: "two big windows(복수) 앞에는 There are를 써야 합니다!" },
+      { id: 36, type: "빈칸 채우기", q: "빈칸에 알맞은 말을 고르세요.", sub: "They ____ come to my birthday party last weekend.", choices: ["weren't", "didn't", "don't", "aren't", "doesn't"], ans: 2, en: "They didn't come to my birthday party last weekend.", tip: "last weekend(과거) + 일반동사 come → didn't!" },
+      { id: 37, type: "3지선다", q: "너의 언니는 매일 아침 커피를 마시니?", choices: ["Does your sister drink coffee every morning?", "Is your sister drink coffee every morning?", "Do your sister drink coffee every morning?"], ans: 1, en: "Does your sister drink coffee every morning?", tip: "일반동사 drink + 3인칭 단수(your sister) → Does!" },
+      { id: 38, type: "단어 배열", q: "어제 너의 방은 깨끗했니?", words: ["clean", "your room", "yesterday", "was"], en: "Was your room clean yesterday?", tip: "clean(깨끗한)은 형용사 → Was + your room + clean yesterday?" },
+      { id: 39, type: "4지선다", q: "저기 문 옆에 있는 키 큰 남자는 누구니?", choices: ["Who does the tall man next to the door?", "Who is the tall man next to the door?", "Who are the tall man next to the door?", "Who did the tall man next to the door?"], ans: 2, en: "Who is the tall man next to the door?", tip: "신분/정체(~는 누구니)를 물을 땐 be동사! 단수 → Who is" },
+      { id: 40, type: "5지선다", q: "나는 어제 너무 바빠서 너에게 전화하지 않았어.", choices: ["I wasn't call you because I was very busy.", "I didn't called you because I was very busy.", "I don't call you because I was very busy.", "I didn't call you because I was very busy.", "I didn't call you because I did very busy."], ans: 4, en: "I didn't call you because I was very busy.", tip: "일반동사 call → didn't call / 형용사 busy → was busy!" },
+      { id: 41, type: "3지선다", q: "그 식당의 음식은 맛있었니?", choices: ["Did the food at that restaurant delicious?", "Was the food at that restaurant delicious?", "Were the food at that restaurant delicious?"], ans: 2, en: "Was the food at that restaurant delicious?", tip: "the food(셀 수 없는 단수 취급) + 형용사 delicious → Was!" },
+      { id: 42, type: "어색한 것 찾기", q: "다음 중 어법상 어색한 문장을 고르세요.", choices: ["How was your family trip to Jeju Island?", "Do your friends live near the subway station?", "He wasn't eat lunch at the cafeteria today.", "Where were you at seven o'clock last night?"], ans: 3, en: "He didn't eat lunch at the cafeteria today.", tip: "eat는 일반동사! 과거 부정은 wasn't가 아니라 didn't!" },
+      { id: 43, type: "4지선다", q: "너는 왜 과학 시간을 그렇게 좋아하니?", choices: ["Why are you like science class so much?", "Why does you like science class so much?", "Why do you like science class so much?", "Why do you likes science class so much?"], ans: 3, en: "Why do you like science class so much?", tip: "일반동사 like의 현재 의문문: Why + do + you + 동사원형!" },
+      { id: 44, type: "단어 배열", q: "그들은 어제 방과 후에 무엇을 했니?", words: ["did", "what", "after school", "do", "they", "yesterday"], en: "What did they do after school yesterday?", tip: "조동사 did + 주어 they + 일반동사 원형 do!" },
+      { id: 45, type: "5지선다", q: "Q: Does your mom speak Japanese well? (알맞은 대답)", choices: ["Yes, she is.", "Yes, she do.", "Yes, she does.", "Yes, she did.", "Yes, she was."], ans: 3, en: "Yes, she does.", tip: "Does로 물었으므로 3인칭 단수 does로 대답!" },
+      { id: 46, type: "3지선다", q: "우리 집 근처에는 큰 공원이 하나 있어.", choices: ["There are a big park near my house.", "There does a big park near my house.", "There is a big park near my house."], ans: 3, en: "There is a big park near my house.", tip: "단수 명사(a big park)가 있을 땐 There is!" },
+      { id: 47, type: "4지선다", q: "제니는 어제 음악 수업에 기타를 가져오지 않았어.", choices: ["Jenny didn't bring her guitar to music class yesterday.", "Jenny wasn't bring her guitar to music class yesterday.", "Jenny didn't brought her guitar to music class yesterday.", "Jenny doesn't bring her guitar to music class yesterday."], ans: 1, en: "Jenny didn't bring her guitar to music class yesterday.", tip: "didn't 뒤에는 불규칙 과거(brought)가 아닌 동사원형(bring)!" },
+      { id: 48, type: "5지선다", q: "너의 남동생들은 지금 거실에서 게임을 하지 않아.", choices: ["Your brothers doesn't play games in the living room.", "Your brothers aren't play games in the living room.", "Your brothers don't play games in the living room.", "Your brothers isn't play games in the living room.", "Your brothers don't plays games in the living room."], ans: 3, en: "Your brothers don't play games in the living room.", tip: "복수 주어(Your brothers) + 일반동사 부정 → don't + 동사원형!" },
+      { id: 49, type: "4지선다", q: "너희 반에 안경을 쓴 학생들이 많니?", choices: ["Do there many students with glasses in your class?", "Is there many students with glasses in your class?", "Are there many students with glasses in your class?", "Does there many students with glasses in your class?"], ans: 3, en: "Are there many students with glasses in your class?", tip: "There are의 의문문은 Are there ~? (many students는 복수)!" },
+      { id: 50, type: "3지선다", q: "Q: Was your English teacher in the classroom? (알맞은 대답)", choices: ["No, she didn't.", "No, she wasn't.", "No, she isn't."], ans: 2, en: "No, she wasn't.", tip: "Was로 물었으므로 과거 be동사 wasn't로 대답!" }
+    ];
+
+    /* 5가지 테마 색상 순환 */
+    const THEMES = [
+      { bgTop: "#0b1e4d", bgMid: "#143687", bgBot: "#06102b", accent: "#2563eb", spot: "rgba(56, 189, 248, 0.24)" },
+      { bgTop: "#431a05", bgMid: "#7c2d12", bgBot: "#1c0a03", accent: "#ea580c", spot: "rgba(251, 146, 60, 0.25)" },
+      { bgTop: "#2b1055", bgMid: "#4c1d95", bgBot: "#120624", accent: "#7c3aed", spot: "rgba(192, 132, 252, 0.25)" },
+      { bgTop: "#06332c", bgMid: "#0f766e", bgBot: "#031815", accent: "#0d9488", spot: "rgba(45, 212, 191, 0.24)" },
+      { bgTop: "#4a0e29", bgMid: "#881337", bgBot: "#1d0510", accent: "#e11d48", spot: "rgba(251, 113, 133, 0.25)" }
+    ];
+
+    /* 유형별 배지 색상 */
+    const TYPE_COLORS = {
+      "3지선다": "bg-sky-500",
+      "4지선다": "bg-indigo-500",
+      "5지선다": "bg-fuchsia-600",
+      "빈칸 채우기": "bg-emerald-600",
+      "단어 배열": "bg-amber-500 text-slate-950",
+      "어색한 것 찾기": "bg-rose-500"
+    };
+
+    /* ============================================================
+       2. 상태 변수
+       ============================================================ */
+    let rangeStart = 0;
+    let rangeEnd = 49;
+    let currentIndex = 0;
+    let currentView = "intro"; // intro | quiz | outro
+    let isPlaying = false;
+    let isRevealed = false;
+
+    let timerSec = 5;          // 5, 7, 10
+    let sfxEnabled = true;
+    let ttsEnabled = true;
+    let speechSlow = false;    // false: 보통, true: 천천히
+
+    let runToken = 0;
+    let countdownInterval = null;
+    let fuseNode = null;
+    let audioCtx = null;
+
+    /* ============================================================
+       3. DOM 요소 캐싱
+       ============================================================ */
+    const stage = document.getElementById("stage");
+    const boomOverlay = document.getElementById("boomOverlay");
+    const introView = document.getElementById("introView");
+    const quizView = document.getElementById("quizView");
+    const outroView = document.getElementById("outroView");
+
+    const typeBadge = document.getElementById("typeBadge");
+    const progressBadge = document.getElementById("progressBadge");
+    const introPartPill = document.getElementById("introPartPill");
+    const outroTitle = document.getElementById("outroTitle");
+
+    const questionCard = document.getElementById("questionCard");
+    const qNumPill = document.getElementById("qNumPill");
+    const qInstruction = document.getElementById("qInstruction");
+    const qTitle = document.getElementById("qTitle");
+    const qSubPrompt = document.getElementById("qSubPrompt");
+
+    const fuseFill = document.getElementById("fuseFill");
+    const bombTip = document.getElementById("bombTip");
+    const timerCircle = document.getElementById("timerCircle");
+
+    const choicesContainer = document.getElementById("choicesContainer");
+    const orderContainer = document.getElementById("orderContainer");
+    const wordChipsBox = document.getElementById("wordChipsBox");
+    const orderRevealCard = document.getElementById("orderRevealCard");
+    const orderAnswerText = document.getElementById("orderAnswerText");
+
+    const tipBanner = document.getElementById("tipBanner");
+    const tipText = document.getElementById("tipText");
+
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const sfxToggleBtn = document.getElementById("sfxToggleBtn");
+    const ttsToggleBtn = document.getElementById("ttsToggleBtn");
+    const speedToggleBtn = document.getElementById("speedToggleBtn");
+
+    const answerModal = document.getElementById("answerModal");
+    const modalList = document.getElementById("modalList");
+    const modalSearchInput = document.getElementById("modalSearchInput");
+
+    /* ============================================================
+       4. Web Audio API 효과음 (시계 틱톡 + 도화선 + 폭탄 폭발 + 딩동 + 땡)
+       ============================================================ */
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playTick(urgent = false) {
+      if (!sfxEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(urgent ? 1160 : 800, now);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } catch (e) {}
+    }
+
+    function startFuse() {
+      if (!sfxEnabled) return;
+      stopFuse();
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const size = audioCtx.sampleRate * 2;
+        const buf = audioCtx.createBuffer(1, size, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < size; i++) data[i] = (Math.random() * 2 - 1) * 0.45;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = 3100;
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.04;
+        src.connect(bp);
+        bp.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start();
+        fuseNode = src;
+      } catch (e) {}
+    }
+
+    function stopFuse() {
+      if (fuseNode) {
+        try { fuseNode.stop(); fuseNode.disconnect(); } catch (e) {}
+        fuseNode = null;
+      }
+    }
+
+    function playBombBoom() {
+      if (!sfxEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(30, now + 0.42);
+        gain.gain.setValueAtTime(0.38, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.46);
+
+        const len = Math.floor(audioCtx.sampleRate * 0.34);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.3));
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 920;
+        const ng = audioCtx.createGain();
+        ng.gain.value = 0.25;
+        src.connect(lp);
+        lp.connect(ng);
+        ng.connect(audioCtx.destination);
+        src.start(now);
+      } catch (e) {}
+    }
+
+    function playDingDong(delaySec = 0.14) {
+      if (!sfxEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime + delaySec;
+        [880, 1174.66].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.2, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    function playBuzz() {
+      if (!sfxEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        [190, 150].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.12, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.22);
+        });
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       5. Web Speech API (한국어 & 영어 자동 읽기 + 안전 타임아웃)
+       ============================================================ */
+    function cancelTTS() {
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    function speakAsync(text, lang, token, maxMs = 4200) {
+      return new Promise((resolve) => {
+        if (!ttsEnabled || token !== runToken) return resolve();
+        if (!("speechSynthesis" in window)) return setTimeout(resolve, 900);
+
+        let done = false;
+        const finish = () => {
+          if (!done) {
+            done = true;
+            clearTimeout(safety);
+            resolve();
+          }
+        };
+        const safety = setTimeout(finish, maxMs);
+
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang;
+          if (lang === "en-US") u.rate = speechSlow ? 0.78 : 0.94;
+          else u.rate = speechSlow ? 0.88 : 1.06;
+          u.onend = finish;
+          u.onerror = finish;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          finish();
+        }
+      });
+    }
+
+    function waitMs(ms, token) {
+      return new Promise((resolve) => setTimeout(() => resolve(token === runToken), ms));
+    }
+
+    /* ============================================================
+       6. 화면 제어 & 문제 렌더링
+       ============================================================ */
+    function applyTheme(idx) {
+      const t = THEMES[idx % THEMES.length];
+      stage.style.setProperty("--bg-top", t.bgTop);
+      stage.style.setProperty("--bg-mid", t.bgMid);
+      stage.style.setProperty("--bg-bot", t.bgBot);
+      stage.style.setProperty("--accent", t.accent);
+      stage.style.setProperty("--spot-color", t.spot);
+    }
+
+    function stopAll() {
+      runToken++;
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      stopFuse();
+      cancelTTS();
+    }
+
+    function updatePlayPauseUI() {
+      if (isPlaying) {
+        playPauseBtn.textContent = "⏸ 일시정지";
+        playPauseBtn.className = "px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black cursor-pointer transition min-w-[116px]";
+      } else {
+        playPauseBtn.textContent = "▶ 자동 재생 시작";
+        playPauseBtn.className = "px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black cursor-pointer transition min-w-[116px]";
+      }
+    }
+
+    function showView(name) {
+      currentView = name;
+      introView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      outroView.classList.add("hidden");
+
+      if (name === "intro") {
+        applyTheme(0);
+        typeBadge.textContent = "실전 혼합";
+        typeBadge.className = "text-white font-black text-xs sm:text-sm md:text-base px-3.5 py-1.5 rounded-full shadow-md bg-blue-500";
+        progressBadge.textContent = `Q${rangeStart + 1} ~ Q${rangeEnd + 1}`;
+        introView.classList.remove("hidden");
+      } else if (name === "quiz") {
+        quizView.classList.remove("hidden");
+      } else {
+        applyTheme(2);
+        const count = rangeEnd - rangeStart + 1;
+        outroTitle.textContent = `${count}문제 완주! 수고하셨습니다!`;
+        outroView.classList.remove("hidden");
+      }
+    }
+
+    function renderQuestion(idx) {
+      const item = QUIZ_DATA[idx];
+      applyTheme(idx);
+      showView("quiz");
+
+      // 상단 배지
+      typeBadge.textContent = item.type;
+      typeBadge.className = `font-black text-xs sm:text-sm md:text-base px-3.5 py-1.5 rounded-full shadow-md ${TYPE_COLORS[item.type] || "bg-sky-500 text-white"}`;
+      if (!TYPE_COLORS[item.type]?.includes("text-")) typeBadge.classList.add("text-white");
+      progressBadge.textContent = `Q${item.id} / 50`;
+
+      // 문제 카드
+      qNumPill.textContent = `Q${item.id}`;
+      qTitle.textContent = item.q;
+      if (item.type === "단어 배열") {
+        qInstruction.textContent = "주어진 단어를 올바른 순서로 배열해 보세요!";
+      } else if (item.type === "빈칸 채우기") {
+        qInstruction.textContent = "문맥과 어법에 맞는 단어를 고르세요.";
+      } else if (item.type === "어색한 것 찾기") {
+        qInstruction.textContent = "어법상 틀린 문장을 찾아보세요.";
+      } else {
+        qInstruction.textContent = "우리말에 알맞은 영어 문장을 고르세요.";
+      }
+
+      if (item.sub) {
+        qSubPrompt.textContent = item.sub;
+        qSubPrompt.classList.remove("hidden");
+      } else {
+        qSubPrompt.classList.add("hidden");
+      }
+
+      questionCard.classList.remove("animate-pop");
+      void questionCard.offsetWidth;
+      questionCard.classList.add("animate-pop");
+
+      // 타이머 UI 초기화
+      fuseFill.style.width = "100%";
+      fuseFill.className = "fuse-fill";
+      bombTip.textContent = "💣";
+      bombTip.className = "bomb-tip";
+      timerCircle.textContent = String(timerSec);
+      timerCircle.style.color = "#2563eb";
+      tipBanner.classList.add("hidden");
+      tipText.textContent = item.tip;
+
+      // 보기 또는 단어 배열 렌더링
+      if (item.type === "단어 배열") {
+        choicesContainer.classList.add("hidden");
+        orderContainer.classList.remove("hidden");
+        orderContainer.classList.add("flex");
+        orderRevealCard.classList.add("hidden");
+        orderAnswerText.textContent = item.en;
+
+        wordChipsBox.innerHTML = item.words.map((w) => `
+          <span class="word-chip text-lg sm:text-xl md:text-2xl animate-pop">${w}</span>
+        `).join("");
+      } else {
+        orderContainer.classList.add("hidden");
+        orderContainer.classList.remove("flex");
+        choicesContainer.classList.remove("hidden");
+
+        const isFive = item.choices.length >= 5;
+        const padCls = isFive ? "py-2 px-4" : "py-2.5 sm:py-3 px-4 sm:px-5";
+        const textCls = isFive ? "text-sm sm:text-base md:text-lg" : "text-base sm:text-lg md:text-xl";
+
+        choicesContainer.innerHTML = item.choices.map((ch, i) => `
+          <button class="choice-btn w-full ${padCls} flex items-center gap-3 text-left" data-choice="${i + 1}">
+            <span class="choice-num w-7 h-7 sm:w-8 sm:h-8 rounded-full text-white font-black text-sm sm:text-base flex items-center justify-center shrink-0 shadow" style="background: var(--accent);">${i + 1}</span>
+            <span class="flex-1 font-extrabold ${textCls} leading-tight text-slate-900">${ch}</span>
+            <span class="choice-tag hidden px-3 py-0.5 rounded-full bg-emerald-500 text-white font-black text-xs shrink-0">정답!</span>
+          </button>
+        `).join("");
+
+        // 직접 클릭 인터랙션 바인딩
+        choicesContainer.querySelectorAll(".choice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (isRevealed) return;
+            initAudio();
+            const picked = Number(btn.dataset.choice);
+            if (picked === item.ans) {
+              stopAll();
+              const token = runToken;
+              triggerRevealAndNext(item, token, false);
+            } else {
+              playBuzz();
+              btn.classList.remove("is-wrong-picked");
+              void btn.offsetWidth;
+              btn.classList.add("is-wrong-picked");
+            }
+          });
+        });
+      }
+    }
+
+    /* ============================================================
+       7. 카운트다운 & 정답 공개 시퀀스
+       ============================================================ */
+    function runCountdown(token) {
+      return new Promise((resolve) => {
+        if (token !== runToken) return resolve(false);
+        const totalMs = timerSec * 1000;
+        const start = Date.now();
+        let lastStep = -1;
+
+        bombTip.classList.add("lit");
+        startFuse();
+
+        countdownInterval = setInterval(() => {
+          if (token !== runToken) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            stopFuse();
+            return resolve(false);
+          }
+
+          const elapsed = Date.now() - start;
+          const remain = Math.max(0, totalMs - elapsed);
+          const ratio = remain / totalMs;
+          const sec = Math.ceil(remain / 1000);
+
+          fuseFill.style.width = `${ratio * 100}%`;
+          timerCircle.textContent = String(Math.max(1, sec));
+
+          if (remain <= 2000 && remain > 0) {
+            fuseFill.className = "fuse-fill danger";
+            timerCircle.style.color = "#dc2626";
+            bombTip.classList.add("shaking");
+            const step = Math.floor(elapsed / 500);
+            if (step !== lastStep) {
+              lastStep = step;
+              playTick(true);
+            }
+          } else if (ratio <= 0.6) {
+            fuseFill.className = "fuse-fill warn";
+            timerCircle.style.color = "#ea580c";
+            const step = Math.floor(elapsed / 1000);
+            if (step !== lastStep) {
+              lastStep = step;
+              playTick(false);
+            }
+          } else {
+            const step = Math.floor(elapsed / 1000);
+            if (step !== lastStep) {
+              lastStep = step;
+              playTick(false);
+            }
+          }
+
+          if (remain <= 0) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            stopFuse();
+            resolve(true);
+          }
+        }, 50);
+      });
+    }
+
+    function applyRevealVisuals(item, withExplosion = true) {
+      isRevealed = true;
+      fuseFill.style.width = "100%";
+      fuseFill.className = "fuse-fill done";
+      timerCircle.textContent = "O";
+      timerCircle.style.color = "#059669";
+
+      if (withExplosion) {
+        bombTip.textContent = "💥";
+        bombTip.className = "bomb-tip exploded";
+        boomOverlay.classList.remove("active");
+        stage.classList.remove("screen-shake");
+        void boomOverlay.offsetWidth;
+        boomOverlay.classList.add("active");
+        stage.classList.add("screen-shake");
+        playBombBoom();
+        playDingDong(0.18);
+      } else {
+        bombTip.className = "bomb-tip";
+        playDingDong(0);
+      }
+
+      if (item.type === "단어 배열") {
+        orderRevealCard.classList.remove("hidden");
+      } else {
+        choicesContainer.querySelectorAll(".choice-btn").forEach((btn) => {
+          const num = Number(btn.dataset.choice);
+          if (num === item.ans) {
+            btn.classList.remove("is-wrong-picked");
+            btn.classList.add("is-correct");
+            btn.querySelector(".choice-tag").classList.remove("hidden");
+          } else {
+            btn.classList.add("is-dimmed");
+          }
+        });
+      }
+
+      tipBanner.classList.remove("hidden");
+    }
+
+    async function triggerRevealAndNext(item, token, withExplosion = true) {
+      applyRevealVisuals(item, withExplosion);
+
+      if (ttsEnabled) {
+        await speakAsync("정답!", "ko-KR", token, 1500);
+        if (token !== runToken) return;
+        await speakAsync(item.en, "en-US", token, 4500);
+        if (token !== runToken) return;
+        await speakAsync(item.tip, "ko-KR", token, 4500);
+        if (token !== runToken) return;
+        if (!(await waitMs(700, token))) return;
+      } else {
+        if (!(await waitMs(3500, token))) return;
+      }
+
+      if (isPlaying) {
+        if (currentIndex < rangeEnd) {
+          playQuestionSequence(currentIndex + 1);
+        } else {
+          isPlaying = false;
+          updatePlayPauseUI();
+          showView("outro");
+        }
+      }
+    }
+
+    async function playQuestionSequence(idx) {
+      stopAll();
+      const token = runToken;
+      currentIndex = idx;
+      isRevealed = false;
+      isPlaying = true;
+      updatePlayPauseUI();
+
+      const item = QUIZ_DATA[idx];
+      renderQuestion(idx);
+
+      // 1) 문제 읽기 (한국어 + 영어 문장)
+      if (ttsEnabled) {
+        await speakAsync(`${item.id}번. ${item.q}`, "ko-KR", token, 4200);
+        if (token !== runToken) return;
+        if (item.sub) {
+          const spokenBlank = item.sub.replace("____", " ... blank ... ");
+          await speakAsync(spokenBlank, "en-US", token, 4500);
+          if (token !== runToken) return;
+        }
+      } else {
+        if (!(await waitMs(800, token))) return;
+      }
+
+      // 2) 카운트다운
+      const ok = await runCountdown(token);
+      if (!ok || token !== runToken) return;
+
+      // 3) 정답 공개 & 다음 문제
+      await triggerRevealAndNext(item, token, true);
+    }
+
+    /* ============================================================
+       8. 50문제 정답표 모달 렌더링
+       ============================================================ */
+    function renderModalList(filter = "") {
+      const kw = filter.trim().toLowerCase();
+      const filtered = QUIZ_DATA.filter((item) => {
+        if (!kw) return true;
+        return (
+          String(item.id).includes(kw) ||
+          item.type.toLowerCase().includes(kw) ||
+          item.q.toLowerCase().includes(kw) ||
+          item.en.toLowerCase().includes(kw) ||
+          item.tip.toLowerCase().includes(kw)
+        );
+      });
+
+      modalList.innerHTML = filtered.map((item) => {
+        const idx = item.id - 1;
+        const ansLabel = item.type === "단어 배열" ? "배열 정답" : `정답 ${item.ans}번`;
+        return `
+          <div onclick="jumpToQuestion(${idx})" class="bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-2xl p-3.5 cursor-pointer transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-black text-blue-400">Q${item.id} · ${item.type}</span>
+              <span class="text-xs font-black bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">${ansLabel}</span>
+            </div>
+            <p class="text-sm font-bold text-white mb-0.5">${item.q}</p>
+            <p class="text-sm font-black text-emerald-300 mb-1">✔ ${item.en}</p>
+            <p class="text-xs text-slate-300"><span class="text-amber-400 font-black mr-1">TIP</span>${item.tip}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.jumpToQuestion = function (idx) {
+      answerModal.classList.add("hidden");
+      answerModal.classList.remove("flex");
+      if (idx < rangeStart || idx > rangeEnd) {
+        rangeStart = 0;
+        rangeEnd = 49;
+      }
+      playQuestionSequence(idx);
+    };
+
+    /* ============================================================
+       9. 이벤트 리스너 바인딩
+       ============================================================ */
+    document.getElementById("introStartBtn").addEventListener("click", () => {
+      initAudio();
+      playQuestionSequence(rangeStart);
+    });
+
+    document.getElementById("outroReplayBtn").addEventListener("click", () => {
+      initAudio();
+      playQuestionSequence(rangeStart);
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      initAudio();
+      if (currentView === "intro" || currentView === "outro") {
+        playQuestionSequence(rangeStart);
+        return;
+      }
+      if (isPlaying) {
+        stopAll();
+        isPlaying = false;
+        updatePlayPauseUI();
+      } else {
+        playQuestionSequence(currentIndex);
+      }
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      initAudio();
+      if (currentView === "outro") playQuestionSequence(rangeEnd);
+      else if (currentView === "quiz" && currentIndex > rangeStart) playQuestionSequence(currentIndex - 1);
+      else {
+        stopAll();
+        isPlaying = false;
+        updatePlayPauseUI();
+        showView("intro");
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      initAudio();
+      if (currentView === "intro") playQuestionSequence(rangeStart);
+      else if (currentView === "quiz" && currentIndex < rangeEnd) playQuestionSequence(currentIndex + 1);
+      else {
+        stopAll();
+        isPlaying = false;
+        updatePlayPauseUI();
+        showView("outro");
+      }
+    });
+
+    document.getElementById("revealNowBtn").addEventListener("click", () => {
+      if (currentView !== "quiz" || isRevealed) return;
+      initAudio();
+      stopAll();
+      const token = runToken;
+      triggerRevealAndNext(QUIZ_DATA[currentIndex], token, true);
+    });
+
+    // 타이머 시간 버튼 (5초, 7초, 10초)
+    document.querySelectorAll(".dur-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        timerSec = Number(btn.dataset.sec);
+        document.querySelectorAll(".dur-btn").forEach((b) => {
+          b.className = "dur-btn px-2.5 py-1 rounded-lg text-slate-300 text-xs font-bold cursor-pointer";
+        });
+        btn.className = "dur-btn px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-black cursor-pointer";
+        if (currentView === "quiz" && !isRevealed && !isPlaying) {
+          timerCircle.textContent = String(timerSec);
+        }
+      });
+    });
+
+    // 파트 분할 탭
+    document.querySelectorAll(".part-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".part-btn").forEach((b) => {
+          b.className = "part-btn px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer";
+        });
+        btn.className = "part-btn px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-black cursor-pointer";
+        rangeStart = Number(btn.dataset.start);
+        rangeEnd = Number(btn.dataset.end);
+        introPartPill.textContent = btn.dataset.label;
+        stopAll();
+        isPlaying = false;
+        updatePlayPauseUI();
+        showView("intro");
+      });
+    });
+
+    // 효과음 토글
+    sfxToggleBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      if (sfxEnabled) {
+        sfxToggleBtn.textContent = "🔊 효과음 ON";
+        sfxToggleBtn.className = "px-3 py-1.5 rounded-xl bg-emerald-600/25 text-emerald-300 border border-emerald-500/40 text-xs font-black cursor-pointer transition";
+        playTick(false);
+      } else {
+        sfxToggleBtn.textContent = "🔇 효과음 OFF";
+        sfxToggleBtn.className = "px-3 py-1.5 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 text-xs font-black cursor-pointer transition";
+        stopFuse();
+      }
+    });
+
+    // 음성 읽기 토글
+    ttsToggleBtn.addEventListener("click", () => {
+      ttsEnabled = !ttsEnabled;
+      if (ttsEnabled) {
+        ttsToggleBtn.textContent = "🗣 음성읽기 ON";
+        ttsToggleBtn.className = "px-3 py-1.5 rounded-xl bg-blue-600/30 text-blue-200 border border-blue-500/40 text-xs font-black cursor-pointer transition";
+      } else {
+        ttsToggleBtn.textContent = "🔇 음성읽기 OFF";
+        ttsToggleBtn.className = "px-3 py-1.5 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 text-xs font-black cursor-pointer transition";
+        cancelTTS();
+      }
+    });
+
+    // 음성 속도 토글
+    speedToggleBtn.addEventListener("click", () => {
+      speechSlow = !speechSlow;
+      speedToggleBtn.textContent = speechSlow ? "속도: 천천히" : "속도: 보통";
+    });
+
+    // 깔끔모드
+    document.getElementById("cleanModeBtn").addEventListener("click", () => {
+      document.body.classList.add("clean-mode");
+    });
+    document.getElementById("exitCleanBtn").addEventListener("click", () => {
+      document.body.classList.remove("clean-mode");
+    });
+
+    // 정답표 모달
+    document.getElementById("answerModalBtn").addEventListener("click", () => {
+      modalSearchInput.value = "";
+      renderModalList("");
+      answerModal.classList.remove("hidden");
+      answerModal.classList.add("flex");
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      answerModal.classList.add("hidden");
+      answerModal.classList.remove("flex");
+    });
+    answerModal.addEventListener("click", (e) => {
+      if (e.target === answerModal) {
+        answerModal.classList.add("hidden");
+        answerModal.classList.remove("flex");
+      }
+    });
+    modalSearchInput.addEventListener("input", (e) => renderModalList(e.target.value));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.body.classList.remove("clean-mode");
+        answerModal.classList.add("hidden");
+        answerModal.classList.remove("flex");
+      }
+    });
+
+    /* 초기 실행 */
+    window.onload = function () {
+      showView("intro");
+    };
+  </script>
+</body>
+</html>
