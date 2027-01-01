@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="마리오 수동태 보스전" />
 <title>이제, 영어교육전문가에게! 조은쌤클래스 - 마리오 수동태 보스 대격돌</title>
 <style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
 <script>
@@ -16,158 +19,1854 @@
 })();
 </script>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
-  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:#fff;}
-  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#1e1b4b 0%,#450a0a 60%,#0f172a 100%);overflow:hidden;position:relative;}
-  .hud{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#0f172a;font-size:12px;font-weight:900;}
-  .hbtn{background:#ea580c;border:1.5px solid #fde047;color:#fff;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:900;cursor:pointer;}
+  :root {
+    --red: #e11d48;
+    --orange: #ea580c;
+    --gold: #fde047;
+    --green: #22c55e;
+    --blue: #2563eb;
+    --dark: #0f172a;
+    --lava: #f97316;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #020617;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    color: #fff;
+  }
+  #app {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #140a18;
+    box-shadow: 0 0 45px rgba(234, 88, 12, 0.45);
+  }
+  #app.hit-shake {
+    animation: hitShake 0.4s ease;
+  }
+  @keyframes hitShake {
+    0%,100% { transform: translate(0, 0); }
+    20% { transform: translate(-7px, 3px); }
+    40% { transform: translate(7px, -4px); }
+    60% { transform: translate(-5px, -2px); }
+    80% { transform: translate(5px, 3px); }
+  }
 
-  /* Boss Arena */
-  .arena{flex:0 0 132px;padding:8px 12px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 80%,#7f1d1d,#1e1b4b);border-bottom:3px solid #f59e0b;}
-  .hp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .hp-box small{display:block;font-size:11px;font-weight:900;margin-bottom:3px;}
-  .bar{height:12px;background:#0f172a;border:2px solid #fff;border-radius:99px;overflow:hidden;}
-  .fill{height:100%;transition:width .35s;}
-  .fighters{display:flex;justify-content:space-around;align-items:center;font-size:44px;position:relative;}
-  .hit{animation:shake .35s;}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+  /* Brand Banner */
+  .brand-bar {
+    flex: 0 0 auto;
+    background: linear-gradient(90deg, #9a3412 0%, #ea580c 50%, #c2410c 100%);
+    color: #fff;
+    padding: max(6px, env(safe-area-inset-top)) 8px 6px;
+    font-size: clamp(11px, 3.1vw, 13.5px);
+    font-weight: 900;
+    border-bottom: 2.5px solid #fde047;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+    white-space: nowrap;
+  }
+  .brand-back {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1.5px solid rgba(253, 224, 71, 0.88);
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+  }
+  .brand-title span { color: #fde047; }
+  .brand-spacer { width: 54px; flex-shrink: 0; }
 
-  .qwrap{flex:1 1 auto;min-height:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:8px;}
-  .qcard{background:#fff;color:#0f172a;border:3px solid #facc15;border-radius:16px;padding:12px;text-align:center;}
-  .qtag{display:inline-block;background:#ea580c;color:#fff;font-size:11px;font-weight:900;padding:2px 9px;border-radius:99px;margin-bottom:6px;}
-  .qactive{font-size:13px;font-weight:800;color:#64748b;margin-bottom:4px;}
-  .qpass{font-size:clamp(18px,5.3vw,23px);font-weight:900;color:#0f172a;line-height:1.3;}
-  .qpass b{color:#dc2626;background:#fee2e2;padding:0 6px;border-radius:6px;}
+  .screen {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .screen.active { display: flex; }
 
-  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .opt{padding:13px 6px;border-radius:13px;border:2.5px solid #facc15;background:#1e293b;color:#fff;font-size:clamp(14px,4.2vw,17px);font-weight:900;box-shadow:0 4px 0 #020617;cursor:pointer;word-break:keep-all;}
-  .opt.ok{background:#16a34a;border-color:#bbf7d0;}
-  .opt.ng{background:#e11d48;border-color:#fecdd3;}
+  /* ================= START SCREEN ================= */
+  #startScreen {
+    background: radial-gradient(circle at 50% 18%, #7c2d12 0%, #2a0d16 52%, #0f0714 100%);
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-box {
+    background: rgba(15, 23, 42, 0.82);
+    border: 3px solid #f59e0b;
+    border-radius: 22px;
+    padding: 13px 12px;
+    text-align: center;
+    box-shadow: 0 8px 26px rgba(234, 88, 12, 0.3);
+  }
+  .hero-vs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .vs-pill {
+    background: linear-gradient(135deg, #facc15, #ef4444);
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 900;
+    font-style: italic;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.65);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #fde047;
+    margin-bottom: 4px;
+  }
+  .hero-box h1 {
+    margin: 2px 0 4px;
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 900;
+    color: #fde047;
+    line-height: 1.18;
+    text-shadow: 0 3px 0 #7f1d1d;
+  }
+  .hero-box p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #fed7aa;
+    font-weight: 700;
+    line-height: 1.38;
+  }
+  .hero-chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .hchip {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(251, 146, 60, 0.18);
+    border: 1px solid rgba(253, 186, 116, 0.5);
+    color: #ffedd5;
+  }
 
-  .exp{background:#0f172a;border:2px solid #facc15;border-radius:13px;padding:9px 11px;display:none;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:800;}
-  .exp.show{display:flex;}
+  .stage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sec-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: #fdba74;
+    padding-left: 4px;
+  }
+  .stage-btn {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.84);
+    border: 2px solid rgba(148, 163, 184, 0.42);
+    border-radius: 15px;
+    padding: 10px 12px;
+    color: #fff;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .stage-btn:active { transform: scale(0.98); }
+  .stage-btn.sel {
+    background: rgba(234, 88, 12, 0.32);
+    border-color: #fde047;
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.28);
+  }
+  .stage-btn b { display: block; font-size: 14px; font-weight: 900; }
+  .stage-btn.sel b { color: #fde047; }
+  .stage-btn small { display: block; font-size: 11px; color: #cbd5e1; margin-top: 2px; font-weight: 600; }
+  .spill {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.12);
+    color: #fed7aa;
+  }
+  .stage-btn.sel .spill { background: #fde047; color: #0f172a; }
+
+  .start-actions { display: flex; flex-direction: column; gap: 7px; }
+  .btn-battle {
+    width: 100%;
+    padding: 15px 12px;
+    border-radius: 16px;
+    border: 2.5px solid #fde047;
+    background: linear-gradient(90deg, #dc2626 0%, #ea580c 55%, #f59e0b 100%);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #7c2d12;
+    cursor: pointer;
+  }
+  .btn-battle:active { transform: translateY(2px); box-shadow: 0 2px 0 #7c2d12; }
+  .btn-formula {
+    width: 100%;
+    padding: 10px;
+    border-radius: 13px;
+    border: 2px solid #fb923c;
+    background: rgba(15, 23, 42, 0.82);
+    color: #ffedd5;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* ================= GAME SCREEN ================= */
+  .hud {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: #0f172a;
+    border-bottom: 1.5px solid rgba(251, 146, 60, 0.35);
+    gap: 4px;
+    z-index: 20;
+  }
+  .hud-g { display: flex; align-items: center; gap: 4px; }
+  .hpill {
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    border-radius: 9px;
+    padding: 3px 7px;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .hpill.sc { color: #fde047; border-color: rgba(253, 224, 71, 0.55); }
+  .hpill.cb { background: linear-gradient(90deg, #f59e0b, #e11d48); border-color: #fde047; color: #fff; display: none; }
+  .hpill.cb.show { display: inline-block; }
+  .hbtn {
+    background: #334155;
+    border: 1.5px solid #64748b;
+    color: #fff;
+    border-radius: 9px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hbtn.off { background: #1e293b; color: #94a3b8; border-color: #334155; }
+
+  /* HP Bars Strip above Canvas */
+  .hp-strip {
+    flex: 0 0 auto;
+    background: #1c1020;
+    padding: 6px 10px 5px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid #7c2d12;
+  }
+  .hp-col { display: flex; flex-direction: column; gap: 3px; }
+  .hp-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .hp-bar {
+    height: 11px;
+    background: #0f172a;
+    border: 2px solid #fff;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .hp-fill {
+    height: 100%;
+    width: 100%;
+    transition: width 0.35s ease;
+  }
+  .hp-fill.hero { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .hp-fill.boss { background: linear-gradient(90deg, #dc2626, #f97316); }
+  .vs-mini {
+    font-size: 12px;
+    font-weight: 900;
+    color: #fde047;
+    background: #7c2d12;
+    padding: 2px 7px;
+    border-radius: 8px;
+    border: 1.5px solid #fde047;
+  }
+
+  /* Lava Castle Boss Battle Canvas */
+  .arena-wrap {
+    position: relative;
+    flex: 0 0 clamp(124px, 24dvh, 170px);
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 3px solid #f59e0b;
+    background: #1a0b16;
+  }
+  #bossCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .battle-banner {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    transform: translate(-50%, -50%) scale(0.5);
+    font-size: clamp(22px, 6.8vw, 31px);
+    font-weight: 900;
+    font-style: italic;
+    color: #fde047;
+    text-shadow: 0 3px 0 #7f1d1d, 0 0 16px rgba(251, 146, 60, 0.85);
+    -webkit-text-stroke: 1.2px #0f172a;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    transition: all 0.2s cubic-bezier(.18,.89,.32,1.28);
+  }
+  .battle-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .battle-banner.bad { color: #fda4af; text-shadow: 0 3px 0 #4c0519; }
+
+  /* Quiz Panel */
+  .quiz-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: linear-gradient(180deg, #1e1424 0%, #0f172a 100%);
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+  }
+  .q-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #ffffff;
+    color: #0f172a;
+    border: 3.5px solid #fde047;
+    border-radius: 18px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .q-meta {
+    position: absolute;
+    top: 7px;
+    left: 9px;
+    right: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .q-tag {
+    background: #ea580c;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .q-num {
+    font-size: 11px;
+    font-weight: 900;
+    color: #475569;
+  }
+  .q-active {
+    margin-top: 15px;
+    font-size: clamp(12.5px, 3.6vw, 14.5px);
+    font-weight: 800;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 8px;
+    line-height: 1.3;
+  }
+  .q-passive {
+    margin-top: 7px;
+    font-size: clamp(19px, 5.7vw, 25px);
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .q-blank {
+    display: inline-block;
+    min-width: 72px;
+    padding: 0 9px;
+    border-radius: 9px;
+    background: #fee2e2;
+    border: 2.5px dashed #dc2626;
+    color: #dc2626;
+    margin: 0 2px;
+  }
+  .q-blank.ok {
+    background: #dcfce7;
+    border: 2.5px solid #16a34a;
+    color: #15803d;
+  }
+  .q-ko {
+    margin-top: 5px;
+    font-size: clamp(12.5px, 3.5vw, 14.5px);
+    font-weight: 800;
+    color: #64748b;
+  }
+
+  /* 2x2 Fireball Choice Buttons */
+  .choices {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .cbtn {
+    padding: 13px 6px;
+    border-radius: 14px;
+    border: 2.5px solid #fb923c;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    color: #fff;
+    font-size: clamp(15px, 4.4vw, 18.5px);
+    font-weight: 900;
+    box-shadow: 0 4px 0 #020617;
+    cursor: pointer;
+    word-break: keep-all;
+    line-height: 1.2;
+    transition: transform 0.08s;
+  }
+  .cbtn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #020617; }
+  .cbtn:disabled { cursor: default; }
+  .cbtn.ok {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    border-color: #bbf7d0;
+    box-shadow: 0 4px 0 #14532d;
+  }
+  .cbtn.ng {
+    background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+    border-color: #fecdd3;
+    box-shadow: 0 4px 0 #881337;
+  }
+
+  /* Explanation Overlay */
+  .exp-box {
+    position: absolute;
+    inset: 8px 10px max(10px, env(safe-area-inset-bottom));
+    background: #fefce8;
+    color: #0f172a;
+    border: 4px solid #f59e0b;
+    border-radius: 18px;
+    padding: 11px 12px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    z-index: 20;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    animation: popExp .2s ease;
+  }
+  .exp-box.show { display: flex; }
+  @keyframes popExp {
+    from { opacity: 0; transform: scale(0.93); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .exp-head { font-size: clamp(16.5px, 4.9vw, 20px); font-weight: 900; }
+  .exp-sent {
+    background: #dcfce7;
+    border: 2.5px solid #16a34a;
+    border-radius: 13px;
+    padding: 9px 10px;
+    font-size: clamp(17.5px, 5.2vw, 22px);
+    font-weight: 900;
+    color: #14532d;
+    line-height: 1.3;
+  }
+  .exp-sent mark {
+    background: #fde047;
+    color: #0f172a;
+    padding: 0 5px;
+    border-radius: 6px;
+  }
+  .exp-tip {
+    background: #fef08a;
+    border: 2px solid #ca8a04;
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: clamp(13.5px, 4vw, 16px);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.42;
+    word-break: keep-all;
+  }
+  .exp-btns {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+  }
+  .ebtn {
+    padding: 12px 8px;
+    border-radius: 13px;
+    border: 2.5px solid #0f172a;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #0f172a;
+  }
+  .ebtn:active { transform: translateY(2px); }
+  .ebtn.sp { background: #dbeafe; color: #1e3a8a; }
+  .ebtn.nx { background: #ea580c; color: #fff; }
+
+  /* ================= RESULT SCREEN ================= */
+  #resultScreen {
+    background: radial-gradient(circle at 50% 15%, #7c2d12 0%, #0f172a 72%);
+    padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-card {
+    background: rgba(15, 23, 42, 0.86);
+    border: 2.5px solid #fde047;
+    border-radius: 20px;
+    padding: 15px 12px;
+    text-align: center;
+  }
+  .res-card h2 { margin: 4px 0; font-size: 21px; font-weight: 900; color: #fde047; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .rstat {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    padding: 8px 4px;
+  }
+  .rstat small { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
+  .rstat b { font-size: 17px; color: #fff; }
+  .wrong-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(251, 146, 60, 0.45);
+    border-radius: 15px;
+    padding: 10px;
+  }
+  .w-item {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+  .w-item b { color: #fde047; }
+  .res-actions { display: flex; flex-direction: column; gap: 7px; }
+  .rbtn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #fde047;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  /* ================= FORMULA MODAL ================= */
+  .modal-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-height: 84dvh;
+    background: #fff;
+    color: #0f172a;
+    border: 3.5px solid #ea580c;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-head {
+    background: #7c2d12;
+    color: #fde047;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .modal-body {
+    padding: 12px 13px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 12.8px;
+    line-height: 1.48;
+  }
+  .f-box {
+    background: #fff7ed;
+    border: 2px solid #fed7aa;
+    border-left: 5px solid #ea580c;
+    border-radius: 11px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .f-box b { display: block; color: #9a3412; font-size: 13.5px; margin-bottom: 2px; }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#c2410c 0%,#ea580c 50%,#c2410c 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
-  <div class="hud">
-    <span>🍄 수동태 보스전 · <span id="prog">1/16</span></span>
-    <span style="color:#fde047;" id="sc">0 PT</span>
-    <button class="hbtn" id="btnBgm">🎵 BGM</button>
+  <div class="brand-bar">
+    <a class="brand-back" href="index.html">◀ 메뉴판</a>
+    <div class="brand-title">이제, 영어교육전문가에게! <span>조은쌤클래스</span></div>
+    <span class="brand-spacer"></span>
   </div>
 
-  <div class="arena">
-    <div class="hp-row">
-      <div class="hp-box"><small style="color:#4ade80;">🧢 마리오 HP</small><div class="bar"><div class="fill" id="hpHero" style="width:100%;background:#22c55e;"></div></div></div>
-      <div class="hp-box"><small style="color:#fda4af;">🐉 쿠파 보스 HP</small><div class="bar"><div class="fill" id="hpBoss" style="width:100%;background:#ef4444;"></div></div></div>
+  <!-- ================= START SCREEN ================= -->
+  <section id="startScreen" class="screen active">
+    <div class="hero-box">
+      <div class="hero-vs">
+        <!-- Mini Fire Hero SVG -->
+        <svg width="56" height="56" viewBox="0 0 24 24" shape-rendering="crispEdges">
+          <rect x="6" y="2" width="11" height="3" fill="#dc2626"/>
+          <rect x="5" y="4" width="14" height="2" fill="#dc2626"/>
+          <rect x="6" y="6" width="10" height="6" fill="#fed7aa"/>
+          <rect x="6" y="6" width="3" height="3" fill="#78350f"/>
+          <rect x="13" y="7" width="2" height="2" fill="#0f172a"/>
+          <rect x="11" y="10" width="6" height="2" fill="#451a03"/>
+          <rect x="5" y="12" width="12" height="6" fill="#ffffff"/>
+          <rect x="7" y="13" width="8" height="6" fill="#dc2626"/>
+          <rect x="8" y="14" width="2" height="2" fill="#fde047"/>
+          <rect x="12" y="14" width="2" height="2" fill="#fde047"/>
+          <rect x="5" y="19" width="5" height="3" fill="#78350f"/>
+          <rect x="12" y="19" width="5" height="3" fill="#78350f"/>
+        </svg>
+        <span class="vs-pill">VS</span>
+        <!-- Mini Spiked Dragon Boss SVG -->
+        <svg width="62" height="62" viewBox="0 0 28 28" shape-rendering="crispEdges">
+          <!-- Horns -->
+          <rect x="6" y="2" width="2" height="4" fill="#fef08a"/>
+          <rect x="13" y="2" width="2" height="4" fill="#fef08a"/>
+          <!-- Red Mohawk -->
+          <rect x="9" y="3" width="4" height="3" fill="#ef4444"/>
+          <!-- Head -->
+          <rect x="4" y="6" width="11" height="8" fill="#16a34a"/>
+          <rect x="3" y="9" width="8" height="5" fill="#fde047"/>
+          <rect x="7" y="7" width="3" height="2" fill="#ef4444"/>
+          <!-- Spiked Shell -->
+          <rect x="14" y="7" width="10" height="14" fill="#15803d"/>
+          <rect x="23" y="8" width="3" height="3" fill="#fff"/>
+          <rect x="24" y="13" width="3" height="3" fill="#fff"/>
+          <rect x="23" y="18" width="3" height="3" fill="#fff"/>
+          <!-- Belly & Claws -->
+          <rect x="7" y="14" width="9" height="8" fill="#fef08a"/>
+          <rect x="4" y="15" width="4" height="3" fill="#22c55e"/>
+          <rect x="7" y="22" width="5" height="4" fill="#16a34a"/>
+          <rect x="15" y="22" width="5" height="4" fill="#16a34a"/>
+        </svg>
+      </div>
+      <div class="hero-badge">LAVA CASTLE · PASSIVE BOSS BATTLE</div>
+      <h1>🍄 마리오 수동태<br>보스 대격돌!</h1>
+      <p>정답을 맞혀 파이어볼로 용암성 쿠파 보스를 격파하세요!<br>3연속 정답 시 무적 스타 파이어볼 크리티컬 발동!</p>
+      <div class="hero-chips">
+        <span class="hchip">🔥 파이어볼 공격</span>
+        <span class="hchip">⭐ 3콤보 크리티컬</span>
+        <span class="hchip">🌉 다리 붕괴 엔딩</span>
+      </div>
     </div>
-    <div class="fighters">
-      <div id="fHero">🧢🔥</div>
-      <div style="font-size:18px;font-weight:900;color:#fde047;" id="vsTxt">VS</div>
-      <div id="fBoss">🐉👑</div>
-    </div>
-  </div>
 
-  <div class="qwrap">
-    <div class="qcard">
-      <span class="qtag" id="qTag">현재 수동태</span>
-      <div class="qactive" id="qAct">능동: People speak English worldwide.</div>
-      <div class="qpass" id="qPas">English <b>___</b> worldwide.</div>
+    <div class="stage-list" id="stageList">
+      <div class="sec-label">🏰 보스전 스테이지 선택 (총 24문항)</div>
+      <button class="stage-btn sel" data-st="basic">
+        <div>
+          <b>🍄 STAGE 1 · 기본 수동태 보스전</b>
+          <small>현재·과거·조동사·부정·의문문 수동태 핵심 12제</small>
+        </div>
+        <span class="spill">기본 · 12제</span>
+      </button>
+      <button class="stage-btn" data-st="hard">
+        <div>
+          <b>🔥 STAGE 2 · 심화 수동태 보스전</b>
+          <small>4형식(to/for/of)·지각·사역·구동사·by 이외 전치사 12제</small>
+        </div>
+        <span class="spill">심화 · 12제</span>
+      </button>
+      <button class="stage-btn" data-st="all">
+        <div>
+          <b>👑 FINAL · 쿠파 대격돌 풀코스</b>
+          <small>기초부터 최상위 내신 수동태까지 24문항 최종 결전!</small>
+        </div>
+        <span class="spill">전체 · 24제</span>
+      </button>
     </div>
-    <div class="opts" id="opts"></div>
-    <div class="exp" id="exp">
-      <span id="expTxt" style="line-height:1.35;"></span>
-      <button class="hbtn" style="background:#16a34a;padding:8px 12px;font-size:13px;flex-shrink:0;" id="btnNext">다음 ▶</button>
+
+    <div class="start-actions">
+      <button class="btn-battle" id="btnStart">🔥 용암성 보스전 돌입!</button>
+      <button class="btn-formula" id="btnStartFormula">📖 출격 전 수동태 필승 공식표 보기</button>
+    </div>
+  </section>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <section id="gameScreen" class="screen">
+    <div class="hud">
+      <div class="hud-g">
+        <button class="hbtn" id="btnHome">🏠</button>
+        <div class="hpill sc" id="hudScore">0 PT</div>
+        <div class="hpill cb" id="hudCombo">⭐ 3연속</div>
+      </div>
+      <div class="hud-g">
+        <button class="hbtn" id="btnBgm">🎵 성채</button>
+        <button class="hbtn" id="btnFormula">📖 공식표</button>
+      </div>
+    </div>
+
+    <!-- HP Bars -->
+    <div class="hp-strip">
+      <div class="hp-col">
+        <div class="hp-label"><span style="color:#4ade80;">🧢 파이어 마리오</span><span id="heroHpTxt" style="color:#bbf7d0;">❤️❤️❤️❤️❤️</span></div>
+        <div class="hp-bar"><div class="hp-fill hero" id="heroHpBar"></div></div>
+      </div>
+      <div class="vs-mini" id="phaseBadge">VS</div>
+      <div class="hp-col">
+        <div class="hp-label"><span id="bossHpTxt" style="color:#fecdd3;">100%</span><span style="color:#fda4af;">🐉 쿠파 보스</span></div>
+        <div class="hp-bar"><div class="hp-fill boss" id="bossHpBar"></div></div>
+      </div>
+    </div>
+
+    <!-- Animated Lava Castle Boss Canvas -->
+    <div class="arena-wrap">
+      <canvas id="bossCanvas"></canvas>
+      <div class="battle-banner" id="battleBanner">FIREBALL HIT!!</div>
+    </div>
+
+    <!-- Quiz & Choices -->
+    <div class="quiz-panel">
+      <div class="q-card">
+        <div class="q-meta">
+          <span class="q-tag" id="qTag">현재 수동태</span>
+          <span class="q-num" id="qNum">ROUND 1 / 12</span>
+        </div>
+        <div class="q-active" id="qAct">능동: People speak English worldwide.</div>
+        <div class="q-passive" id="qPas"></div>
+        <div class="q-ko" id="qKo"></div>
+      </div>
+
+      <div class="choices" id="choices"></div>
+
+      <!-- Detailed Explanation Overlay -->
+      <div class="exp-box" id="expBox">
+        <div class="exp-head" id="expHead">🔥 파이어볼 명중!</div>
+        <div class="exp-sent" id="expSent"></div>
+        <div class="exp-tip" id="expTip"></div>
+        <div class="exp-btns">
+          <button class="ebtn sp" id="btnSpeak">🔊 원어민 듣기</button>
+          <button class="ebtn nx" id="btnNext">다음 공격 ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT SCREEN ================= -->
+  <section id="resultScreen" class="screen">
+    <div class="res-card">
+      <div style="font-size:46px;line-height:1;" id="resEmoji">👑</div>
+      <h2 id="resTitle">BOSS CLEAR! 용암성 정복!</h2>
+      <p style="margin:2px 0 0;font-size:12.5px;color:#fed7aa;font-weight:700;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="rstat"><small>최종 점수</small><b id="rScore" style="color:#fde047;">0 PT</b></div>
+        <div class="rstat"><small>명중률</small><b id="rAcc" style="color:#4ade80;">0%</b></div>
+        <div class="rstat"><small>최대 콤보</small><b id="rCombo" style="color:#38bdf8;">0연속</b></div>
+      </div>
+    </div>
+
+    <div class="wrong-box" id="wrongBox"></div>
+
+    <div class="res-actions">
+      <button class="rbtn" id="btnRetryWrong" style="background:linear-gradient(90deg,#f59e0b,#e11d48);display:none;">⚡ 틀린 문제만 보스 재도전</button>
+      <button class="rbtn" id="btnRetrySame" style="background:linear-gradient(90deg,#dc2626,#ea580c);">🔥 같은 스테이지 다시 도전</button>
+      <button class="rbtn" id="btnResHome" style="background:#1e293b;border-color:#64748b;">🏠 스테이지 선택으로</button>
+    </div>
+  </section>
+
+  <!-- ================= PASSIVE FORMULA MODAL ================= -->
+  <div class="modal-bg" id="formulaModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>📖 중등 내신 수동태 필승 공식 6가지</span>
+        <button class="hbtn" style="background:#dc2626;border-color:#fff;" id="btnCloseFormula">닫기 ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="f-box">
+          <b>1️⃣ 기본 수동태 = be + p.p. (+ by 행위자)</b>
+          • 현재: <b>am / is / are + p.p.</b><br>
+          • 과거: <b>was / were + p.p.</b> (단수·복수 수일치 필수!)<br>
+          • 부정: <b>be + not + p.p.</b> / 의문: <b>Be + 주어 + p.p.?</b>
+        </div>
+        <div class="f-box">
+          <b>2️⃣ 조동사 수동태 = 조동사 + be + p.p.</b>
+          will <b>be held</b>, can <b>be solved</b>, must <b>be finished</b>
+        </div>
+        <div class="f-box">
+          <b>3️⃣ 4형식 수동태 (사물 주어일 때 전치사!)</b>
+          • <b>to:</b> give, send, show, teach, tell<br>
+          • <b>for:</b> buy, make, cook, get<br>
+          • <b>of:</b> ask
+        </div>
+        <div class="f-box">
+          <b>4️⃣ 사역·지각동사 수동태 → 숨어있던 to 부활!</b>
+          • make → <b>be made to + 동사원형</b><br>
+          • see / hear → <b>be seen to + 동사원형</b> (또는 -ing)
+        </div>
+        <div class="f-box">
+          <b>5️⃣ 구동사(동사구) 수동태 → 전치사 절대 누락 금지!</b>
+          take care of → <b>be taken care of</b> / laugh at → <b>be laughed at</b>
+        </div>
+        <div class="f-box">
+          <b>6️⃣ by 이외의 전치사를 쓰는 수동태 (암기 필수!)</b>
+          • be surprised <b>at</b> (~에 놀라다)<br>
+          • be covered <b>with</b> (~로 덮여 있다)<br>
+          • be interested <b>in</b> (~에 관심이 있다)<br>
+          • be filled <b>with</b> (~로 가득 차다) / be known <b>for</b> (~로 유명하다)
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-(()=>{
-  const QS = [
-    {tag:'현재 수동태',act:'People speak English worldwide.',pas:'English ___ worldwide.',a:'is spoken',w:['speaks','was spoken','is speaking'],tip:'현재 수동태 = am/is/are + p.p. (speak→spoken)'},
-    {tag:'과거 수동태',act:'Edison invented the light bulb.',pas:'The light bulb ___ by Edison.',a:'was invented',w:['is invented','invented','were invented'],tip:'과거 수동태 = was/were + p.p. (단수이므로 was invented)'},
-    {tag:'복수 과거 수동태',act:'They built these bridges in 1990.',pas:'These bridges ___ in 1990.',a:'were built',w:['was built','are built','built'],tip:'주어 These bridges가 복수 + 과거(1990)이므로 were built!'},
-    {tag:'조동사 수동태',act:'We will hold the festival tomorrow.',pas:'The festival ___ tomorrow.',a:'will be held',w:['will held','is held','will being held'],tip:'조동사 수동태 = 조동사 + be + p.p. (hold→held)'},
-    {tag:'조동사 수동태',act:'You must finish the work today.',pas:'The work ___ today.',a:'must be finished',w:['must finished','must been finished','is must finished'],tip:'must + be + p.p. = must be finished!'},
-    {tag:'조동사 수동태',act:'Anyone can solve this puzzle.',pas:'This puzzle ___ by anyone.',a:'can be solved',w:['can solved','is can solved','can be solving'],tip:'can + be + p.p. = can be solved!'},
-    {tag:'4형식 수동태 (사람 주어)',act:'She gave me a watch.',pas:'I ___ a watch by her.',a:'was given',w:['gave','was gave','am given'],tip:'간접목적어 I가 주어! give의 p.p.는 given → was given!'},
-    {tag:'4형식 수동태 (사물 주어 + to)',act:'He sent me a letter.',pas:'A letter was sent ___ me.',a:'to',w:['for','of','at'],tip:'give, send, show, teach는 사물이 주어일 때 전치사 to!'},
-    {tag:'4형식 수동태 (사물 주어 + for)',act:'Mom bought me a bike.',pas:'A bike was bought ___ me.',a:'for',w:['to','of','with'],tip:'buy, make, cook은 사물이 주어일 때 전치사 for!'},
-    {tag:'지각동사 수동태',act:'I saw him enter the room.',pas:'He was seen ___ the room.',a:'to enter',w:['enter','entered','enters'],tip:'지각동사 수동태에서는 숨어있던 to가 살아나요! (to enter / entering)'},
-    {tag:'사역동사 수동태',act:'Mom made me clean the room.',pas:'I was made ___ the room.',a:'to clean',w:['clean','cleaned','cleaning'],tip:'사역동사 make가 수동태가 되면 반드시 to부정사(to clean)!'},
-    {tag:'구동사 수동태',act:'She took care of the baby.',pas:'The baby was ___ by her.',a:'taken care of',w:['taken care','took care of','take care of'],tip:'구동사는 한 덩어리! 끝의 전치사 of를 절대 빼먹지 마세요!'},
-    {tag:'구동사 수동태',act:'They laughed at him.',pas:'He was ___ by them.',a:'laughed at',w:['laughed','laughing at','laugh at'],tip:'laugh at은 세트! 수동태에서도 at을 꼭 붙여요!'},
-    {tag:'by 이외 전치사',act:'The news surprised everyone.',pas:'Everyone was surprised ___ the news.',a:'at',w:['by','in','of'],tip:'be surprised at (~에 놀라다) — by 대신 at!'},
-    {tag:'by 이외 전치사',act:'Snow covered the mountain.',pas:'The mountain was covered ___ snow.',a:'with',w:['by','in','to'],tip:'be covered with (~로 덮여 있다)!'},
-    {tag:'by 이외 전치사',act:'Science interests Mina.',pas:'Mina is interested ___ science.',a:'in',w:['by','at','with'],tip:'be interested in (~에 관심이 있다)!'}
+(() => {
+  /* ================= 24 VERIFIED PASSIVE VOICE QUESTIONS (ALL DOUBLE-QUOTED SAFE STRINGS) ================= */
+  const BASIC_QS = [
+    {
+      tag: "현재 수동태 (단수)",
+      act: "People speak English all over the world.",
+      pas: "English ___ all over the world.",
+      k: "영어는 전 세계에서 사용된다.",
+      a: "is spoken",
+      w: ["speaks", "was spoken", "is speaking"],
+      tip: "현재 사실 + 단수 주어(English) → is + p.p.(speak → spoken)!"
+    },
+    {
+      tag: "현재 수동태 (복수)",
+      act: "Many tourists visit these castles every year.",
+      pas: "These castles ___ by many tourists every year.",
+      k: "이 성들은 매년 많은 관광객들이 방문한다.",
+      a: "are visited",
+      w: ["is visited", "were visited", "are visiting"],
+      tip: "every year(현재 습관) + 복수 주어(These castles)이므로 are visited!"
+    },
+    {
+      tag: "과거 수동태 (단수)",
+      act: "Thomas Edison invented the light bulb.",
+      pas: "The light bulb ___ by Thomas Edison.",
+      k: "전구는 토머스 에디슨에 의해 발명되었다.",
+      a: "was invented",
+      w: ["is invented", "invented", "were invented"],
+      tip: "역사적 과거 사건 + 단수 주어(The light bulb)이므로 was invented!"
+    },
+    {
+      tag: "과거 수동태 (복수)",
+      act: "They built these two bridges in 1995.",
+      pas: "These two bridges ___ in 1995.",
+      k: "이 두 다리는 1995년에 지어졌다.",
+      a: "were built",
+      w: ["was built", "are built", "were builded"],
+      tip: "과거(in 1995) + 복수 주어(bridges)! build의 p.p.는 built → were built!"
+    },
+    {
+      tag: "불규칙 과거 수동태",
+      act: "Shakespeare wrote Hamlet.",
+      pas: "Hamlet ___ by Shakespeare.",
+      k: "햄릿은 셰익스피어에 의해 쓰였다.",
+      a: "was written",
+      w: ["was wrote", "is written", "written"],
+      tip: "write - wrote - written! 과거 수동태이므로 was written!"
+    },
+    {
+      tag: "불규칙 과거 수동태",
+      act: "The boy broke the classroom window.",
+      pas: "The classroom window ___ by the boy.",
+      k: "교실 창문이 그 소년에 의해 깨졌다.",
+      a: "was broken",
+      w: ["was broke", "is broken", "were broken"],
+      tip: "break - broke - broken! 단수 과거 수동태 → was broken!"
+    },
+    {
+      tag: "조동사 수동태 (will)",
+      act: "Our school will hold the festival tomorrow.",
+      pas: "The festival ___ tomorrow.",
+      k: "그 축제는 내일 열릴 것이다.",
+      a: "will be held",
+      w: ["will held", "will be hold", "is will held"],
+      tip: "조동사 수동태 = 조동사 + be + p.p.! hold의 p.p.는 held → will be held!"
+    },
+    {
+      tag: "조동사 수동태 (must)",
+      act: "You must finish this report today.",
+      pas: "This report ___ today.",
+      k: "이 보고서는 오늘 끝마쳐져야 한다.",
+      a: "must be finished",
+      w: ["must finished", "must been finished", "is must finished"],
+      tip: "must + be + p.p. = must be finished! 조동사 뒤엔 반드시 동사원형 be!"
+    },
+    {
+      tag: "조동사 수동태 (can)",
+      act: "Anyone can solve this math puzzle.",
+      pas: "This math puzzle ___ by anyone.",
+      k: "이 수학 퍼즐은 누구나 풀 수 있다.",
+      a: "can be solved",
+      w: ["can solved", "can be solving", "is can solved"],
+      tip: "can + be + p.p. = can be solved!"
+    },
+    {
+      tag: "수동태 부정문",
+      act: "They didn't invite him to the party.",
+      pas: "He ___ to the party.",
+      k: "그는 파티에 초대받지 않았다.",
+      a: "wasn't invited",
+      w: ["didn't invited", "isn't invited", "weren't invited"],
+      tip: "수동태 부정은 didn't가 아니라 be동사 뒤에 not! 과거 단수 → wasn't invited!"
+    },
+    {
+      tag: "수동태 의문문",
+      act: "Did Minho take this picture?",
+      pas: "___ this picture taken by Minho?",
+      k: "이 사진은 민호가 찍은 것이니?",
+      a: "Was",
+      w: ["Did", "Were", "Is"],
+      tip: "과거 수동태 의문문 = Was/Were + 주어 + p.p.? 단수(this picture)이므로 Was!"
+    },
+    {
+      tag: "진행형 수동태 (be being p.p.)",
+      act: "Workers are repairing the road now.",
+      pas: "The road ___ now.",
+      k: "그 도로는 지금 수리되고 있는 중이다.",
+      a: "is being repaired",
+      w: ["is repairing", "is been repaired", "was repaired"],
+      tip: "현재진행 수동태 = am/is/are + being + p.p.! (~되고 있는 중이다)"
+    }
   ];
 
-  let ac=null, bgmOn=true, bt=null, bs=0;
-  const SEQ=[330,330,0,330,0,262,330,0,392,0,196,0];
-  function initAC(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}
-  function startBgm(){
-    clearInterval(bt); if(!bgmOn)return; initAC();
-    bt=setInterval(()=>{if(!ac||!bgmOn)return; const f=SEQ[bs%SEQ.length]; bs++; if(!f)return; const o=ac.createOscillator(),g=ac.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0.03,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.13); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.14);},170);
-  }
-  function sfx(ok){
-    initAC(); if(!ac)return; const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
-    o.type='sawtooth'; o.frequency.setValueAtTime(ok?520:180,t); o.frequency.exponentialRampToValueAtTime(ok?1040:80,t+0.2);
-    g.gain.setValueAtTime(0.15,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.22);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.23);
-  }
-  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
-
-  let list=shuf(QS), qi=0, score=0, heroHp=100, bossHp=100, locked=false;
-  function render(){
-    document.getElementById('exp').classList.remove('show');
-    if(qi>=list.length || heroHp<=0 || bossHp<=0){
-      const win=bossHp<=0 || heroHp>=bossHp;
-      document.getElementById('qTag').textContent=win?'👑 BOSS CLEAR!':'💀 GAME OVER';
-      document.getElementById('qAct').textContent=win?'쿠파 보스를 완벽하게 물리쳤습니다!':'쿠파에게 당했어요! 다시 도전해 보세요!';
-      document.getElementById('qPas').innerHTML=`최종 점수 <b>${score} PT</b>`;
-      document.getElementById('opts').innerHTML=`<button class="opt ok" style="grid-column:1/-1;" onclick="location.reload()">🔥 보스전 다시 도전!</button>`;
-      clearInterval(bt); return;
+  const HARD_QS = [
+    {
+      tag: "4형식 수동태 (사람 주어)",
+      act: "She gave me a nice watch.",
+      pas: "I ___ a nice watch by her.",
+      k: "나는 그녀에게 멋진 시계를 받았다.",
+      a: "was given",
+      w: ["was gave", "gave", "am given"],
+      tip: "간접목적어 I가 주어! give - gave - given이므로 과거 수동태 was given!"
+    },
+    {
+      tag: "4형식 수동태 (사물 주어 + to)",
+      act: "He sent me a birthday card.",
+      pas: "A birthday card was sent ___ me.",
+      k: "생일 카드가 나에게 보내졌다.",
+      a: "to",
+      w: ["for", "of", "by"],
+      tip: "give, send, show, teach는 사물이 주어일 때 사람 앞에 전치사 to!"
+    },
+    {
+      tag: "4형식 수동태 (사물 주어 + for)",
+      act: "Mom bought me a new bike.",
+      pas: "A new bike was bought ___ me by Mom.",
+      k: "새 자전거가 엄마에 의해 나를 위해 사졌다.",
+      a: "for",
+      w: ["to", "of", "with"],
+      tip: "buy, make, cook, get은 사물이 주어일 때 사람 앞에 전치사 for!"
+    },
+    {
+      tag: "4형식 수동태 (사물 주어 + of)",
+      act: "The teacher asked us a hard question.",
+      pas: "A hard question was asked ___ us.",
+      k: "어려운 질문이 우리에게 주어졌다.",
+      a: "of",
+      w: ["to", "for", "at"],
+      tip: "ask는 예외적으로 전치사 of를 씁니다! (was asked of us)"
+    },
+    {
+      tag: "사역동사 수동태 (to 부활!)",
+      act: "Mom made me clean my room.",
+      pas: "I was made ___ my room by Mom.",
+      k: "나는 엄마 때문에 내 방을 청소해야 했다.",
+      a: "to clean",
+      w: ["clean", "cleaned", "cleaning"],
+      tip: "내신 킬러 1위! 사역동사 make가 수동태가 되면 반드시 to부정사(to clean)가 살아나요!"
+    },
+    {
+      tag: "지각동사 수동태 (to 부활!)",
+      act: "I saw him enter the dark room.",
+      pas: "He was seen ___ the dark room.",
+      k: "그가 어두운 방에 들어가는 것이 목격되었다.",
+      a: "to enter",
+      w: ["enter", "entered", "enters"],
+      tip: "지각동사(see, hear, watch) 수동태에서는 동사원형 대신 to부정사(to enter)!"
+    },
+    {
+      tag: "구동사 수동태 (전치사 유지)",
+      act: "My aunt took care of the puppy.",
+      pas: "The puppy was ___ by my aunt.",
+      k: "그 강아지는 이모가 돌보아주셨다.",
+      a: "taken care of",
+      w: ["taken care", "took care of", "take care of"],
+      tip: "구동사 take care of는 한 덩어리! 끝의 of를 절대 빼먹지 마세요!"
+    },
+    {
+      tag: "구동사 수동태 (전치사 유지)",
+      act: "Some kids laughed at his funny hat.",
+      pas: "His funny hat was ___ by some kids.",
+      k: "그의 웃긴 모자는 몇몇 아이들에게 비웃음을 샀다.",
+      a: "laughed at",
+      w: ["laughed", "laughing at", "laugh at"],
+      tip: "laugh at(~을 비웃다)은 세트! 수동태에서도 at을 꼭 붙여 laughed at!"
+    },
+    {
+      tag: "by 이외 전치사 (at)",
+      act: "The sudden news surprised everyone.",
+      pas: "Everyone was surprised ___ the sudden news.",
+      k: "모두가 그 갑작스러운 소식에 놀랐다.",
+      a: "at",
+      w: ["by", "with", "in"],
+      tip: "be surprised at (~에 놀라다)! by 대신 전치사 at을 씁니다!"
+    },
+    {
+      tag: "by 이외 전치사 (with)",
+      act: "White snow covered the mountain top.",
+      pas: "The mountain top was covered ___ white snow.",
+      k: "산 정상은 하얀 눈으로 덮여 있었다.",
+      a: "with",
+      w: ["by", "in", "at"],
+      tip: "be covered with (~로 덮여 있다)는 필수 암기 표현!"
+    },
+    {
+      tag: "by 이외 전치사 (in)",
+      act: "Space science interests Mina a lot.",
+      pas: "Mina is very interested ___ space science.",
+      k: "미나는 우주 과학에 관심이 매우 많다.",
+      a: "in",
+      w: ["by", "at", "with"],
+      tip: "be interested in (~에 관심이 있다)! by가 아니라 in!"
+    },
+    {
+      tag: "by 이외 전치사 (for)",
+      act: "People know Jeju Island for its tangerines.",
+      pas: "Jeju Island is well known ___ its tangerines.",
+      k: "제주도는 감귤로 매우 유명하다.",
+      a: "for",
+      w: ["by", "with", "in"],
+      tip: "be known for (~로 유명하다)! be known to(~에게 알려지다)와 구별!"
     }
-    const q=list[qi]; locked=false;
-    document.getElementById('prog').textContent=`${qi+1}/${list.length}`;
-    document.getElementById('sc').textContent=`${score} PT`;
-    document.getElementById('qTag').textContent=q.tag;
-    document.getElementById('qAct').textContent='능동: '+q.act;
-    document.getElementById('qPas').innerHTML=q.pas.replace('___','<b>___</b>');
-    const oEl=document.getElementById('opts'); oEl.innerHTML='';
-    shuf([q.a,...q.w]).forEach(opt=>{
-      const b=document.createElement('button'); b.className='opt'; b.textContent=opt;
-      b.onclick=()=>ans(b,opt,q); oEl.appendChild(b);
+  ];
+
+  /* ================= 8-BIT BOSS AUDIO ENGINE (3 TRACKS + BATTLE SFX + DUCKING TTS) ================= */
+  let ac = null, bgmGain = null, bgmIdx = 1, bgmTimer = null, bgmStep = 0;
+  const BGM_LABELS = ["🔇 OFF", "🎵 성채", "🔥 보스전", "⭐ 스타"];
+  const BGM_TRACKS = [
+    null,
+    { bpm: 155, wave: "square",   mel: [330,311,330,311,330,247,294,262,220,0,262,330,440,494,0,330], bass: [110,110,131,131,147,147,123,123] },
+    { bpm: 135, wave: "sawtooth", mel: [220,233,262,233,220,196,220,262,330,311,330,392,349,330,294,0], bass: [110,110,117,117,131,131,98,98] },
+    { bpm: 125, wave: "square",   mel: [523,523,523,440,523,587,523,440,494,494,494,392,494,523,494,392], bass: [262,330,392,330,247,294,392,294] }
+  ];
+
+  function initAC() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        ac = new AC();
+        bgmGain = ac.createGain();
+        bgmGain.gain.value = 0.042;
+        bgmGain.connect(ac.destination);
+      }
+    }
+    if (ac && ac.state === "suspended") ac.resume();
+  }
+
+  function startBgm() {
+    clearInterval(bgmTimer);
+    if (bgmIdx === 0) return;
+    initAC();
+    const tr = BGM_TRACKS[bgmIdx];
+    bgmTimer = setInterval(() => {
+      if (!ac || bgmIdx === 0 || !document.getElementById("gameScreen").classList.contains("active")) return;
+      const t = ac.currentTime;
+      const mf = tr.mel[bgmStep % tr.mel.length];
+      const bf = tr.bass[Math.floor(bgmStep / 2) % tr.bass.length];
+      bgmStep++;
+      if (mf) {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = tr.wave; o.frequency.value = mf;
+        g.gain.setValueAtTime(0.65, t);
+        g.gain.exponentialRampToValueAtTime(0.01, t + 0.11);
+        o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + 0.12);
+      }
+      if (bgmStep % 2 === 1 && bf) {
+        const bo = ac.createOscillator(), bg = ac.createGain();
+        bo.type = "triangle"; bo.frequency.value = bf;
+        bg.gain.setValueAtTime(0.85, t);
+        bg.gain.exponentialRampToValueAtTime(0.01, t + 0.13);
+        bo.connect(bg); bg.connect(bgmGain); bo.start(t); bo.stop(t + 0.14);
+      }
+    }, tr.bpm);
+  }
+
+  function playFireballSfx(crit) {
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    // Shoot chirp
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "square";
+    o.frequency.setValueAtTime(crit ? 980 : 720, t);
+    o.frequency.exponentialRampToValueAtTime(280, t + 0.14);
+    g.gain.setValueAtTime(0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.17);
+  }
+
+  function playImpactSfx(ok, crit) {
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    // Noise burst
+    const len = Math.floor(ac.sampleRate * 0.28);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const ns = ac.createBufferSource(); ns.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = "bandpass";
+    bp.frequency.value = ok ? (crit ? 1100 : 760) : 320;
+    const ng = ac.createGain();
+    ng.gain.setValueAtTime(ok ? 0.28 : 0.34, t);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    ns.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+    ns.start(t); ns.stop(t + 0.26);
+
+    if (ok) {
+      const notes = crit ? [523, 659, 784, 1047, 1319] : [523, 659, 784, 1047];
+      notes.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "square"; o.frequency.setValueAtTime(f, t + i * 0.045);
+        g.gain.setValueAtTime(0.11, t + i * 0.045);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.045 + 0.18);
+        o.connect(g); g.connect(ac.destination); o.start(t + i * 0.045); o.stop(t + i * 0.045 + 0.2);
+      });
+    } else {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(190, t);
+      o.frequency.exponentialRampToValueAtTime(55, t + 0.35);
+      g.gain.setValueAtTime(0.2, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.4);
+    }
+  }
+
+  function playVictoryJingle() {
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    [523, 659, 784, 1047, 784, 1047].forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "square"; o.frequency.setValueAtTime(f, t + i * 0.09);
+      g.gain.setValueAtTime(0.13, t + i * 0.09);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.09 + 0.24);
+      o.connect(g); g.connect(ac.destination); o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.25);
     });
   }
-  function ans(b,opt,q){
-    if(locked)return; locked=true; if(!bt&&bgmOn)startBgm();
-    const ok=opt===q.a;
-    document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-    b.classList.add(ok?'ok':'ng');
-    if(!ok) document.querySelectorAll('.opt').forEach(x=>{if(x.textContent===q.a)x.classList.add('ok');});
-    sfx(ok);
-    if(ok){
-      score+=100; bossHp=Math.max(0,bossHp-Math.ceil(100/list.length));
-      document.getElementById('hpBoss').style.width=bossHp+'%';
-      document.getElementById('vsTxt').textContent='💥 HIT!';
-      const fb=document.getElementById('fBoss'); fb.classList.remove('hit'); void fb.offsetWidth; fb.classList.add('hit');
-    }else{
-      heroHp=Math.max(0,heroHp-20);
-      document.getElementById('hpHero').style.width=heroHp+'%';
-      document.getElementById('vsTxt').textContent='🔥 OUCH!';
-      const fh=document.getElementById('fHero'); fh.classList.remove('hit'); void fh.offsetWidth; fh.classList.add('hit');
-    }
-    document.getElementById('sc').textContent=`${score} PT`;
-    document.getElementById('qPas').innerHTML=q.pas.replace('___',`<b style="color:#15803d;background:#dcfce7;">${q.a}</b>`);
-    document.getElementById('expTxt').textContent=(ok?'✅ 명중! ':'❌ 피격! ')+q.tip;
-    document.getElementById('exp').classList.add('show');
+
+  function duckBgm(duck) {
+    if (!bgmGain || !ac) return;
+    bgmGain.gain.setTargetAtTime(duck ? 0.008 : 0.042, ac.currentTime, 0.05);
   }
-  document.getElementById('btnNext').onclick=()=>{ qi++; render(); };
-  document.getElementById('btnBgm').onclick=()=>{ bgmOn=!bgmOn; document.getElementById('btnBgm').textContent=bgmOn?'🎵 BGM':'🔇 OFF'; if(bgmOn)startBgm(); else clearInterval(bt); };
-  render();
+
+  function speakEn(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    duckBgm(true);
+    u.onend = u.onerror = () => duckBgm(false);
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ================= LAVA CASTLE 60FPS BOSS BATTLE CANVAS ================= */
+  const cv = document.getElementById("bossCanvas");
+  const ctx = cv.getContext("2d");
+  let cw = 400, ch = 150, dpr = 1;
+
+  function resizeArena() {
+    const r = cv.parentElement.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(200, r.width);
+    ch = Math.max(115, r.height);
+    cv.width = Math.floor(cw * dpr);
+    cv.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeArena);
+
+  let heroJump = 0, heroHurt = 0;
+  let bossRecoil = 0, bossFallY = 0, bridgeBroken = false;
+  let projectiles = []; // { x, y, vx, vy, type:'fire'|'star'|'flame', r, cbDone }
+  let particles = [];
+  let dmgPopups = [];
+  let pendingImpactCb = null;
+
+  function launchHeroAttack(isCrit, dmgText, onHit) {
+    heroJump = 1.0;
+    playFireballSfx(isCrit);
+    const startX = cw * 0.22;
+    const startY = ch - 56;
+    projectiles.push({
+      x: startX,
+      y: startY,
+      vx: cw * 1.45,
+      vy: -70,
+      type: isCrit ? "star" : "fire",
+      r: isCrit ? 12 : 8,
+      targetX: cw * 0.74,
+      dmgText,
+      onHit
+    });
+  }
+
+  function launchBossFlame(onHit) {
+    playFireballSfx(false);
+    const startX = cw * 0.70;
+    const startY = ch - 68;
+    projectiles.push({
+      x: startX,
+      y: startY,
+      vx: -cw * 1.35,
+      vy: 15,
+      type: "flame",
+      r: 13,
+      targetX: cw * 0.20,
+      dmgText: "-1 ❤️",
+      onHit
+    });
+  }
+
+  function spawnExplosion(x, y, cols, count) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 50 + Math.random() * 145;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 20,
+        life: 0.7 + Math.random() * 0.35,
+        sz: 2.5 + Math.random() * 4,
+        col: cols[i % cols.length]
+      });
+    }
+  }
+
+  let arenaLast = performance.now();
+  function renderArena(now) {
+    requestAnimationFrame(renderArena);
+    if (!document.getElementById("gameScreen").classList.contains("active")) {
+      arenaLast = now;
+      return;
+    }
+    const dt = Math.min(0.05, (now - arenaLast) / 1000);
+    arenaLast = now;
+
+    if (heroJump > 0) heroJump = Math.max(0, heroJump - dt * 2.4);
+    if (heroHurt > 0) heroHurt = Math.max(0, heroHurt - dt * 2.0);
+    if (bossRecoil > 0) bossRecoil = Math.max(0, bossRecoil - dt * 2.2);
+    if (bridgeBroken && bossFallY < 160) bossFallY += 260 * dt;
+
+    const bridgeY = ch - 34;
+
+    // 1. Dark Castle Brick Wall Background
+    const bg = ctx.createLinearGradient(0, 0, 0, ch);
+    bg.addColorStop(0, "#12071a");
+    bg.addColorStop(0.65, "#2b1024");
+    bg.addColorStop(1, "#7c2d12");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // Subtle stone bricks
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+    ctx.lineWidth = 1.5;
+    for (let row = 0; row < 6; row++) {
+      const y = row * 22;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+      const off = (row % 2) * 20;
+      for (let x = off; x < cw; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 22); ctx.stroke();
+      }
+    }
+
+    // Flickering Wall Torches (left & right)
+    [cw * 0.14, cw * 0.50, cw * 0.86].forEach((tx, idx) => {
+      const ty = 34;
+      ctx.fillStyle = "#78350f";
+      ctx.fillRect(tx - 3, ty, 6, 16);
+      const flick = Math.sin(now * 0.02 + idx * 2) * 3;
+      const tg = ctx.createRadialGradient(tx, ty - 4, 2, tx, ty - 4, 24 + flick);
+      tg.addColorStop(0, "rgba(254, 240, 138, 0.9)");
+      tg.addColorStop(0.5, "rgba(249, 115, 22, 0.35)");
+      tg.addColorStop(1, "rgba(249, 115, 22, 0)");
+      ctx.fillStyle = tg;
+      ctx.beginPath(); ctx.arc(tx, ty - 4, 24 + flick, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath(); ctx.arc(tx, ty - 3, 4.5 + flick * 0.25, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // 2. Bubbling Lava Pool at Bottom!
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(0, ch - 18, cw, 18);
+    ctx.fillStyle = "#f97316";
+    for (let x = 0; x < cw + 24; x += 24) {
+      const wy = ch - 18 + Math.sin(now * 0.008 + x * 0.15) * 3;
+      ctx.beginPath(); ctx.arc(x, wy, 14, Math.PI, 0); ctx.fill();
+    }
+    ctx.fillStyle = "#fde047";
+    for (let i = 0; i < 6; i++) {
+      const bx = ((i * 83 + now * 0.02) % cw);
+      const by = ch - 10 + Math.sin(now * 0.01 + i) * 3;
+      ctx.beginPath(); ctx.arc(bx, by, 3, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 3. Stone Platforms & Hanging Chain Bridge
+    // Left Hero Stone Platform
+    ctx.fillStyle = "#475569"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.fillRect(0, bridgeY, cw * 0.28, 18); ctx.strokeRect(0, bridgeY, cw * 0.28, 18);
+    // Right Axe Platform
+    ctx.fillRect(cw * 0.88, bridgeY, cw * 0.12, 18); ctx.strokeRect(cw * 0.88, bridgeY, cw * 0.12, 18);
+
+    // Bridge Planks (collapses when boss defeated!)
+    if (!bridgeBroken) {
+      ctx.fillStyle = "#b45309";
+      for (let x = cw * 0.28; x < cw * 0.88; x += 18) {
+        ctx.fillRect(x, bridgeY + 2, 16, 10);
+        ctx.strokeRect(x, bridgeY + 2, 16, 10);
+      }
+      // Glowing Axe on far right!
+      const ax = cw * 0.92, ay = bridgeY - 22 + Math.sin(now * 0.008) * 3;
+      ctx.fillStyle = "#92400e"; ctx.fillRect(ax, ay, 4, 20);
+      ctx.fillStyle = "#fde047"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(ax - 8, ay + 2); ctx.lineTo(ax + 4, ay + 5); ctx.lineTo(ax - 8, ay + 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // 4. Draw Fire Mario Hero (Left)
+    const hx = cw * 0.16;
+    const hy = bridgeY - Math.sin(heroJump * Math.PI) * 28;
+    const hShake = heroHurt > 0 ? Math.sin(now * 0.07) * 6 : 0;
+    drawFireMario(hx + hShake, hy, heroHurt > 0, combo >= 3, now);
+
+    // 5. Draw Spiked Dragon Boss (Right)
+    const bx = cw * 0.74 + (bossRecoil > 0 ? Math.sin(now * 0.07) * 7 : 0);
+    const by = bridgeY + bossFallY - Math.abs(Math.sin(now * 0.004)) * 5;
+    drawDragonBoss(bx, by, bossRecoil > 0, bossHp <= 50 && bossHp > 0, now);
+
+    // 6. Update & Draw Projectiles
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      p.x += p.vx * dt;
+      if (p.type === "fire" || p.type === "star") {
+        p.vy += 460 * dt;
+        p.y += p.vy * dt;
+        if (p.y > bridgeY - 8) { p.y = bridgeY - 8; p.vy = -170; } // classic Mario bouncing fireball!
+      } else {
+        p.y += p.vy * dt;
+      }
+
+      // Draw glowing projectile
+      ctx.save();
+      if (p.type === "star") {
+        ctx.fillStyle = "#fde047";
+        ctx.shadowColor = "#fde047"; ctx.shadowBlur = 16;
+        drawStarShape(p.x, p.y, 5, p.r + 3, p.r * 0.5, now * 0.015);
+      } else if (p.type === "fire") {
+        ctx.fillStyle = "#f97316";
+        ctx.shadowColor = "#fde047"; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.52, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // Boss purple/red dragon flame
+        ctx.fillStyle = "#ef4444";
+        ctx.shadowColor = "#f43f5e"; ctx.shadowBlur = 16;
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.4, p.r * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath(); ctx.ellipse(p.x - 4, p.y, p.r * 0.7, p.r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      // Check impact
+      const hitBoss = (p.vx > 0 && p.x >= p.targetX);
+      const hitHero = (p.vx < 0 && p.x <= p.targetX);
+      if (hitBoss || hitHero) {
+        if (hitBoss) {
+          bossRecoil = 1.0;
+          spawnExplosion(p.x, p.y, p.type === "star" ? ["#fde047","#38bdf8","#fff","#f97316"] : ["#fde047","#f97316","#ef4444"], p.type === "star" ? 36 : 24);
+          dmgPopups.push({ x: bx, y: by - 64, txt: p.dmgText, col: p.type === "star" ? "#38bdf8" : "#fde047", life: 1.2 });
+        } else {
+          heroHurt = 1.0;
+          spawnExplosion(p.x, p.y, ["#ef4444","#fb7185","#fde047"], 22);
+          dmgPopups.push({ x: hx, y: hy - 54, txt: p.dmgText, col: "#fda4af", life: 1.2 });
+        }
+        const cb = p.onHit;
+        projectiles.splice(i, 1);
+        if (cb) cb();
+      }
+    }
+
+    // 7. Particles & Damage Popups
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.life -= dt;
+      pt.vy += 260 * dt;
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      ctx.globalAlpha = Math.max(0, pt.life);
+      ctx.fillStyle = pt.col;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.sz, 0, Math.PI * 2); ctx.fill();
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
+
+    for (let i = dmgPopups.length - 1; i >= 0; i--) {
+      const dp = dmgPopups[i];
+      dp.life -= dt;
+      dp.y -= 28 * dt;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, dp.life * 1.4);
+      ctx.font = "900 16px sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#0f172a";
+      ctx.strokeText(dp.txt, dp.x, dp.y);
+      ctx.fillStyle = dp.col;
+      ctx.fillText(dp.txt, dp.x, dp.y);
+      ctx.restore();
+      if (dp.life <= 0) dmgPopups.splice(i, 1);
+    }
+  }
+
+  function drawStarShape(cx, cy, spikes, outerR, innerR, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const a = rot + (i * Math.PI) / spikes;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawFireMario(x, y, hurt, starPower, t) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (hurt && Math.floor(t / 60) % 2 === 0) ctx.globalAlpha = 0.45;
+    if (starPower) {
+      ctx.shadowColor = "#fde047";
+      ctx.shadowBlur = 14;
+    }
+    // Shoes
+    ctx.fillStyle = "#78350f"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.fillRect(-12, -8, 10, 8); ctx.strokeRect(-12, -8, 10, 8);
+    ctx.fillRect(2, -8, 10, 8); ctx.strokeRect(2, -8, 10, 8);
+    // White Fire-Mario Shirt & Red Overalls
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(-12, -26, 24, 18); ctx.strokeRect(-12, -26, 24, 18);
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(-9, -22, 18, 14); ctx.strokeRect(-9, -22, 18, 14);
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(-6, -20, 3, 3); ctx.fillRect(3, -20, 3, 3);
+    // Outstretched Throwing Arm
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(10, -24, 9, 6); ctx.strokeRect(10, -24, 9, 6);
+    // Head
+    ctx.fillStyle = "#fed7aa";
+    ctx.beginPath(); ctx.arc(0, -34, 10.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Mustache & Eye
+    ctx.fillStyle = "#451a03";
+    ctx.fillRect(2, -31, 9, 3.5);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(4, -37, 2.5, 4);
+    // Iconic Red Cap
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath(); ctx.arc(0, -38, 11, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillRect(-2, -40, 16, 4); ctx.strokeRect(-2, -40, 16, 4);
+    ctx.restore();
+  }
+
+  function drawDragonBoss(x, y, recoil, enraged, t) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (recoil && Math.floor(t / 55) % 2 === 0) ctx.filter = "brightness(2.2)";
+    if (enraged) {
+      ctx.shadowColor = "#ef4444";
+      ctx.shadowBlur = 16;
+    }
+    // Spiked Green Shell on Back
+    ctx.fillStyle = "#15803d"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.ellipse(12, -32, 18, 24, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // White Shell Spikes
+    ctx.fillStyle = "#ffffff";
+    [[-46, 24], [-34, 29], [-20, 27]].forEach(([sy, sx]) => {
+      ctx.beginPath(); ctx.moveTo(sx - 5, sy - 4); ctx.lineTo(sx + 9, sy); ctx.lineTo(sx - 5, sy + 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    });
+    // Yellow Plated Belly
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.ellipse(-2, -26, 15, 19, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Legs
+    ctx.fillStyle = "#16a34a";
+    ctx.fillRect(-13, -12, 10, 12); ctx.strokeRect(-13, -12, 10, 12);
+    ctx.fillRect(3, -12, 10, 12); ctx.strokeRect(3, -12, 10, 12);
+    // Claws
+    ctx.fillStyle = "#22c55e";
+    ctx.fillRect(-23, -32, 13, 8); ctx.strokeRect(-23, -32, 13, 8);
+    // Boss Head
+    ctx.fillStyle = "#16a34a";
+    ctx.beginPath(); ctx.arc(-6, -50, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Snout
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath(); ctx.ellipse(-16, -46, 9, 6.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Horns & Red Hair
+    ctx.fillStyle = "#fef9c3";
+    ctx.beginPath(); ctx.moveTo(-12, -62); ctx.lineTo(-16, -73); ctx.lineTo(-6, -63); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(2, -62); ctx.lineTo(8, -73); ctx.lineTo(6, -61); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath(); ctx.arc(-4, -63, 6, Math.PI, 0); ctx.fill();
+    // Angry Glowing Eye
+    ctx.fillStyle = enraged ? "#fde047" : "#ef4444";
+    ctx.fillRect(-13, -55, 6, 4);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(-12, -54, 2.5, 2.5);
+    ctx.restore();
+  }
+
+  requestAnimationFrame(renderArena);
+
+  /* ================= GAMEPLAY LOGIC ================= */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let selectedStage = "basic";
+  let deck = [];
+  let qi = 0;
+  let score = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let okCnt = 0;
+  let heroHearts = 5;
+  let bossHp = 100;
+  let wrongs = [];
+  let locked = false;
+  let curQ = null;
+  let curFullSent = "";
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (id !== "gameScreen") {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+  }
+
+  function showBanner(text, isBad) {
+    const el = document.getElementById("battleBanner");
+    el.textContent = text;
+    el.classList.toggle("bad", !!isBad);
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 950);
+  }
+
+  function startBattle(stageKey, customDeck) {
+    selectedStage = stageKey;
+    if (customDeck && customDeck.length) {
+      deck = shuffle(customDeck);
+    } else if (stageKey === "basic") {
+      deck = shuffle(BASIC_QS);
+    } else if (stageKey === "hard") {
+      deck = shuffle(HARD_QS);
+    } else {
+      deck = shuffle([...BASIC_QS, ...HARD_QS]);
+    }
+
+    qi = 0; score = 0; combo = 0; maxCombo = 0; okCnt = 0;
+    heroHearts = 5; bossHp = 100; wrongs = []; locked = false;
+    projectiles = []; particles = []; dmgPopups = [];
+    bridgeBroken = false; bossFallY = 0;
+
+    showScreen("gameScreen");
+    resizeArena();
+    startBgm();
+    updateHud();
+    renderQuestion();
+  }
+
+  function updateHud() {
+    document.getElementById("hudScore").textContent = `${score.toLocaleString()} PT`;
+    const cb = document.getElementById("hudCombo");
+    if (combo >= 2) {
+      cb.textContent = combo >= 3 ? `⭐ ${combo}연속 MAX` : `🔥 ${combo}연속`;
+      cb.classList.add("show");
+    } else {
+      cb.classList.remove("show");
+    }
+    document.getElementById("heroHpTxt").textContent = "❤️".repeat(heroHearts) + "🖤".repeat(Math.max(0, 5 - heroHearts));
+    document.getElementById("heroHpBar").style.width = (heroHearts / 5 * 100) + "%";
+    const clampedBoss = Math.max(0, Math.round(bossHp));
+    document.getElementById("bossHpTxt").textContent = clampedBoss + "%";
+    document.getElementById("bossHpBar").style.width = clampedBoss + "%";
+    document.getElementById("phaseBadge").textContent = (bossHp <= 50 && bossHp > 0) ? "🔥 각성" : "VS";
+  }
+
+  function renderQuestion() {
+    document.getElementById("expBox").classList.remove("show");
+    if (qi >= deck.length || heroHearts <= 0 || bossHp <= 0) {
+      finishBattle();
+      return;
+    }
+
+    curQ = deck[qi];
+    locked = false;
+    updateHud();
+
+    document.getElementById("qTag").textContent = curQ.tag;
+    document.getElementById("qNum").textContent = `ROUND ${qi + 1} / ${deck.length}`;
+    document.getElementById("qAct").textContent = "능동: " + curQ.act;
+    document.getElementById("qPas").innerHTML = curQ.pas.replace("___", "<span class=\"q-blank\" id=\"qBlank\">___</span>");
+    document.getElementById("qKo").textContent = curQ.k;
+
+    const ch = document.getElementById("choices");
+    ch.innerHTML = "";
+    shuffle([curQ.a, ...curQ.w]).forEach(opt => {
+      const b = document.createElement("button");
+      b.className = "cbtn";
+      b.textContent = opt;
+      b.addEventListener("click", () => onAnswer(b, opt));
+      ch.appendChild(b);
+    });
+  }
+
+  function onAnswer(btn, opt) {
+    if (locked) return;
+    locked = true;
+    initAC();
+    if (!bgmTimer && bgmIdx > 0) startBgm();
+
+    const ok = opt === curQ.a;
+    document.querySelectorAll("#choices .cbtn").forEach(x => x.disabled = true);
+    btn.classList.add(ok ? "ok" : "ng");
+    if (!ok) {
+      document.querySelectorAll("#choices .cbtn").forEach(x => {
+        if (x.textContent === curQ.a) x.classList.add("ok");
+      });
+    }
+
+    const bl = document.getElementById("qBlank");
+    if (bl) { bl.textContent = curQ.a; bl.classList.add("ok"); }
+    curFullSent = curQ.pas.replace("___", curQ.a);
+
+    if (ok) {
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+      okCnt++;
+      const isCrit = combo >= 3;
+      const baseDmg = 100 / Math.max(1, deck.length);
+      const dmg = Math.ceil(isCrit ? baseDmg * 1.25 : baseDmg);
+      const pt = isCrit ? 150 : 100;
+      score += pt;
+
+      launchHeroAttack(isCrit, isCrit ? `⭐ CRITICAL -${dmg}%!` : `🔥 -${dmg}%`, () => {
+        bossHp = Math.max(0, bossHp - dmg);
+        if (qi === deck.length - 1 && bossHp > 0 && wrongs.length === 0) bossHp = 0;
+        if (bossHp <= 0) {
+          bridgeBroken = true;
+          playVictoryJingle();
+          showBanner("👑 BOSS DEFEATED!!", false);
+        } else {
+          playImpactSfx(true, isCrit);
+          showBanner(isCrit ? `⭐ SUPER FIREBALL! +${pt}` : `🔥 DIRECT HIT! +${pt}`, false);
+        }
+        updateHud();
+        openExplanation(true, isCrit, pt);
+      });
+    } else {
+      combo = 0;
+      if (!wrongs.includes(curQ)) wrongs.push(curQ);
+      launchBossFlame(() => {
+        heroHearts = Math.max(0, heroHearts - 1);
+        playImpactSfx(false, false);
+        const app = document.getElementById("app");
+        app.classList.remove("hit-shake"); void app.offsetWidth; app.classList.add("hit-shake");
+        showBanner("🐉 DRAGON FLAME!!", true);
+        updateHud();
+        openExplanation(false, false, 0);
+      });
+    }
+  }
+
+  function openExplanation(ok, isCrit, pt) {
+    const h = document.getElementById("expHead");
+    if (ok) {
+      h.textContent = isCrit ? `⭐ ${combo}연속 스타 크리티컬! (+${pt} PT)` : `🔥 파이어볼 명중! (+${pt} PT)`;
+      h.style.color = "#15803d";
+    } else {
+      h.textContent = "🐉 쿠파 화염 피격! 수동태 공식을 확인해요!";
+      h.style.color = "#dc2626";
+    }
+    document.getElementById("expSent").innerHTML = curQ.pas.replace("___", `<mark>${curQ.a}</mark>`);
+    document.getElementById("expTip").textContent = "💡 " + curQ.tip;
+    document.getElementById("btnNext").textContent = (bossHp <= 0 || heroHearts <= 0 || qi + 1 >= deck.length) ? "🏆 결전 결과 보기 ▶" : "다음 공격 ▶";
+    setTimeout(() => {
+      document.getElementById("expBox").classList.add("show");
+      speakEn(curFullSent);
+    }, 220);
+  }
+
+  function finishBattle() {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+    const answered = Math.max(1, qi);
+    const acc = Math.round((okCnt / answered) * 100);
+    const heroWin = heroHearts > 0 && (bossHp <= 0 || acc >= 60);
+
+    if (heroWin && wrongs.length === 0) {
+      document.getElementById("resEmoji").textContent = "👑";
+      document.getElementById("resTitle").textContent = "PERFECT! 용암성 완전 제패!";
+      document.getElementById("resSub").textContent = "단 한 번도 피격당하지 않고 쿠파 보스를 물리쳤습니다!";
+    } else if (heroWin) {
+      document.getElementById("resEmoji").textContent = "🏆";
+      document.getElementById("resTitle").textContent = "BOSS CLEAR! 수동태 승리!";
+      document.getElementById("resSub").textContent = `남은 하트 ${heroHearts}개로 용암성 다리를 무너뜨렸어요!`;
+    } else {
+      document.getElementById("resEmoji").textContent = "🔥";
+      document.getElementById("resTitle").textContent = "쿠파의 화염에 당했어요!";
+      document.getElementById("resSub").textContent = "틀린 수동태 공식을 확인하고 다시 반격해 보세요!";
+    }
+
+    document.getElementById("rScore").textContent = `${score.toLocaleString()} PT`;
+    document.getElementById("rAcc").textContent = `${okCnt}/${answered} (${acc}%)`;
+    document.getElementById("rCombo").textContent = `${maxCombo}연속`;
+
+    const wb = document.getElementById("wrongBox");
+    const rwBtn = document.getElementById("btnRetryWrong");
+    if (wrongs.length === 0) {
+      wb.innerHTML = "<div style=\"text-align:center;padding:28px 10px;color:#4ade80;font-size:15px;font-weight:900;\">✨ 오답 0개! 수동태 보스전 무결점 클리어!</div>";
+      rwBtn.style.display = "none";
+    } else {
+      wb.innerHTML = `<div style="color:#fda4af;font-weight:900;font-size:13px;margin-bottom:7px;">❌ 피격당한 수동태 복습 (${wrongs.length}개)</div>` +
+        wrongs.map(q => `<div class="w-item"><div><b>[${q.tag}]</b> ${q.pas.replace("___", "[" + q.a + "]")}</div><div style="color:#cbd5e1;font-size:11.5px;margin-top:2px;">💡 ${q.tip}</div></div>`).join("");
+      rwBtn.style.display = "block";
+    }
+    showScreen("resultScreen");
+  }
+
+  /* ================= EVENTS ================= */
+  document.getElementById("stageList").addEventListener("click", (e) => {
+    const b = e.target.closest(".stage-btn");
+    if (!b) return;
+    document.querySelectorAll(".stage-btn").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel");
+    selectedStage = b.dataset.st;
+  });
+
+  document.getElementById("btnStart").addEventListener("click", () => startBattle(selectedStage, null));
+  document.getElementById("btnRetrySame").addEventListener("click", () => startBattle(selectedStage, null));
+  document.getElementById("btnRetryWrong").addEventListener("click", () => startBattle(selectedStage, wrongs));
+  document.getElementById("btnHome").addEventListener("click", () => showScreen("startScreen"));
+  document.getElementById("btnResHome").addEventListener("click", () => showScreen("startScreen"));
+
+  document.getElementById("btnSpeak").addEventListener("click", () => speakEn(curFullSent));
+  document.getElementById("btnNext").addEventListener("click", () => {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    duckBgm(false);
+    qi++;
+    renderQuestion();
+  });
+
+  document.getElementById("btnBgm").addEventListener("click", () => {
+    bgmIdx = (bgmIdx + 1) % 4;
+    const b = document.getElementById("btnBgm");
+    b.textContent = BGM_LABELS[bgmIdx];
+    b.classList.toggle("off", bgmIdx === 0);
+    startBgm();
+  });
+
+  document.getElementById("btnStartFormula").addEventListener("click", () => document.getElementById("formulaModal").classList.add("open"));
+  document.getElementById("btnFormula").addEventListener("click", () => document.getElementById("formulaModal").classList.add("open"));
+  document.getElementById("btnCloseFormula").addEventListener("click", () => document.getElementById("formulaModal").classList.remove("open"));
 })();
 </script>
 </body>
