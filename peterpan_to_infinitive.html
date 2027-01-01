@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>이제, 영어교육전문가에게! 조은쌤클래스 - to부정사 피터팬 어드벤처</title>
-<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="피터팬 to부정사" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - to부정사 용법 피터팬 어드벤처</title>
+<style id="authPrehide">body{visibility:hidden;background:#042f2e;}</style>
 <script>
 (function(){
   function unhide(){ var st = document.getElementById('authPrehide'); if(st) st.remove(); }
@@ -16,142 +19,1589 @@
 })();
 </script>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
-  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#042f2e;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:#fff;}
-  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#042f2e 0%,#0f766e 52%,#134e4a 100%);overflow:hidden;position:relative;}
-  .hud{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:rgba(4,47,46,0.85);font-size:12.5px;font-weight:900;}
-  .hbtn{background:#0d9488;border:1.5px solid #99f6e4;color:#fff;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:900;cursor:pointer;}
+  :root {
+    --night-top: #041c2c;
+    --night-mid: #0c4a5e;
+    --teal: #0d9488;
+    --emerald: #10b981;
+    --gold: #fde047;
+    --gold-deep: #eab308;
+    --ink: #0f172a;
+    --red: #f43f5e;
+    --blue: #2563eb;
+    --amber: #d97706;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #020617;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    color: #fff;
+  }
+  #app {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #041c2c;
+    box-shadow: 0 0 45px rgba(13, 148, 136, 0.45);
+  }
 
-  .sky{flex:0 0 112px;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 16px;border-bottom:2px solid rgba(253,224,71,0.45);}
-  .moon{position:absolute;right:18px;top:12px;font-size:44px;filter:drop-shadow(0 0 14px #fde047);}
-  .peter{font-size:44px;position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 10px #5eead4);}
-  .stars{position:absolute;inset:0;pointer-events:none;font-size:14px;opacity:0.7;}
+  /* Brand Bar - Never Clipped + Back to Menu */
+  .brand-bar {
+    position: relative;
+    z-index: 30;
+    flex: 0 0 auto;
+    background: linear-gradient(90deg, #115e59 0%, #0d9488 50%, #0f766e 100%);
+    color: #fff;
+    padding: max(6px, env(safe-area-inset-top)) 8px 6px;
+    font-size: clamp(11px, 3.1vw, 13.5px);
+    font-weight: 900;
+    border-bottom: 2px solid #fde047;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+  }
+  .brand-back {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(15, 23, 42, 0.52);
+    border: 1.5px solid rgba(253, 224, 71, 0.85);
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+  }
+  .brand-title span { color: #fde047; }
+  .brand-spacer { width: 54px; flex-shrink: 0; }
 
-  .main{flex:1 1 auto;min-height:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:8px;}
-  .qcard{background:#fff;color:#0f172a;border:3px solid #fde047;border-radius:18px;padding:14px 12px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,0.28);}
-  .qsent{font-size:clamp(19px,5.8vw,25px);font-weight:900;line-height:1.35;word-break:keep-all;}
-  .qsent u{color:#0f766e;text-decoration:none;background:#ccfbf1;border-bottom:3px solid #0d9488;padding:0 5px;border-radius:6px;}
-  .qkor{margin-top:7px;font-size:14px;font-weight:800;color:#475569;}
+  .screen {
+    position: relative;
+    z-index: 10;
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .screen.active { display: flex; }
 
-  .opts{display:flex;flex-direction:column;gap:8px;}
-  .opt{width:100%;padding:14px 10px;border-radius:14px;border:2.5px solid #99f6e4;background:rgba(15,23,42,0.72);color:#fff;font-size:16px;font-weight:900;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,0.35);}
-  .opt small{font-size:12px;color:#99f6e4;font-weight:700;}
-  .opt.ok{background:#16a34a;border-color:#bbf7d0;}
-  .opt.ng{background:#e11d48;border-color:#fecdd3;}
+  /* ================= START SCREEN ================= */
+  #startScreen {
+    background: radial-gradient(circle at 80% 15%, #1e40af 0%, #0c4a5e 42%, #041c2c 100%);
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-box {
+    background: rgba(4, 28, 44, 0.78);
+    border: 2.5px solid rgba(253, 224, 71, 0.75);
+    border-radius: 22px;
+    padding: 13px 12px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  }
+  .hero-svg-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+  .float-anim {
+    animation: gentleFloat 1.8s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.55));
+  }
+  @keyframes gentleFloat {
+    from { transform: translateY(0) rotate(-3deg); }
+    to { transform: translateY(-7px) rotate(3deg); }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #0d9488, #16a34a);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #fde047;
+    margin-bottom: 4px;
+  }
+  .hero-box h1 {
+    margin: 2px 0 4px;
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 900;
+    color: #fde047;
+    line-height: 1.18;
+    text-shadow: 0 3px 0 #042f2e;
+  }
+  .hero-box p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #ccfbf1;
+    font-weight: 700;
+    line-height: 1.38;
+  }
+  .hero-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .htag {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(94, 234, 212, 0.16);
+    border: 1px solid rgba(153, 246, 228, 0.45);
+    color: #99f6e4;
+  }
 
-  .exp{background:rgba(15,23,42,0.92);border:2px solid #fde047;border-radius:13px;padding:9px 11px;display:none;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:800;}
-  .exp.show{display:flex;}
+  .course-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sec-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: #99f6e4;
+    padding-left: 4px;
+  }
+  .course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .course-btn {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.78);
+    border: 2px solid rgba(148, 163, 184, 0.4);
+    border-radius: 15px;
+    padding: 10px 12px;
+    color: #fff;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .course-btn:active { transform: scale(0.98); }
+  .course-btn.sel {
+    background: rgba(13, 148, 136, 0.34);
+    border-color: #fde047;
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.25);
+  }
+  .course-btn b { display: block; font-size: 14px; font-weight: 900; color: #fff; }
+  .course-btn.sel b { color: #fde047; }
+  .course-btn small { display: block; font-size: 11px; color: #cbd5e1; margin-top: 2px; font-weight: 600; }
+  .c-pill {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.12);
+    color: #99f6e4;
+  }
+  .course-btn.sel .c-pill { background: #fde047; color: #0f172a; }
+
+  .start-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .btn-fly {
+    width: 100%;
+    padding: 15px 12px;
+    border-radius: 16px;
+    border: 2.5px solid #fde047;
+    background: linear-gradient(90deg, #0d9488 0%, #16a34a 55%, #059669 100%);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #064e3b;
+    cursor: pointer;
+  }
+  .btn-fly:active { transform: translateY(2px); box-shadow: 0 2px 0 #064e3b; }
+  .btn-guide {
+    width: 100%;
+    padding: 10px;
+    border-radius: 13px;
+    border: 2px solid #5eead4;
+    background: rgba(15, 23, 42, 0.78);
+    color: #ccfbf1;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* ================= GAME SCREEN ================= */
+  .hud {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: #041c2c;
+    border-bottom: 1.5px solid rgba(94, 234, 212, 0.35);
+    gap: 4px;
+    z-index: 20;
+  }
+  .hud-g { display: flex; align-items: center; gap: 4px; }
+  .hpill {
+    background: #0f2e3d;
+    border: 1.5px solid #14b8a6;
+    border-radius: 9px;
+    padding: 3px 7px;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .hpill.sc { color: #fde047; border-color: rgba(253, 224, 71, 0.55); }
+  .hpill.cb { background: linear-gradient(90deg, #f59e0b, #e11d48); border-color: #fde047; color: #fff; display: none; }
+  .hpill.cb.show { display: inline-block; }
+  .hbtn {
+    background: #134e4a;
+    border: 1.5px solid #5eead4;
+    color: #fff;
+    border-radius: 9px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hbtn.off { background: #1e293b; border-color: #475569; color: #94a3b8; }
+
+  /* Magical Neverland Flight Canvas */
+  .sky-stage {
+    position: relative;
+    flex: 0 0 clamp(128px, 24dvh, 172px);
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 3px solid #fde047;
+    background: #041c2c;
+  }
+  #skyCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .sky-status {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .sky-chip {
+    background: rgba(4, 28, 44, 0.78);
+    border: 1.5px solid rgba(253, 224, 71, 0.65);
+    color: #fde047;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 900;
+    backdrop-filter: blur(4px);
+  }
+  .sky-shout {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%) scale(0.5);
+    font-size: clamp(22px, 6.8vw, 30px);
+    font-weight: 900;
+    color: #fde047;
+    text-shadow: 0 3px 0 #042f2e, 0 0 16px rgba(253, 224, 71, 0.75);
+    -webkit-text-stroke: 1px #0f172a;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 8;
+    transition: all 0.2s cubic-bezier(.18,.89,.32,1.28);
+  }
+  .sky-shout.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .sky-shout.bad { color: #fda4af; text-shadow: 0 3px 0 #4c0519; }
+
+  /* Main Quiz Area */
+  .quiz-area {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: linear-gradient(180deg, #0b2d3b 0%, #061b26 100%);
+    padding: 9px 11px max(11px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+  }
+
+  .q-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #ffffff;
+    color: var(--ink);
+    border: 3.5px solid #fde047;
+    border-radius: 18px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    position: relative;
+  }
+  .q-top-meta {
+    position: absolute;
+    top: 7px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .q-prompt-tag {
+    font-size: 11px;
+    font-weight: 900;
+    color: #0f766e;
+    background: #ccfbf1;
+    border: 1.5px solid #14b8a6;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .q-pron-btn {
+    background: #dbeafe;
+    border: 1.5px solid #2563eb;
+    color: #1d4ed8;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .q-en {
+    margin-top: 14px;
+    font-size: clamp(20px, 6vw, 27px);
+    font-weight: 900;
+    line-height: 1.32;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .q-en .to-hl {
+    color: #0f766e;
+    background: #fef08a;
+    border-bottom: 3.5px solid #0d9488;
+    padding: 0 6px;
+    border-radius: 7px;
+    display: inline-block;
+  }
+  .q-ko {
+    margin-top: 7px;
+    font-size: clamp(13.5px, 4vw, 16.5px);
+    font-weight: 800;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 11px;
+    border-radius: 9px;
+  }
+
+  /* 3 Usage Choice Buttons */
+  .usage-btns {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .ubtn {
+    width: 100%;
+    padding: 12px 12px;
+    border-radius: 14px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+    transition: transform 0.08s;
+  }
+  .ubtn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+  .ubtn:disabled { cursor: default; }
+  .ubtn.noun { background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%); border-color: #93c5fd; }
+  .ubtn.adj  { background: linear-gradient(90deg, #047857 0%, #10b981 100%); border-color: #6ee7b7; }
+  .ubtn.adv  { background: linear-gradient(90deg, #b45309 0%, #f59e0b 100%); border-color: #fde68a; }
+  .ubtn.ok   { background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%); border-color: #bbf7d0; transform: scale(1.01); }
+  .ubtn.ng   { background: linear-gradient(90deg, #be123c 0%, #f43f5e 100%); border-color: #fecdd3; }
+  .ubtn-main { font-size: clamp(15.5px, 4.6vw, 18px); font-weight: 900; }
+  .ubtn-sub  { font-size: clamp(11px, 3.2vw, 12.5px); font-weight: 700; opacity: 0.92; text-align: right; }
+
+  /* Explanation Overlay */
+  .exp-panel {
+    position: absolute;
+    inset: 9px 11px max(11px, env(safe-area-inset-bottom));
+    background: #fefce8;
+    color: var(--ink);
+    border: 4px solid #fde047;
+    border-radius: 18px;
+    padding: 12px 13px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    z-index: 20;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    animation: popIn .22s ease;
+  }
+  .exp-panel.show { display: flex; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.93); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .exp-head { font-size: clamp(17px, 5vw, 21px); font-weight: 900; }
+  .exp-role-pill {
+    display: inline-block;
+    background: #0f172a;
+    color: #fde047;
+    font-size: 12.5px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin: 2px auto 0;
+  }
+  .exp-sent {
+    background: #e0f2fe;
+    border: 2px solid #0284c7;
+    border-radius: 13px;
+    padding: 9px 10px;
+    font-size: clamp(17px, 5vw, 21px);
+    font-weight: 900;
+    color: #0c4a6e;
+    line-height: 1.32;
+  }
+  .exp-sent .to-hl {
+    background: #fde047;
+    color: #0f172a;
+    padding: 0 5px;
+    border-radius: 5px;
+  }
+  .exp-tip {
+    background: #fef08a;
+    border: 2px solid #ca8a04;
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: clamp(13.5px, 4vw, 16px);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.42;
+    word-break: keep-all;
+  }
+  .exp-btns {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+  }
+  .ebtn {
+    padding: 12px 8px;
+    border-radius: 13px;
+    border: 2.5px solid var(--ink);
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .ebtn:active { transform: translateY(2px); }
+  .ebtn.sp { background: #dbeafe; color: #1e3a8a; }
+  .ebtn.nx { background: #16a34a; color: #fff; }
+
+  /* ================= RESULT SCREEN ================= */
+  #resultScreen {
+    background: radial-gradient(circle at 50% 15%, #115e59 0%, #041c2c 70%);
+    padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-card {
+    background: rgba(15, 23, 42, 0.8);
+    border: 2.5px solid #fde047;
+    border-radius: 20px;
+    padding: 15px 12px;
+    text-align: center;
+  }
+  .res-card h2 { margin: 4px 0; font-size: 21px; font-weight: 900; color: #fde047; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .rstat {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    padding: 8px 4px;
+  }
+  .rstat small { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
+  .rstat b { font-size: 17px; color: #fff; }
+  .wrong-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(15, 23, 42, 0.68);
+    border: 1.5px solid rgba(94, 234, 212, 0.35);
+    border-radius: 15px;
+    padding: 10px;
+  }
+  .w-item {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .w-item b { color: #fde047; }
+  .res-actions { display: flex; flex-direction: column; gap: 7px; }
+  .res-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #fde047;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  /* ================= GUIDE MODAL ================= */
+  .modal-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.84);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-height: 84dvh;
+    background: #fff;
+    color: var(--ink);
+    border: 3.5px solid #0d9488;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-head {
+    background: #042f2e;
+    color: #fde047;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .modal-body {
+    padding: 12px 13px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 12.8px;
+    line-height: 1.48;
+  }
+  .g-block {
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    border: 2px solid #cbd5e1;
+    border-left-width: 6px;
+  }
+  .g-block.b-noun { background: #eff6ff; border-left-color: #2563eb; }
+  .g-block.b-adj  { background: #ecfdf5; border-left-color: #10b981; }
+  .g-block.b-adv  { background: #fffbeb; border-left-color: #f59e0b; }
+  .g-block b { display: block; font-size: 13.5px; margin-bottom: 3px; color: #0f172a; }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#115e59 0%,#0d9488 50%,#0f766e 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
-  <div class="hud">
-    <span>🧚 네버랜드 비행 · <span id="prog">1/18</span></span>
-    <span style="color:#fde047;" id="sc">0 PT</span>
-    <button class="hbtn" id="btnBgm">🎵 요정음</button>
+  <div class="brand-bar">
+    <a class="brand-back" href="index.html">◀ 메뉴판</a>
+    <div class="brand-title">이제, 영어교육전문가에게! <span>조은쌤클래스</span></div>
+    <span class="brand-spacer"></span>
   </div>
 
-  <div class="sky">
-    <div class="stars"><span style="position:absolute;left:18%;top:16px;">✨</span><span style="position:absolute;left:45%;top:32px;">⭐</span><span style="position:absolute;left:68%;top:18px;">✨</span></div>
-    <div class="moon">🌕</div>
-    <div class="peter" id="peter">🧚‍♂️✨</div>
-  </div>
-
-  <div class="main">
-    <div class="qcard">
-      <div style="font-size:11.5px;font-weight:900;color:#0d9488;margin-bottom:5px;">밑줄 친 to부정사의 용법을 고르세요!</div>
-      <div class="qsent" id="qSent"></div>
-      <div class="qkor" id="qKor"></div>
+  <!-- ================= START SCREEN ================= -->
+  <section id="startScreen" class="screen active">
+    <div class="hero-box">
+      <div class="hero-svg-wrap">
+        <!-- Custom Peter Pan & Tinker Bell SVG -->
+        <svg class="float-anim" width="96" height="68" viewBox="0 0 110 76" xmlns="http://www.w3.org/2000/svg">
+          <!-- Glowing Moon behind -->
+          <circle cx="84" cy="22" r="16" fill="#fef08a" opacity="0.92"/>
+          <!-- Fairy dust sparkles -->
+          <circle cx="24" cy="48" r="3" fill="#fde047"/><circle cx="14" cy="56" r="2" fill="#99f6e4"/><circle cx="34" cy="58" r="2.5" fill="#fde047"/>
+          <!-- Peter Pan Cape & Green Tunic -->
+          <path d="M26 42 Q44 36 58 46 L42 56 Z" fill="#15803d"/>
+          <path d="M36 38 L62 34 L58 50 L36 48 Z" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+          <!-- Legs flying -->
+          <path d="M36 46 L18 54 M38 42 L22 44" stroke="#166534" stroke-width="5" stroke-linecap="round"/>
+          <!-- Arms outstretched -->
+          <path d="M58 37 L78 28" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="62" cy="26" r="10.5" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+          <!-- Iconic Pointed Green Cap + Red Feather -->
+          <polygon points="50,24 72,22 54,10" fill="#16a34a" stroke="#0f172a" stroke-width="2"/>
+          <path d="M56 16 Q66 6 76 10" stroke="#ef4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- Eye & Smile -->
+          <circle cx="66" cy="25" r="1.8" fill="#0f172a"/>
+          <path d="M64 30 Q67 32 70 29" stroke="#0f172a" stroke-width="1.6" fill="none"/>
+          <!-- Tinker Bell Glowing Orb -->
+          <circle cx="92" cy="46" r="6" fill="#fef08a"/>
+          <ellipse cx="86" cy="43" rx="6" ry="3" fill="#bae6fd" transform="rotate(-25 86 43)"/>
+          <ellipse cx="98" cy="43" rx="6" ry="3" fill="#bae6fd" transform="rotate(25 98 43)"/>
+        </svg>
+      </div>
+      <div class="hero-badge">NEVERLAND FLIGHT · to부정사 3대 용법</div>
+      <h1>🧚 to부정사 용법<br>피터팬 어드벤처!</h1>
+      <p>명사적·형용사적·부사적 용법을 맞히며<br>팅커벨 요정 가루를 타고 네버랜드로 날아가요!</p>
+      <div class="hero-tags">
+        <span class="htag">📘 명사적 (~하는 것)</span>
+        <span class="htag">📗 형용사적 (~할)</span>
+        <span class="htag">📙 부사적 (~위해/해서)</span>
+      </div>
     </div>
 
-    <div class="opts" id="opts">
-      <button class="opt" data-v="명사적"><span>📘 명사적 용법</span><small>~하는 것 (주어·목적어·보어)</small></button>
-      <button class="opt" data-v="형용사적"><span>📗 형용사적 용법</span><small>~할 / ~하는 (앞 명사 수식)</small></button>
-      <button class="opt" data-v="부사적"><span>📙 부사적 용법</span><small>~하기 위해 / ~해서 (목적·감정·근거)</small></button>
+    <div class="course-section">
+      <div class="sec-label">🗺️ 비행 코스를 선택하세요 (총 30문항 완비)</div>
+      <div class="course-list" id="courseList">
+        <button class="course-btn sel" data-c="core">
+          <div>
+            <b>✨ 기초 핵심 비행 15</b>
+            <small>명사·형용사·부사적 대표 문장 5개씩 골고루!</small>
+          </div>
+          <span class="c-pill">추천 · 15제</span>
+        </button>
+        <button class="course-btn" data-c="hook">
+          <div>
+            <b>🏴‍☠️ 후크선장 내신 함정 12</b>
+            <small>가주어 It, something+형+to, sit on, 감정원인 등!</small>
+          </div>
+          <span class="c-pill">심화 · 12제</span>
+        </button>
+        <button class="course-btn" data-c="all">
+          <div>
+            <b>🌟 네버랜드 풀코스 30</b>
+            <small>기초부터 내신 최빈출 함정까지 30문항 완전 정복!</small>
+          </div>
+          <span class="c-pill">전체 · 30제</span>
+        </button>
+      </div>
     </div>
 
-    <div class="exp" id="exp">
-      <span id="expTxt" style="line-height:1.35;"></span>
-      <button class="hbtn" style="background:#16a34a;padding:8px 12px;font-size:13px;flex-shrink:0;" id="btnNext">비행 ▶</button>
+    <div class="start-actions">
+      <button class="btn-fly" id="btnStart">🧚 요정 가루 뿌리고 비행 출발!</button>
+      <button class="btn-guide" id="btnStartGuide">📖 출발 전 to부정사 3대 용법 한눈에 정리</button>
+    </div>
+  </section>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <section id="gameScreen" class="screen">
+    <div class="hud">
+      <div class="hud-g">
+        <button class="hbtn" id="btnHome">🏠</button>
+        <div class="hpill sc" id="hudScore">0 PT</div>
+        <div class="hpill cb" id="hudCombo">🔥 3연속</div>
+      </div>
+      <div class="hud-g">
+        <button class="hbtn" id="btnBgm">🎵 요정하프</button>
+        <button class="hbtn" id="btnGuide">📖 용법표</button>
+      </div>
+    </div>
+
+    <!-- Animated Neverland Flight Stage -->
+    <div class="sky-stage">
+      <canvas id="skyCanvas"></canvas>
+      <div class="sky-status">
+        <span class="sky-chip" id="skyProg">✨ 1 / 15</span>
+        <span class="sky-chip" id="skyDist">🏝️ 네버랜드까지 1500m</span>
+      </div>
+      <div class="sky-shout" id="skyShout">FAIRY DUST!!</div>
+    </div>
+
+    <!-- Quiz & Choices -->
+    <div class="quiz-area">
+      <div class="q-card">
+        <div class="q-top-meta">
+          <span class="q-prompt-tag" id="qTag">밑줄 친 to부정사의 용법은?</span>
+          <button class="q-pron-btn" id="btnQSpeak">🔊 듣기</button>
+        </div>
+        <div class="q-en" id="qEn"></div>
+        <div class="q-ko" id="qKo"></div>
+      </div>
+
+      <div class="usage-btns" id="usageBtns">
+        <button class="ubtn noun" data-v="명사적">
+          <span class="ubtn-main">📘 명사적 용법</span>
+          <span class="ubtn-sub">~하는 것<br>(주어·목적어·보어)</span>
+        </button>
+        <button class="ubtn adj" data-v="형용사적">
+          <span class="ubtn-main">📗 형용사적 용법</span>
+          <span class="ubtn-sub">~할 / ~하는<br>(앞 명사 수식)</span>
+        </button>
+        <button class="ubtn adv" data-v="부사적">
+          <span class="ubtn-main">📙 부사적 용법</span>
+          <span class="ubtn-sub">~하기 위해 / ~해서<br>(목적·감정·근거·결과)</span>
+        </button>
+      </div>
+
+      <!-- Detailed Explanation Overlay -->
+      <div class="exp-panel" id="expPanel">
+        <div>
+          <div class="exp-head" id="expHead">✨ 정답! 요정 가루 부스트!</div>
+          <div class="exp-role-pill" id="expRole">명사적 용법 · 목적어</div>
+        </div>
+        <div class="exp-sent" id="expSent"></div>
+        <div class="exp-tip" id="expTip"></div>
+        <div class="exp-btns">
+          <button class="ebtn sp" id="btnExpSpeak">🔊 원어민 듣기</button>
+          <button class="ebtn nx" id="btnNext">다음 비행 ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT SCREEN ================= -->
+  <section id="resultScreen" class="screen">
+    <div class="res-card">
+      <div style="font-size:44px;line-height:1;" id="resEmoji">🏝️</div>
+      <h2 id="resTitle">네버랜드 무사 도착!</h2>
+      <p style="margin:2px 0 0;font-size:12.5px;color:#ccfbf1;font-weight:700;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="rstat"><small>최종 점수</small><b id="rScore" style="color:#fde047;">0 PT</b></div>
+        <div class="rstat"><small>정답률</small><b id="rAcc" style="color:#4ade80;">0%</b></div>
+        <div class="rstat"><small>최대 콤보</small><b id="rCombo" style="color:#67e8f9;">0연속</b></div>
+      </div>
+    </div>
+
+    <div class="wrong-box" id="wrongBox"></div>
+
+    <div class="res-actions">
+      <button class="res-btn" id="btnRetryWrong" style="background:linear-gradient(90deg,#f59e0b,#e11d48);display:none;">⚡ 틀린 문장만 다시 비행하기</button>
+      <button class="res-btn" id="btnRetrySame" style="background:linear-gradient(90deg,#0d9488,#16a34a);">🧚 같은 코스 다시 비행하기</button>
+      <button class="res-btn" id="btnResHome" style="background:#1e293b;border-color:#64748b;">🏠 코스 선택 화면으로</button>
+    </div>
+  </section>
+
+  <!-- ================= 3-USAGE GUIDE MODAL ================= -->
+  <div class="modal-bg" id="guideModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>📖 to부정사 3대 용법 한눈에 정리</span>
+        <button class="hbtn" style="background:#e11d48;border-color:#fff;" id="btnCloseGuide">닫기 ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="g-block b-noun">
+          <b>📘 1. 명사적 용법 — "~하는 것 / ~하기"</b>
+          • <b>주어:</b> <u>To learn</u> English is fun. / <b>It</b> is important <u>to keep</u> a promise. (가주어-진주어)<br>
+          • <b>목적어:</b> want / hope / plan / decide / promise + <u>to부정사</u><br>
+          • <b>보어:</b> My dream is <u>to become</u> a pilot.<br>
+          • <b>의문사+to:</b> what <u>to do</u>, how <u>to swim</u> (명사 덩어리!)
+        </div>
+        <div class="g-block b-adj">
+          <b>📗 2. 형용사적 용법 — "~할 / ~하는" (앞의 명사 꾸밈)</b>
+          • <b>명사 + to:</b> homework <u>to do</u>, books <u>to read</u>, time <u>to go</u><br>
+          • <b>-thing + 형용사 + to:</b> something cold <u>to drink</u> (어순 단골!)<br>
+          • <b>전치사 필수 함정:</b> a chair <u>to sit on</u>, a friend <u>to talk with</u>, a pen <u>to write with</u>, a house <u>to live in</u>
+        </div>
+        <div class="g-block b-adv">
+          <b>📙 3. 부사적 용법 — 동사·형용사·문장 전체 수식</b>
+          • <b>목적 (~하기 위해):</b> went to the library <u>to study</u><br>
+          • <b>감정의 원인 (~해서):</b> happy / glad / surprised / sorry <u>to hear</u><br>
+          • <b>판단의 근거 (~하다니):</b> must be smart <u>to solve</u> it<br>
+          • <b>결과 (자라서 ~되다):</b> grew up <u>to be</u> a doctor<br>
+          • <b>형용사 수식 (~하기에):</b> This book is easy <u>to read</u>.
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-(()=>{
-  const QS = [
-    {s:'I want <u>to fly</u> to Neverland.',k:'나는 네버랜드로 날아가기를 원한다.',a:'명사적',tip:'want의 목적어 자리! "~하는 것을" → 명사적 용법!'},
-    {s:'<u>To learn</u> English is very fun.',k:'영어를 배우는 것은 매우 재미있다.',a:'명사적',tip:'문장의 주어 자리! "~하는 것은" → 명사적 용법!'},
-    {s:'My dream is <u>to become</u> a pilot.',k:'내 꿈은 조종사가 되는 것이다.',a:'명사적',tip:'be동사 뒤 보어 자리! "~하는 것이다" → 명사적 용법!'},
-    {s:'It is important <u>to keep</u> a promise.',k:'약속을 지키는 것은 중요하다.',a:'명사적',tip:'가주어 It ~ 진주어 to부정사! → 명사적 용법!'},
-    {s:'She decided <u>to join</u> the club.',k:'그녀는 동아리에 가입하기로 결정했다.',a:'명사적',tip:'decide의 목적어! "~하기로" → 명사적 용법!'},
-    {s:'I don't know what <u>to do</u>.',k:'나는 무엇을 해야 할지 모르겠다.',a:'명사적',tip:'의문사 + to부정사 = 명사구(목적어)! → 명사적 용법!'},
+(() => {
+  /* ================= 30 CRYSTAL-CLEAR TO-INFINITIVE QUESTIONS (ALL DOUBLE-QUOTED SAFE STRINGS) ================= */
+  const QUESTIONS = [
+    // --- 명사적 용법 (10) ---
+    {
+      core: true, hook: false, a: "명사적", sub: "명사적 · 목적어",
+      plain: "I want to fly to Neverland.",
+      hl: "I want <span class=\"to-hl\">to fly</span> to Neverland.",
+      k: "나는 네버랜드로 날아가기를 원한다.",
+      tip: "want(원하다)의 목적어 자리! '~하는 것을'로 해석되므로 명사적 용법이에요!"
+    },
+    {
+      core: true, hook: false, a: "명사적", sub: "명사적 · 주어",
+      plain: "To learn English is very exciting.",
+      hl: "<span class=\"to-hl\">To learn</span> English is very exciting.",
+      k: "영어를 배우는 것은 매우 신난다.",
+      tip: "문장 맨 앞 주어 자리에서 '~하는 것은'으로 쓰였어요 → 명사적 용법!"
+    },
+    {
+      core: true, hook: false, a: "명사적", sub: "명사적 · 보어",
+      plain: "My dream is to become a pilot.",
+      hl: "My dream is <span class=\"to-hl\">to become</span> a pilot.",
+      k: "내 꿈은 조종사가 되는 것이다.",
+      tip: "be동사(is) 뒤에서 주어(My dream)를 설명하는 보어 '~하는 것이다' → 명사적 용법!"
+    },
+    {
+      core: true, hook: true, a: "명사적", sub: "명사적 · 가주어 It ~ 진주어",
+      plain: "It is important to keep a promise.",
+      hl: "It is important <span class=\"to-hl\">to keep</span> a promise.",
+      k: "약속을 지키는 것은 중요하다.",
+      tip: "내신 단골! 앞의 It은 가짜 주어, 뒤의 to keep이 진짜 주어('약속을 지키는 것은') → 명사적 용법!"
+    },
+    {
+      core: true, hook: false, a: "명사적", sub: "명사적 · 목적어",
+      plain: "She decided to join the music club.",
+      hl: "She decided <span class=\"to-hl\">to join</span> the music club.",
+      k: "그녀는 음악 동아리에 가입하기로 결정했다.",
+      tip: "decide(결정하다)의 목적어 자리! '~하기로' → 명사적 용법!"
+    },
+    {
+      core: false, hook: true, a: "명사적", sub: "명사적 · 의문사 + to부정사",
+      plain: "I don't know what to do now.",
+      hl: "I don't know what <span class=\"to-hl\">to do</span> now.",
+      k: "나는 지금 무엇을 해야 할지 모르겠다.",
+      tip: "함정 주의! what to do(무엇을 해야 할지)는 know의 목적어 역할을 하는 명사 덩어리 → 명사적 용법!"
+    },
+    {
+      core: false, hook: false, a: "명사적", sub: "명사적 · 목적어",
+      plain: "We plan to visit Jeju Island next month.",
+      hl: "We plan <span class=\"to-hl\">to visit</span> Jeju Island next month.",
+      k: "우리는 다음 달에 제주도를 방문할 계획이다.",
+      tip: "plan(계획하다)의 목적어 자리! '~할 것을 계획하다' → 명사적 용법!"
+    },
+    {
+      core: false, hook: true, a: "명사적", sub: "명사적 · 가주어 It ~ 진주어",
+      plain: "It is fun to play games with friends.",
+      hl: "It is fun <span class=\"to-hl\">to play</span> games with friends.",
+      k: "친구들과 게임하는 것은 재미있다.",
+      tip: "가주어 It ~ 진주어 to play! '~하는 것은 재미있다'이므로 명사적 용법!"
+    },
+    {
+      core: false, hook: false, a: "명사적", sub: "명사적 · 목적어",
+      plain: "He promised to clean his room today.",
+      hl: "He promised <span class=\"to-hl\">to clean</span> his room today.",
+      k: "그는 오늘 방을 청소하겠다고 약속했다.",
+      tip: "promise(약속하다)의 목적어 자리! '~하는 것을 약속하다' → 명사적 용법!"
+    },
+    {
+      core: false, hook: true, a: "명사적", sub: "명사적 · 의문사 + to부정사",
+      plain: "Please tell me how to get to the station.",
+      hl: "Please tell me how <span class=\"to-hl\">to get</span> to the station.",
+      k: "역에 어떻게 가는지 나에게 알려주세요.",
+      tip: "how to get(어떻게 갈지/가는 방법)은 tell의 직접목적어 → 명사적 용법!"
+    },
 
-    {s:'Give me something cold <u>to drink</u>.',k:'나에게 마실 차가운 것 좀 주세요.',a:'형용사적',tip:'앞의 명사 something을 꾸며주는 "~할"! → 형용사적 용법!'},
-    {s:'I have a lot of homework <u>to do</u>.',k:'나는 해야 할 숙제가 많다.',a:'형용사적',tip:'명사 homework 뒤에서 꾸밈 ("해야 할 숙제") → 형용사적 용법!'},
-    {s:'He needs a chair <u>to sit on</u>.',k:'그는 앉을 의자가 필요하다.',a:'형용사적',tip:'명사 a chair 수식 ("앉을 의자")! 전치사 on도 챙기세요! → 형용사적 용법!'},
-    {s:'Do you have any books <u>to read</u>?',k:'너 읽을 책 좀 있니?',a:'형용사적',tip:'명사 books를 꾸며주는 "~할"! → 형용사적 용법!'},
-    {s:'It is time <u>to go</u> to bed.',k:'잠자리에 들 시간이다.',a:'형용사적',tip:'명사 time을 수식 ("~할 시간") → 형용사적 용법!'},
-    {s:'She has no friends <u>to talk with</u>.',k:'그녀는 함께 이야기할 친구가 없다.',a:'형용사적',tip:'명사 friends를 수식 ("함께 말할 친구") → 형용사적 용법!'},
+    // --- 형용사적 용법 (10) ---
+    {
+      core: true, hook: true, a: "형용사적", sub: "형용사적 · -thing + 형용사 + to",
+      plain: "Give me something cold to drink.",
+      hl: "Give me something cold <span class=\"to-hl\">to drink</span>.",
+      k: "나에게 마실 차가운 것 좀 주세요.",
+      tip: "초특급 단골! something + 형용사(cold) + to drink(마실 차가운 것) — 명사 수식 → 형용사적 용법!"
+    },
+    {
+      core: true, hook: false, a: "형용사적", sub: "형용사적 · 명사 수식",
+      plain: "I have a lot of homework to do.",
+      hl: "I have a lot of homework <span class=\"to-hl\">to do</span>.",
+      k: "나는 해야 할 숙제가 아주 많다.",
+      tip: "앞의 명사 homework를 뒤에서 꾸며주는 '해야 할 숙제' → 형용사적 용법!"
+    },
+    {
+      core: true, hook: true, a: "형용사적", sub: "형용사적 · 전치사 on 필수!",
+      plain: "He needs a chair to sit on.",
+      hl: "He needs a chair <span class=\"to-hl\">to sit on</span>.",
+      k: "그는 앉을 의자가 필요하다.",
+      tip: "후크선장 함정! sit on a chair이므로 전치사 on이 꼭 따라붙는 '앉을 의자' → 형용사적 용법!"
+    },
+    {
+      core: true, hook: false, a: "형용사적", sub: "형용사적 · 명사 수식",
+      plain: "Do you have any books to read?",
+      hl: "Do you have any books <span class=\"to-hl\">to read</span>?",
+      k: "너 읽을 책 좀 있니?",
+      tip: "앞의 명사 books를 꾸며주는 '읽을 책' → 형용사적 용법!"
+    },
+    {
+      core: true, hook: false, a: "형용사적", sub: "형용사적 · 명사 수식",
+      plain: "It is time to go to bed.",
+      hl: "It is time <span class=\"to-hl\">to go</span> to bed.",
+      k: "잠자리에 들 시간이다.",
+      tip: "명사 time(시간)을 뒤에서 꾸며주는 '잘 시간' → 형용사적 용법!"
+    },
+    {
+      core: false, hook: true, a: "형용사적", sub: "형용사적 · 전치사 with 필수!",
+      plain: "She has no friends to talk with.",
+      hl: "She has no friends <span class=\"to-hl\">to talk with</span>.",
+      k: "그녀는 함께 이야기할 친구가 없다.",
+      tip: "talk with friends → 명사 friends를 꾸며주는 '함께 말할 친구' → 형용사적 용법!"
+    },
+    {
+      core: false, hook: true, a: "형용사적", sub: "형용사적 · 전치사 in 필수!",
+      plain: "They are looking for a house to live in.",
+      hl: "They are looking for a house <span class=\"to-hl\">to live in</span>.",
+      k: "그들은 살 집을 찾고 있다.",
+      tip: "live in a house → 명사 a house를 수식하는 '살 집' → 형용사적 용법!"
+    },
+    {
+      core: false, hook: true, a: "형용사적", sub: "형용사적 · 전치사 with 필수!",
+      plain: "May I borrow a pen to write with?",
+      hl: "May I borrow a pen <span class=\"to-hl\">to write with</span>?",
+      k: "글을 쓸 펜 하나 빌려도 될까요?",
+      tip: "write with a pen → 명사 a pen을 꾸미는 '쓸 펜' → 형용사적 용법!"
+    },
+    {
+      core: false, hook: false, a: "형용사적", sub: "형용사적 · 명사 수식",
+      plain: "This is the best way to solve the problem.",
+      hl: "This is the best way <span class=\"to-hl\">to solve</span> the problem.",
+      k: "이것이 그 문제를 해결할 최고의 방법이다.",
+      tip: "앞의 명사 the best way(최고의 방법)를 꾸며주는 '~할 방법' → 형용사적 용법!"
+    },
+    {
+      core: false, hook: false, a: "형용사적", sub: "형용사적 · -thing 수식",
+      plain: "I want to buy something nice to eat.",
+      hl: "I want to buy something nice <span class=\"to-hl\">to eat</span>.",
+      k: "나는 먹을 맛있는 무언가를 사고 싶다.",
+      tip: "something + nice + to eat(먹을 맛있는 것)! 명사 수식 → 형용사적 용법!"
+    },
 
-    {s:'I went to the library <u>to study</u>.',k:'나는 공부하기 위해 도서관에 갔다.',a:'부사적',tip:'"~하기 위해" (목적) → 부사적 용법!'},
-    {s:'I am so happy <u>to meet</u> you.',k:'너를 만나서 정말 행복해.',a:'부사적',tip:'감정 형용사(happy) 뒤에서 "~해서" (감정의 원인) → 부사적 용법!'},
-    {s:'She was surprised <u>to hear</u> the news.',k:'그녀는 그 소식을 듣고 놀랐다.',a:'부사적',tip:'감정 형용사(surprised)의 원인! → 부사적 용법!'},
-    {s:'He must be smart <u>to solve</u> it.',k:'그것을 풀다니 그는 똑똑함이 틀림없다.',a:'부사적',tip:'"~하다니" (판단의 근거) → 부사적 용법!'},
-    {s:'He grew up <u>to be</u> a great doctor.',k:'그는 자라서 훌륭한 의사가 되었다.',a:'부사적',tip:'"자라서 ~가 되었다" (결과) → 부사적 용법!'},
-    {s:'Turn on the light <u>to see</u> clearly.',k:'잘 보기 위해 불을 켜라.',a:'부사적',tip:'"~하기 위해서" (목적) → 부사적 용법!'}
+    // --- 부사적 용법 (10) ---
+    {
+      core: true, hook: false, a: "부사적", sub: "부사적 · 목적 (~하기 위해)",
+      plain: "I went to the library to study science.",
+      hl: "I went to the library <span class=\"to-hl\">to study</span> science.",
+      k: "나는 과학을 공부하기 위해 도서관에 갔다.",
+      tip: "가장 많이 쓰이는 부사적 용법! '~하기 위해서(목적)'로 해석되면 부사적 용법!"
+    },
+    {
+      core: true, hook: false, a: "부사적", sub: "부사적 · 감정의 원인",
+      plain: "I am so happy to meet you again.",
+      hl: "I am so happy <span class=\"to-hl\">to meet</span> you again.",
+      k: "너를 다시 만나서 정말 행복해.",
+      tip: "감정 형용사(happy) 뒤에서 '~해서'라고 원인을 설명 → 부사적 용법 (감정의 원인)!"
+    },
+    {
+      core: true, hook: false, a: "부사적", sub: "부사적 · 감정의 원인",
+      plain: "She was surprised to hear the news.",
+      hl: "She was surprised <span class=\"to-hl\">to hear</span> the news.",
+      k: "그녀는 그 소식을 듣고 깜짝 놀랐다.",
+      tip: "감정 표현(surprised) 뒤에 와서 놀란 이유를 알려줘요 → 부사적 용법!"
+    },
+    {
+      core: true, hook: true, a: "부사적", sub: "부사적 · 판단의 근거",
+      plain: "He must be smart to solve that quiz.",
+      hl: "He must be smart <span class=\"to-hl\">to solve</span> that quiz.",
+      k: "저 퀴즈를 풀다니 그는 똑똑함이 틀림없다.",
+      tip: "후크선장 함정! must be(~임이 틀림없다) 뒤에서 '~하다니'로 판단 이유를 설명 → 부사적 용법!"
+    },
+    {
+      core: true, hook: false, a: "부사적", sub: "부사적 · 결과",
+      plain: "He grew up to be a great doctor.",
+      hl: "He grew up <span class=\"to-hl\">to be</span> a great doctor.",
+      k: "그는 자라서 훌륭한 의사가 되었다.",
+      tip: "grew up to be~(자라서 결국 ~가 되었다)는 결과 표현 → 부사적 용법!"
+    },
+    {
+      core: false, hook: false, a: "부사적", sub: "부사적 · 목적 (~하기 위해)",
+      plain: "Turn on the light to see clearly.",
+      hl: "Turn on the light <span class=\"to-hl\">to see</span> clearly.",
+      k: "잘 보기 위해 불을 켜라.",
+      tip: "'잘 보기 위해서'라는 행동을 하는 목적을 알려줘요 → 부사적 용법!"
+    },
+    {
+      core: false, hook: true, a: "부사적", sub: "부사적 · 형용사 수식",
+      plain: "This storybook is very easy to read.",
+      hl: "This storybook is very easy <span class=\"to-hl\">to read</span>.",
+      k: "이 동화책은 읽기에 매우 쉽다.",
+      tip: "내신 함정! 앞의 형용사 easy(쉬운)를 꾸며주는 '읽기에 쉬운' → 부사적 용법 (형용사 수식)!"
+    },
+    {
+      core: false, hook: false, a: "부사적", sub: "부사적 · 목적 (~하기 위해)",
+      plain: "We got up early to catch the first train.",
+      hl: "We got up early <span class=\"to-hl\">to catch</span> the first train.",
+      k: "우리는 첫 기차를 타기 위해 일찍 일어났다.",
+      tip: "'첫 기차를 타기 위해서'라는 목적을 설명해요 → 부사적 용법!"
+    },
+    {
+      core: false, hook: false, a: "부사적", sub: "부사적 · 감정의 원인",
+      plain: "I am sorry to hear about your cold.",
+      hl: "I am sorry <span class=\"to-hl\">to hear</span> about your cold.",
+      k: "네가 감기에 걸렸다니 유감이야.",
+      tip: "감정 형용사(sorry)의 원인을 설명하는 '~해서 유감이다' → 부사적 용법!"
+    },
+    {
+      core: false, hook: true, a: "부사적", sub: "부사적 · 형용사 수식",
+      plain: "This water is not safe to drink.",
+      hl: "This water is not safe <span class=\"to-hl\">to drink</span>.",
+      k: "이 물은 마시기에 안전하지 않다.",
+      tip: "함정 주의! 앞에 명사가 아니라 형용사 safe(안전한)가 있어요! '마시기에 안전한' → 부사적 용법!"
+    }
   ];
 
-  let ac=null, bgmOn=true, bt=null, bs=0;
-  const SEQ=[523,659,784,988,1047,988,784,659];
-  function initAC(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}
-  function startBgm(){
-    clearInterval(bt); if(!bgmOn)return; initAC();
-    bt=setInterval(()=>{if(!ac||!bgmOn)return; const f=SEQ[bs%SEQ.length]; bs++; const o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0.035,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.26); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.28);},280);
-  }
-  function sfx(ok){
-    initAC(); if(!ac)return; const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
-    o.type='sine'; o.frequency.setValueAtTime(ok?784:240,t); o.frequency.setValueAtTime(ok?1175:150,t+0.09);
-    g.gain.setValueAtTime(0.16,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.26);
-  }
-  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+  /* ================= MAGICAL NEVERLAND AUDIO ENGINE (3 BGM + HARP SFX + DUCKING TTS) ================= */
+  let ac = null, bgmGain = null, bgmIdx = 1, bgmTimer = null, bgmStep = 0;
+  const BGM_LABELS = ["🔇 OFF", "🎵 요정하프", "✨ 오르골", "🏴‍☠️ 모험"];
+  const BGM_TRACKS = [
+    null,
+    { bpm: 240, wave: "sine",     mel: [523,659,784,988,1047,988,784,659,587,740,880,1175,988,880,784,0], bass: [262,262,330,330,294,294,392,392] },
+    { bpm: 215, wave: "triangle", mel: [659,784,1047,988,784,659,523,587,659,784,880,784,659,587,523,0], bass: [262,330,392,330,220,262,330,262] },
+    { bpm: 170, wave: "square",   mel: [392,494,587,784,740,659,587,494,440,523,659,880,784,659,587,0], bass: [196,196,247,247,220,220,294,294] }
+  ];
 
-  let list=shuf(QS), qi=0, score=0, okCnt=0, locked=false;
-  function render(){
-    document.getElementById('exp').classList.remove('show');
-    document.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','ng');});
-    if(qi>=list.length){
-      document.getElementById('qSent').innerHTML=`🌟 네버랜드 도착!<br>${okCnt} / ${list.length} 정답!`;
-      document.getElementById('qKor').textContent=`최종 점수 ${score} PT! to부정사 용법 마스터!`;
-      document.getElementById('opts').innerHTML=`<button class="opt ok" style="justify-content:center;" onclick="location.reload()">🧚 네버랜드 다시 비행하기</button>`;
+  function initAC() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        ac = new AC();
+        bgmGain = ac.createGain();
+        bgmGain.gain.value = 0.04;
+        bgmGain.connect(ac.destination);
+      }
+    }
+    if (ac && ac.state === "suspended") ac.resume();
+  }
+
+  function startBgm() {
+    clearInterval(bgmTimer);
+    if (bgmIdx === 0) return;
+    initAC();
+    const tr = BGM_TRACKS[bgmIdx];
+    bgmTimer = setInterval(() => {
+      if (!ac || bgmIdx === 0 || !document.getElementById("gameScreen").classList.contains("active")) return;
+      const t = ac.currentTime;
+      const mf = tr.mel[bgmStep % tr.mel.length];
+      const bf = tr.bass[Math.floor(bgmStep / 2) % tr.bass.length];
+      bgmStep++;
+      if (mf) {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = tr.wave; o.frequency.value = mf;
+        g.gain.setValueAtTime(0.65, t);
+        g.gain.exponentialRampToValueAtTime(0.008, t + 0.22);
+        o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + 0.24);
+      }
+      if (bgmStep % 2 === 1 && bf) {
+        const bo = ac.createOscillator(), bg = ac.createGain();
+        bo.type = "sine"; bo.frequency.value = bf;
+        bg.gain.setValueAtTime(0.75, t);
+        bg.gain.exponentialRampToValueAtTime(0.008, t + 0.24);
+        bo.connect(bg); bg.connect(bgmGain); bo.start(t); bo.stop(t + 0.26);
+      }
+    }, tr.bpm);
+  }
+
+  function playMagicSfx(ok) {
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    if (ok) {
+      // Sparkling Tinker Bell Fairy Dust Arpeggio!
+      [659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093].forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(f, t + i * 0.045);
+        g.gain.setValueAtTime(0.14, t + i * 0.045);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.045 + 0.32);
+        o.connect(g); g.connect(ac.destination); o.start(t + i * 0.045); o.stop(t + i * 0.045 + 0.34);
+      });
+    } else {
+      // Hook's comic cannonball / tick-tock alert
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(220, t);
+      o.frequency.exponentialRampToValueAtTime(95, t + 0.34);
+      g.gain.setValueAtTime(0.15, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.38);
+    }
+  }
+
+  function duckBgm(duck) {
+    if (!bgmGain || !ac) return;
+    bgmGain.gain.setTargetAtTime(duck ? 0.008 : 0.04, ac.currentTime, 0.05);
+  }
+
+  function speakEn(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    duckBgm(true);
+    u.onend = u.onerror = () => duckBgm(false);
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ================= NEVERLAND NIGHT SKY FLIGHT CANVAS ================= */
+  const cv = document.getElementById("skyCanvas");
+  const ctx = cv.getContext("2d");
+  let cw = 400, ch = 150, dpr = 1;
+
+  function resizeSky() {
+    const r = cv.parentElement.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(200, r.width);
+    ch = Math.max(110, r.height);
+    cv.width = Math.floor(cw * dpr);
+    cv.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeSky);
+
+  const skyStars = [];
+  for (let i = 0; i < 46; i++) {
+    skyStars.push({
+      x: Math.random() * 540,
+      y: Math.random() * 140,
+      r: 0.8 + Math.random() * 1.8,
+      tw: Math.random() * Math.PI * 2
+    });
+  }
+
+  let flightProg = 0; // 0..1 smooth
+  let targetProg = 0;
+  let panBoostT = 0;
+  let panOopsT = 0;
+  let dust = [];
+  let skyScroll = 0;
+
+  function burstFairyDust(ok) {
+    const px = 42 + flightProg * (cw - 115);
+    const py = ch * 0.45;
+    const cols = ok ? ["#fde047", "#5eead4", "#ffffff", "#38bdf8", "#f472b6"] : ["#fb7185", "#94a3b8", "#f97316"];
+    for (let i = 0; i < (ok ? 36 : 16); i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 40 + Math.random() * 120;
+      dust.push({
+        x: px, y: py,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 0.85 + Math.random() * 0.35,
+        sz: 2 + Math.random() * 3.5,
+        col: cols[i % cols.length]
+      });
+    }
+    if (ok) panBoostT = 1.0;
+    else panOopsT = 0.7;
+  }
+
+  let skyLast = performance.now();
+  function renderSky(now) {
+    requestAnimationFrame(renderSky);
+    if (!document.getElementById("gameScreen").classList.contains("active")) {
+      skyLast = now;
       return;
     }
-    const q=list[qi]; locked=false;
-    document.getElementById('prog').textContent=`${qi+1}/${list.length}`;
-    document.getElementById('sc').textContent=`${score} PT`;
-    document.getElementById('qSent').innerHTML=q.s;
-    document.getElementById('qKor').textContent=q.k;
-    const pct=Math.min(230,(qi/list.length)*230);
-    document.getElementById('peter').style.transform=`translate(${pct}px, ${Math.sin(qi)*-12}px)`;
+    const dt = Math.min(0.05, (now - skyLast) / 1000);
+    skyLast = now;
+
+    if (panBoostT > 0) panBoostT = Math.max(0, panBoostT - dt);
+    if (panOopsT > 0) panOopsT = Math.max(0, panOopsT - dt);
+    flightProg += (targetProg - flightProg) * Math.min(1, dt * 4.5);
+    skyScroll += (24 + panBoostT * 110) * dt;
+
+    // 1. Deep Neverland Night Sky Gradient
+    const g = ctx.createLinearGradient(0, 0, 0, ch);
+    g.addColorStop(0, "#041628");
+    g.addColorStop(0.58, "#0c4a5e");
+    g.addColorStop(1, "#0f766e");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // 2. Twinkling Stars + Second Star to the Right!
+    skyStars.forEach(s => {
+      const sx = ((s.x - skyScroll * 0.25) % cw + cw) % cw;
+      const a = 0.35 + 0.65 * Math.sin(now * 0.004 + s.tw);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = "#fef9c3";
+      ctx.beginPath(); ctx.arc(sx, s.y % (ch * 0.78), s.r, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    // Glowing Full Moon
+    const mx = cw * 0.78, my = ch * 0.28;
+    const mg = ctx.createRadialGradient(mx, my, 6, mx, my, 46);
+    mg.addColorStop(0, "rgba(254, 240, 138, 0.95)");
+    mg.addColorStop(0.45, "rgba(254, 240, 138, 0.28)");
+    mg.addColorStop(1, "rgba(254, 240, 138, 0)");
+    ctx.fillStyle = mg;
+    ctx.beginPath(); ctx.arc(mx, my, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fef9c3";
+    ctx.beginPath(); ctx.arc(mx, my, 20, 0, Math.PI * 2); ctx.fill();
+
+    // 3. London Big Ben Silhouette (Left) & Neverland Island (Right)
+    // Big Ben clock tower on left
+    ctx.fillStyle = "#082f49";
+    ctx.fillRect(10, ch - 68, 22, 68);
+    ctx.beginPath(); ctx.moveTo(8, ch - 68); ctx.lineTo(21, ch - 94); ctx.lineTo(34, ch - 68); ctx.fill();
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath(); ctx.arc(21, ch - 52, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(21, ch - 52); ctx.lineTo(21, ch - 56); ctx.moveTo(21, ch - 52); ctx.lineTo(24, ch - 52); ctx.stroke();
+
+    // Shimmering Ocean strip
+    ctx.fillStyle = "#042f2e";
+    ctx.fillRect(0, ch - 22, cw, 22);
+    ctx.fillStyle = "rgba(94, 234, 212, 0.22)";
+    for (let x = 0; x < cw; x += 42) {
+      const wx = ((x - skyScroll * 0.6) % cw + cw) % cw;
+      ctx.fillRect(wx, ch - 12, 22, 2.5);
+    }
+
+    // Neverland Island silhouette on right
+    const ix = cw - 54;
+    ctx.fillStyle = "#064e3b";
+    ctx.beginPath();
+    ctx.moveTo(ix - 38, ch - 18);
+    ctx.quadraticCurveTo(ix - 12, ch - 66, ix + 6, ch - 48);
+    ctx.quadraticCurveTo(ix + 24, ch - 78, ix + 54, ch - 18);
+    ctx.closePath();
+    ctx.fill();
+    // Tiny palm tree on Neverland
+    ctx.strokeStyle = "#14532d"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ix - 8, ch - 36); ctx.quadraticCurveTo(ix - 12, ch - 54, ix - 4, ch - 62); ctx.stroke();
+
+    // Pirate Ship (Hook's Jolly Roger) bobbing in sea
+    const shipX = cw * 0.56;
+    const shipY = ch - 22 + Math.sin(now * 0.004) * 2.5;
+    ctx.fillStyle = "#451a03";
+    ctx.beginPath(); ctx.moveTo(shipX - 18, shipY - 8); ctx.lineTo(shipX + 18, shipY - 8); ctx.lineTo(shipX + 12, shipY + 2); ctx.lineTo(shipX - 12, shipY + 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(shipX - 1, shipY - 28, 2, 20);
+    ctx.beginPath(); ctx.moveTo(shipX + 1, shipY - 26); ctx.lineTo(shipX + 14, shipY - 17); ctx.lineTo(shipX + 1, shipY - 11); ctx.fill();
+
+    // 4. Flying Peter Pan & Tinker Bell
+    const px = 42 + flightProg * (cw - 112);
+    const wobble = panOopsT > 0 ? Math.sin(now * 0.04) * 8 : 0;
+    const py = ch * 0.45 + Math.sin(now * 0.005) * 7 - panBoostT * 12 + wobble;
+
+    // Continuous trailing fairy dust behind Peter Pan!
+    if (Math.random() < (panBoostT > 0 ? 0.9 : 0.42)) {
+      dust.push({
+        x: px - 22,
+        y: py + (Math.random() - 0.5) * 14,
+        vx: -28 - Math.random() * 25,
+        vy: (Math.random() - 0.5) * 18,
+        life: 0.65,
+        sz: 1.8 + Math.random() * 2.4,
+        col: Math.random() > 0.4 ? "#fde047" : "#99f6e4"
+      });
+    }
+
+    // Draw Fairy Dust Particles
+    for (let i = dust.length - 1; i >= 0; i--) {
+      const p = dust[i];
+      p.life -= dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2); ctx.fill();
+      if (p.life <= 0) dust.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
+
+    // Draw Peter Pan
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(panBoostT > 0 ? -0.14 : (panOopsT > 0 ? 0.25 : Math.sin(now * 0.004) * 0.07));
+    // Flying legs
+    ctx.strokeStyle = "#15803d"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-8, 4); ctx.lineTo(-22, 10); ctx.moveTo(-6, 1); ctx.lineTo(-19, 3); ctx.stroke();
+    // Green Tunic
+    ctx.fillStyle = "#22c55e"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect(-10, -5, 20, 11, 4); ctx.fill(); ctx.stroke();
+    // Arm stretched forward
+    ctx.strokeStyle = "#fed7aa"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(8, -2); ctx.lineTo(22, -7); ctx.stroke();
+    // Head
+    ctx.fillStyle = "#fed7aa";
+    ctx.beginPath(); ctx.arc(10, -11, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Pointed Cap & Red Feather
+    ctx.fillStyle = "#16a34a";
+    ctx.beginPath(); ctx.moveTo(2, -13); ctx.lineTo(18, -14); ctx.lineTo(4, -24); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(7, -19); ctx.quadraticCurveTo(14, -26, 21, -22); ctx.stroke();
+    // Eye
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(13, -11, 1.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Draw Glowing Tinker Bell orbiting just ahead of Peter!
+    const tx = px + 34 + Math.cos(now * 0.008) * 5;
+    const ty = py - 10 + Math.sin(now * 0.01) * 7;
+    const tg = ctx.createRadialGradient(tx, ty, 2, tx, ty, 14);
+    tg.addColorStop(0, "rgba(254, 240, 138, 1)");
+    tg.addColorStop(1, "rgba(254, 240, 138, 0)");
+    ctx.fillStyle = tg;
+    ctx.beginPath(); ctx.arc(tx, ty, 14, 0, Math.PI * 2); ctx.fill();
+    // Tiny wings
+    ctx.fillStyle = "rgba(186, 230, 253, 0.85)";
+    const flap = Math.sin(now * 0.04) * 0.35;
+    ctx.save(); ctx.translate(tx, ty);
+    ctx.beginPath(); ctx.ellipse(-5, -2, 5, 2.2, -0.4 + flap, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(5, -2, 5, 2.2, 0.4 - flap, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(0, 0, 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
-  document.getElementById('opts').addEventListener('click',e=>{
-    const b=e.target.closest('.opt'); if(!b||locked||!b.dataset.v) return;
-    locked=true; if(!bt&&bgmOn)startBgm();
-    const q=list[qi], ok=b.dataset.v===q.a;
-    document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-    b.classList.add(ok?'ok':'ng');
-    if(!ok) document.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===q.a)x.classList.add('ok');});
-    if(ok){score+=10;okCnt++;}
-    sfx(ok);
-    document.getElementById('sc').textContent=`${score} PT`;
-    document.getElementById('expTxt').textContent=(ok?'✨ 정답! ':'💡 아쉽네요! ')+q.tip;
-    document.getElementById('exp').classList.add('show');
+  requestAnimationFrame(renderSky);
+
+  /* ================= GAMEPLAY LOGIC ================= */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let selectedCourse = "core";
+  let deck = [];
+  let qi = 0;
+  let score = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let okCnt = 0;
+  let wrongs = [];
+  let locked = false;
+  let curQ = null;
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (id !== "gameScreen") {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+  }
+
+  function showSkyShout(txt, isBad) {
+    const el = document.getElementById("skyShout");
+    el.textContent = txt;
+    el.classList.toggle("bad", !!isBad);
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 950);
+  }
+
+  function startGame(courseKey, customList) {
+    selectedCourse = courseKey;
+    if (customList) {
+      deck = shuffle(customList);
+    } else if (courseKey === "core") {
+      deck = shuffle(QUESTIONS.filter(q => q.core));
+    } else if (courseKey === "hook") {
+      deck = shuffle(QUESTIONS.filter(q => q.hook));
+    } else {
+      deck = shuffle(QUESTIONS);
+    }
+    qi = 0; score = 0; combo = 0; maxCombo = 0; okCnt = 0; wrongs = []; locked = false;
+    flightProg = 0; targetProg = 0; dust = [];
+
+    showScreen("gameScreen");
+    resizeSky();
+    startBgm();
+    updateHud();
+    renderQuestion();
+  }
+
+  function updateHud() {
+    document.getElementById("hudScore").textContent = `${score.toLocaleString()} PT`;
+    const cb = document.getElementById("hudCombo");
+    if (combo >= 2) {
+      cb.textContent = `🔥 ${combo}연속`;
+      cb.classList.add("show");
+    } else {
+      cb.classList.remove("show");
+    }
+    const total = Math.max(1, deck.length);
+    const rem = Math.max(0, total - qi);
+    document.getElementById("skyProg").textContent = `✨ ${Math.min(qi + 1, total)} / ${total}`;
+    document.getElementById("skyDist").textContent = rem === 0 ? "🏝️ 네버랜드 도착!" : `🏝️ 네버랜드까지 ${rem * 100}m`;
+    targetProg = Math.min(1, qi / total);
+  }
+
+  function renderQuestion() {
+    document.getElementById("expPanel").classList.remove("show");
+    document.querySelectorAll("#usageBtns .ubtn").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("ok", "ng");
+    });
+
+    if (qi >= deck.length) {
+      showResult();
+      return;
+    }
+
+    curQ = deck[qi];
+    locked = false;
+    updateHud();
+
+    document.getElementById("qTag").textContent = curQ.hook ? "🏴‍☠️ 후크선장 함정 주의! 용법은?" : "밑줄 친 to부정사의 용법은?";
+    document.getElementById("qEn").innerHTML = curQ.hl;
+    document.getElementById("qKo").textContent = curQ.k;
+  }
+
+  function onChoose(btn, val) {
+    if (locked) return;
+    locked = true;
+    initAC();
+    if (!bgmTimer && bgmIdx > 0) startBgm();
+
+    const ok = val === curQ.a;
+    document.querySelectorAll("#usageBtns .ubtn").forEach(b => b.disabled = true);
+    btn.classList.add(ok ? "ok" : "ng");
+    if (!ok) {
+      document.querySelectorAll("#usageBtns .ubtn").forEach(b => {
+        if (b.dataset.v === curQ.a) b.classList.add("ok");
+      });
+    }
+
+    playMagicSfx(ok);
+    burstFairyDust(ok);
+
+    if (ok) {
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+      okCnt++;
+      const gain = 100 + Math.min(150, (combo - 1) * 25);
+      score += gain;
+      targetProg = Math.min(1, (qi + 1) / Math.max(1, deck.length));
+      showSkyShout(combo >= 3 ? `✨ FAIRY BOOST! +${gain}` : `🌟 FLY HIGH! +${gain}`, false);
+      document.getElementById("expHead").textContent = combo >= 3 ? `🔥 ${combo}연속 정답! 요정 가루 부스트! (+${gain} PT)` : `✨ 정답! 네버랜드로 전진! (+${gain} PT)`;
+      document.getElementById("expHead").style.color = "#15803d";
+    } else {
+      combo = 0;
+      if (!wrongs.includes(curQ)) wrongs.push(curQ);
+      showSkyShout("🏴‍☠️ WATCH OUT!!", true);
+      document.getElementById("expHead").textContent = "🏴‍☠️ 후크선장 함정에 걸렸어요! 용법을 확인해요!";
+      document.getElementById("expHead").style.color = "#dc2626";
+    }
+
+    updateHud();
+    document.getElementById("expRole").textContent = curQ.sub;
+    document.getElementById("expSent").innerHTML = curQ.hl;
+    document.getElementById("expTip").textContent = "💡 " + curQ.tip;
+
+    setTimeout(() => {
+      document.getElementById("expPanel").classList.add("show");
+      speakEn(curQ.plain);
+    }, 300);
+  }
+
+  function showResult() {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    targetProg = 1;
+
+    const pct = Math.round((okCnt / Math.max(1, deck.length)) * 100);
+    document.getElementById("resEmoji").textContent = wrongs.length === 0 ? "👑" : (pct >= 80 ? "🏝️" : "🧚");
+    document.getElementById("resTitle").textContent = wrongs.length === 0 ? "PERFECT! 네버랜드 영웅!" : "네버랜드 무사 도착!";
+    document.getElementById("resSub").textContent = wrongs.length === 0
+      ? "to부정사 3대 용법을 100% 완벽하게 구별했습니다!"
+      : "틀린 문장만 다시 한 번 비행하면 완벽하게 마스터할 수 있어요!";
+
+    document.getElementById("rScore").textContent = `${score.toLocaleString()} PT`;
+    document.getElementById("rAcc").textContent = `${okCnt}/${deck.length} (${pct}%)`;
+    document.getElementById("rCombo").textContent = `${maxCombo}연속`;
+
+    const wb = document.getElementById("wrongBox");
+    const rwBtn = document.getElementById("btnRetryWrong");
+    if (wrongs.length === 0) {
+      wb.innerHTML = "<div style=\"text-align:center;padding:28px 10px;color:#4ade80;font-size:15px;font-weight:900;\">✨ 오답 0개! to부정사 용법 완전 정복!</div>";
+      rwBtn.style.display = "none";
+    } else {
+      wb.innerHTML = `<div style="color:#fda4af;font-weight:900;font-size:13px;margin-bottom:7px;">❌ 틀린 문장 복습 (${wrongs.length}개)</div>` +
+        wrongs.map(q => `<div class="w-item"><div><b>[${q.sub}]</b> ${q.plain}</div><div style="color:#cbd5e1;font-size:11.5px;margin-top:2px;">💡 ${q.tip}</div></div>`).join("");
+      rwBtn.style.display = "block";
+    }
+    showScreen("resultScreen");
+  }
+
+  /* ================= EVENTS ================= */
+  document.getElementById("courseList").addEventListener("click", (e) => {
+    const b = e.target.closest(".course-btn");
+    if (!b) return;
+    document.querySelectorAll(".course-btn").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel");
+    selectedCourse = b.dataset.c;
   });
-  document.getElementById('btnNext').onclick=()=>{ qi++; render(); };
-  document.getElementById('btnBgm').onclick=()=>{ bgmOn=!bgmOn; document.getElementById('btnBgm').textContent=bgmOn?'🎵 요정음':'🔇 OFF'; if(bgmOn)startBgm(); else clearInterval(bt); };
-  render();
+
+  document.getElementById("usageBtns").addEventListener("click", (e) => {
+    const b = e.target.closest(".ubtn");
+    if (!b || !b.dataset.v) return;
+    onChoose(b, b.dataset.v);
+  });
+
+  document.getElementById("btnStart").addEventListener("click", () => startGame(selectedCourse, null));
+  document.getElementById("btnRetrySame").addEventListener("click", () => startGame(selectedCourse, null));
+  document.getElementById("btnRetryWrong").addEventListener("click", () => startGame(selectedCourse, wrongs));
+  document.getElementById("btnHome").addEventListener("click", () => showScreen("startScreen"));
+  document.getElementById("btnResHome").addEventListener("click", () => showScreen("startScreen"));
+
+  document.getElementById("btnQSpeak").addEventListener("click", () => { if (curQ) speakEn(curQ.plain); });
+  document.getElementById("btnExpSpeak").addEventListener("click", () => { if (curQ) speakEn(curQ.plain); });
+  document.getElementById("btnNext").addEventListener("click", () => {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    duckBgm(false);
+    qi++;
+    renderQuestion();
+  });
+
+  document.getElementById("btnBgm").addEventListener("click", () => {
+    bgmIdx = (bgmIdx + 1) % 4;
+    const b = document.getElementById("btnBgm");
+    b.textContent = BGM_LABELS[bgmIdx];
+    b.classList.toggle("off", bgmIdx === 0);
+    startBgm();
+  });
+
+  document.getElementById("btnStartGuide").addEventListener("click", () => document.getElementById("guideModal").classList.add("open"));
+  document.getElementById("btnGuide").addEventListener("click", () => document.getElementById("guideModal").classList.add("open"));
+  document.getElementById("btnCloseGuide").addEventListener("click", () => document.getElementById("guideModal").classList.remove("open"));
 })();
 </script>
 </body>
