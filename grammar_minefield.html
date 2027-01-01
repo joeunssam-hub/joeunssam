@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="문법 지뢰밭" />
 <title>이제, 영어교육전문가에게! 조은쌤클래스 - 문법 지뢰밭</title>
-<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<style id="authPrehide">body{visibility:hidden;background:#090d1a;}</style>
 <script>
 (function(){
   function unhide(){ var st = document.getElementById('authPrehide'); if(st) st.remove(); }
@@ -16,170 +19,1371 @@
 })();
 </script>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
-  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:#fff;}
-  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#1e1b4b 0%,#0f172a 100%);overflow:hidden;position:relative;}
-  .top{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#020617;gap:6px;}
-  .lv-tabs{display:flex;gap:5px;}
-  .lbtn{padding:5px 10px;border-radius:8px;border:1.5px solid #6366f1;background:#1e1b4b;color:#c7d2fe;font-size:12px;font-weight:900;cursor:pointer;}
-  .lbtn.act{background:#facc15;color:#0f172a;border-color:#fff;}
+  :root {
+    --bg: #090d1a;
+    --panel: #131b2e;
+    --indigo: #4f46e5;
+    --violet: #7c3aed;
+    --gold: #fde047;
+    --green: #22c55e;
+    --red: #f43f5e;
+    --cyan: #38bdf8;
+    --ink: #0f172a;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #020617;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    color: #fff;
+  }
+  #app {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 15%, #1e1b4b 0%, #0b1120 65%, #050814 100%);
+    box-shadow: 0 0 45px rgba(124, 58, 237, 0.4);
+  }
+  #app.boom-shake {
+    animation: appShake 0.45s ease;
+  }
+  @keyframes appShake {
+    0%,100% { transform: translate(0, 0); }
+    15% { transform: translate(-8px, 4px); }
+    30% { transform: translate(8px, -5px); }
+    45% { transform: translate(-6px, -3px); }
+    60% { transform: translate(6px, 4px); }
+    75% { transform: translate(-3px, 2px); }
+  }
 
-  .main{flex:1 1 auto;min-height:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;}
-  .info{text-align:center;font-size:12.5px;font-weight:800;color:#cbd5e1;background:rgba(255,255,255,0.07);padding:7px;border-radius:10px;}
-  .board{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:center;}
-  .tile{aspect-ratio:1/1;border-radius:14px;border:2.5px solid #6366f1;background:linear-gradient(180deg,#312e81,#1e1b4b);color:#fde047;font-size:20px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 #020617;cursor:pointer;transition:transform .1s;}
-  .tile:active{transform:scale(0.95);}
-  .tile.safe{background:#15803d;border-color:#86efac;color:#fff;pointer-events:none;}
-  .tile.boom{background:#be123c;border-color:#fda4af;color:#fff;pointer-events:none;}
+  /* Red Explosion Flash */
+  .boom-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(251, 146, 60, 0.85) 0%, rgba(225, 29, 72, 0.72) 55%, rgba(15, 23, 42, 0) 100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+    transition: opacity 0.35s ease;
+  }
+  .boom-flash.show { opacity: 1; transition: none; }
 
-  .qmodal{position:absolute;inset:0;background:rgba(2,6,23,0.88);display:none;align-items:center;justify-content:center;padding:14px;z-index:20;}
-  .qmodal.open{display:flex;}
-  .qbox{width:100%;background:#fff;color:#0f172a;border:3.5px solid #facc15;border-radius:20px;padding:16px 14px;text-align:center;display:flex;flex-direction:column;gap:11px;}
-  .qsent{font-size:clamp(19px,5.8vw,24px);font-weight:900;line-height:1.35;color:#0f172a;}
-  .qbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .qbtn{padding:14px 8px;border-radius:13px;border:2.5px solid #0f172a;font-size:16px;font-weight:900;cursor:pointer;color:#fff;}
-  .qexp{background:#fef9c3;border:2px solid #eab308;border-radius:12px;padding:10px;font-size:13.5px;font-weight:800;color:#1e293b;display:none;line-height:1.4;}
+  /* Brand Bar */
+  .brand-bar {
+    flex: 0 0 auto;
+    background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 50%, #6d28d9 100%);
+    color: #fff;
+    padding: max(6px, env(safe-area-inset-top)) 8px 6px;
+    font-size: clamp(11px, 3.1vw, 13.5px);
+    font-weight: 900;
+    border-bottom: 2px solid #fde047;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+    white-space: nowrap;
+  }
+  .brand-back {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(15, 23, 42, 0.52);
+    border: 1.5px solid rgba(253, 224, 71, 0.85);
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+  }
+  .brand-title span { color: #fde047; }
+  .brand-spacer { width: 54px; flex-shrink: 0; }
+
+  .screen {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .screen.active { display: flex; }
+
+  /* ================= START SCREEN ================= */
+  #startScreen {
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-box {
+    background: rgba(15, 23, 42, 0.84);
+    border: 2.5px solid #f43f5e;
+    border-radius: 22px;
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: 0 0 28px rgba(244, 63, 94, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, rgba(250,204,21,0.06) 0 12px, transparent 12px 24px);
+    pointer-events: none;
+  }
+  .mine-icon-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+  .mine-pulse {
+    animation: minePulse 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes minePulse {
+    from { transform: scale(1); filter: drop-shadow(0 0 8px rgba(244,63,94,0.6)); }
+    to { transform: scale(1.07); filter: drop-shadow(0 0 16px rgba(250,204,21,0.9)); }
+  }
+  .hazard-badge {
+    display: inline-block;
+    background: repeating-linear-gradient(135deg, #facc15 0 8px, #0f172a 8px 16px);
+    padding: 2px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+  }
+  .hazard-badge span {
+    display: block;
+    background: #0f172a;
+    color: #fde047;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 11px;
+    border-radius: 999px;
+  }
+  .hero-box h1 {
+    margin: 2px 0 4px;
+    font-size: clamp(21px, 6.2vw, 27px);
+    font-weight: 900;
+    color: #fde047;
+    line-height: 1.18;
+    text-shadow: 0 3px 0 #881337;
+  }
+  .hero-box p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    font-weight: 700;
+    line-height: 1.38;
+  }
+
+  .mode-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sec-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: #c4b5fd;
+    padding-left: 4px;
+  }
+  .mode-btn {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.84);
+    border: 2px solid rgba(148, 163, 184, 0.4);
+    border-radius: 15px;
+    padding: 10px 12px;
+    color: #fff;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .mode-btn:active { transform: scale(0.98); }
+  .mode-btn.sel {
+    background: rgba(124, 58, 237, 0.34);
+    border-color: #fde047;
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.25);
+  }
+  .mode-btn b { display: block; font-size: 14px; font-weight: 900; }
+  .mode-btn.sel b { color: #fde047; }
+  .mode-btn small { display: block; font-size: 11px; color: #cbd5e1; margin-top: 2px; font-weight: 600; }
+  .mpill {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.12);
+    color: #c4b5fd;
+  }
+  .mode-btn.sel .mpill { background: #fde047; color: #0f172a; }
+
+  /* Optional Timer Switch */
+  .timer-toggle {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(244, 63, 94, 0.5);
+    border-radius: 13px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .timer-toggle span { font-size: 12.5px; font-weight: 800; color: #fecdd3; }
+  .t-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 900;
+    background: #334155;
+    color: #cbd5e1;
+  }
+  .t-pill.on { background: #f43f5e; color: #fff; }
+
+  .btn-deploy {
+    width: 100%;
+    padding: 15px 12px;
+    border-radius: 16px;
+    border: 2.5px solid #fde047;
+    background: linear-gradient(90deg, #7c3aed 0%, #e11d48 100%);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #4c0519;
+    cursor: pointer;
+  }
+  .btn-deploy:active { transform: translateY(2px); box-shadow: 0 2px 0 #4c0519; }
+
+  /* ================= GAME SCREEN ================= */
+  .hud {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: #020617;
+    border-bottom: 1.5px solid rgba(139, 92, 246, 0.35);
+    gap: 4px;
+  }
+  .hud-g { display: flex; align-items: center; gap: 4px; }
+  .hpill {
+    background: #1e1b4b;
+    border: 1.5px solid #6366f1;
+    border-radius: 9px;
+    padding: 3px 7px;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .hpill.sc { color: #fde047; border-color: rgba(253, 224, 71, 0.55); }
+  .hpill.hp { color: #fda4af; border-color: rgba(244, 63, 94, 0.5); letter-spacing: 1px; }
+  .hbtn {
+    background: #312e81;
+    border: 1.5px solid #818cf8;
+    color: #fff;
+    border-radius: 9px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .hbtn.off { background: #1e293b; border-color: #475569; color: #94a3b8; }
+
+  /* Radar Status Bar */
+  .radar-strip {
+    flex: 0 0 auto;
+    margin: 7px 11px 4px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 12px;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .radar-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+    margin-right: 5px;
+    animation: blinkDot 1s infinite alternate;
+  }
+  @keyframes blinkDot { from { opacity: 0.35; } to { opacity: 1; } }
+
+  /* 4x4 Tactical Minefield Grid */
+  .board-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 5px 11px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+  }
+  .tile {
+    aspect-ratio: 1 / 1;
+    border-radius: 15px;
+    border: 2.5px solid #6366f1;
+    background: linear-gradient(160deg, #312e81 0%, #1e1b4b 65%, #0f172a 100%);
+    color: #fde047;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #020617, inset 0 1px 0 rgba(255,255,255,0.18);
+    position: relative;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .tile:active:not(:disabled) { transform: scale(0.94); }
+  .tile .t-num { font-size: clamp(19px, 5.5vw, 24px); font-weight: 900; line-height: 1; }
+  .tile .t-lbl { font-size: 10px; font-weight: 800; color: #c7d2fe; }
+  .tile.cleared-safe {
+    background: linear-gradient(160deg, #16a34a 0%, #14532d 100%);
+    border-color: #86efac;
+    color: #fff;
+    box-shadow: 0 3px 0 #052e16;
+    cursor: default;
+  }
+  .tile.cleared-mine {
+    background: linear-gradient(160deg, #0284c7 0%, #1e3a8a 100%);
+    border-color: #7dd3fc;
+    color: #fde047;
+    box-shadow: 0 3px 0 #0c4a6e;
+    cursor: default;
+  }
+  .tile.exploded {
+    background: linear-gradient(160deg, #e11d48 0%, #881337 100%);
+    border-color: #fda4af;
+    color: #fff;
+    box-shadow: 0 3px 0 #4c0519;
+    cursor: default;
+  }
+
+  .board-foot {
+    flex: 0 0 auto;
+    padding: 0 11px max(10px, env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend {
+    font-size: 11px;
+    font-weight: 800;
+    color: #94a3b8;
+  }
+  .btn-finish-early {
+    background: #334155;
+    border: 1.5px solid #64748b;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* ================= SCANNER QUESTION MODAL ================= */
+  .scan-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 13px;
+    z-index: 40;
+    backdrop-filter: blur(5px);
+  }
+  .scan-modal.open { display: flex; }
+  .scan-card {
+    width: 100%;
+    background: #ffffff;
+    color: var(--ink);
+    border: 4px solid #fde047;
+    border-radius: 22px;
+    padding: 14px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    animation: popScan .2s ease;
+  }
+  @keyframes popScan {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .scan-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .scan-sector {
+    background: #0f172a;
+    color: #fde047;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .scan-speak {
+    background: #dbeafe;
+    border: 1.5px solid #2563eb;
+    color: #1d4ed8;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* Bomb Countdown Bar (when timer mode ON) */
+  .bomb-bar-wrap {
+    display: none;
+    align-items: center;
+    gap: 7px;
+  }
+  .bomb-bar-wrap.show { display: flex; }
+  .bomb-track {
+    flex: 1;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1.5px solid #0f172a;
+  }
+  .bomb-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+    transform-origin: left;
+  }
+  .bomb-sec { font-size: 12.5px; font-weight: 900; color: #dc2626; min-width: 34px; text-align: right; }
+
+  .scan-sent-box {
+    background: #f8fafc;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 15px;
+    padding: 13px 10px;
+  }
+  .scan-en {
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.32;
+    word-break: keep-all;
+  }
+  .scan-ko {
+    margin-top: 6px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #475569;
+  }
+
+  .scan-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .jbtn {
+    padding: 15px 8px;
+    border-radius: 15px;
+    border: 3px solid var(--ink);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .jbtn small { font-size: 11px; font-weight: 700; opacity: 0.92; }
+  .jbtn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+  .jbtn.safe { background: linear-gradient(180deg, #22c55e, #15803d); }
+  .jbtn.mine { background: linear-gradient(180deg, #f43f5e, #be123c); }
+
+  /* Result & Correction inside Scanner */
+  .scan-result {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .scan-result.show { display: flex; }
+  .sr-verdict {
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .sr-fix {
+    background: #eff6ff;
+    border: 2px solid #2563eb;
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #1e3a8a;
+    line-height: 1.38;
+  }
+  .sr-fix del { color: #e11d48; text-decoration-thickness: 2.5px; margin-right: 4px; }
+  .sr-fix ins { color: #15803d; text-decoration: none; background: #dcfce7; padding: 1px 6px; border-radius: 6px; }
+  .sr-tip {
+    background: #fef9c3;
+    border: 2px solid #ca8a04;
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.42;
+    word-break: keep-all;
+  }
+  .btn-continue {
+    width: 100%;
+    padding: 13px;
+    border-radius: 13px;
+    border: 2.5px solid var(--ink);
+    background: #0f172a;
+    color: #fde047;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #334155;
+  }
+
+  /* ================= RESULT SCREEN ================= */
+  #resultScreen {
+    padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-card {
+    background: rgba(15, 23, 42, 0.86);
+    border: 2.5px solid #fde047;
+    border-radius: 20px;
+    padding: 15px 12px;
+    text-align: center;
+  }
+  .res-card h2 { margin: 4px 0; font-size: 21px; font-weight: 900; color: #fde047; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .rstat {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    padding: 8px 4px;
+  }
+  .rstat small { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
+  .rstat b { font-size: 17px; color: #fff; }
+  .wrong-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(244, 63, 94, 0.4);
+    border-radius: 15px;
+    padding: 10px;
+  }
+  .w-item {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+  .w-item b { color: #fde047; }
+  .res-actions { display: flex; flex-direction: column; gap: 7px; }
+  .rbtn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #fde047;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    color: #fff;
+  }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#5b21b6 0%,#7c3aed 50%,#6d28d9 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
-  <div class="top">
-    <div class="lv-tabs">
-      <button class="lbtn act" data-lv="basic">🛡️ 기본 편</button>
-      <button class="lbtn" data-lv="hard">🔥 심화 편</button>
-    </div>
-    <div style="font-size:12.5px;font-weight:900;"><span style="color:#4ade80;" id="sc">0 PT</span> · <span style="color:#fda4af;" id="hp">❤️❤️❤️</span></div>
+  <div class="boom-flash" id="boomFlash"></div>
+
+  <div class="brand-bar">
+    <a class="brand-back" href="index.html">◀ 메뉴판</a>
+    <div class="brand-title">이제, 영어교육전문가에게! <span>조은쌤클래스</span></div>
+    <span class="brand-spacer"></span>
   </div>
 
-  <div class="main">
-    <div class="info" id="info">💣 타일을 눌러 문장이 <b>맞으면 안전(O)</b>, <b>틀리면 지뢰(X)</b>를 외쳐 제거하세요!</div>
-    <div class="board" id="board"></div>
-    <button class="lbtn" style="width:100%;padding:11px;background:#7c3aed;color:#fff;border-color:#c4b5fd;" id="btnReset">🔄 새 지뢰밭 배치하기</button>
-  </div>
-
-  <div class="qmodal" id="qModal">
-    <div class="qbox">
-      <div style="font-size:12px;font-weight:900;color:#7c3aed;" id="qHead">구역 탐색 중...</div>
-      <div class="qsent" id="qSent"></div>
-      <div class="qbtns" id="qBtns">
-        <button class="qbtn" style="background:#16a34a;" id="btnO">✅ 안전 (맞는 문장)</button>
-        <button class="qbtn" style="background:#e11d48;" id="btnX">💣 지뢰 (틀린 문장)</button>
+  <!-- ================= START SCREEN ================= -->
+  <section id="startScreen" class="screen active">
+    <div class="hero-box">
+      <div class="mine-icon-wrap">
+        <!-- Custom Naval/Cyber Mine SVG -->
+        <svg class="mine-pulse" width="66" height="66" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#0f172a" stroke-width="2.5">
+            <rect x="31" y="4" width="8" height="12" rx="3" fill="#94a3b8"/>
+            <rect x="31" y="54" width="8" height="12" rx="3" fill="#94a3b8"/>
+            <rect x="4" y="31" width="12" height="8" rx="3" fill="#94a3b8"/>
+            <rect x="54" y="31" width="12" height="8" rx="3" fill="#94a3b8"/>
+            <rect x="13" y="13" width="10" height="8" rx="3" fill="#94a3b8" transform="rotate(45 18 17)"/>
+            <rect x="47" y="49" width="10" height="8" rx="3" fill="#94a3b8" transform="rotate(45 52 53)"/>
+            <rect x="47" y="13" width="10" height="8" rx="3" fill="#94a3b8" transform="rotate(-45 52 17)"/>
+            <rect x="13" y="49" width="10" height="8" rx="3" fill="#94a3b8" transform="rotate(-45 18 53)"/>
+            <circle cx="35" cy="35" r="21" fill="#334155"/>
+            <circle cx="35" cy="35" r="10" fill="#f43f5e"/>
+            <circle cx="32" cy="32" r="3.5" fill="#fde047" stroke="none"/>
+          </g>
+        </svg>
       </div>
-      <div class="qexp" id="qExp"></div>
-      <button class="qbtn" style="background:#0f172a;display:none;" id="btnCloseQ">계속 탐색하기 ▶</button>
+      <div class="hazard-badge"><span>DANGER · GRAMMAR MINEFIELD</span></div>
+      <h1>💣 문법 지뢰밭 탈출작전!</h1>
+      <p>16개 구역 속에 숨은 틀린 문장(지뢰)을 찾아 해체하세요!<br>맞는 문장은 안전 통과, 틀린 문장은 지뢰 해체!</p>
+    </div>
+
+    <div class="mode-section" id="modeList">
+      <div class="sec-label">🗺️ 작전 난이도 선택 (총 32개 엄선 문장)</div>
+      <button class="mode-btn sel" data-lv="basic">
+        <div>
+          <b>🛡️ 기본 편 (예비중1 핵심 16구역)</b>
+          <small>does/did, be동사, 조동사, 감각동사, 불규칙 과거 등</small>
+        </div>
+        <span class="mpill">기본 · 16칸</span>
+      </button>
+      <button class="mode-btn" data-lv="hard">
+        <div>
+          <b>🔥 심화 편 (중등 내신 킬러 16구역)</b>
+          <small>사역·지각동사, 수동태, 현재완료, 조건절, lie/lay 등</small>
+        </div>
+        <span class="mpill">심화 · 16칸</span>
+      </button>
+      <button class="mode-btn" data-lv="mix">
+        <div>
+          <b>⚡ 랜덤 믹스 작전 (기본+심화 16구역)</b>
+          <small>32개 문장 중 매번 무작위 16구역에 지뢰 재배치!</small>
+        </div>
+        <span class="mpill">랜덤 · 16칸</span>
+      </button>
+    </div>
+
+    <div class="timer-toggle" id="btnTimerToggle">
+      <span>⏱️ 10초 시한폭탄 모드 (스피드 챌린지)</span>
+      <span class="t-pill" id="timerPill">OFF</span>
+    </div>
+
+    <button class="btn-deploy" id="btnStart">💣 지뢰밭 탐지 시작하기!</button>
+  </section>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <section id="gameScreen" class="screen">
+    <div class="hud">
+      <div class="hud-g">
+        <button class="hbtn" id="btnHome">🏠</button>
+        <div class="hpill sc" id="hudScore">0 PT</div>
+        <div class="hpill hp" id="hudHp">❤️❤️❤️</div>
+      </div>
+      <div class="hud-g">
+        <button class="hbtn" id="btnSfx">🔊 효과음</button>
+        <button class="hbtn" id="btnNewBoard">🔄 재배치</button>
+      </div>
+    </div>
+
+    <div class="radar-strip">
+      <div><span class="radar-dot"></span><span id="radarStatus">구역을 눌러 문법을 스캔하세요!</span></div>
+      <div style="color:#fde047;" id="radarProg">탐색 0 / 16</div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="board-foot">
+      <div class="legend">✅ 안전통과 · 🚩 지뢰해체 · 💥 폭발(3회 탈락)</div>
+      <button class="btn-finish-early" id="btnShowRes">📊 결과 보기</button>
+    </div>
+  </section>
+
+  <!-- ================= SCANNER QUESTION MODAL ================= -->
+  <div class="scan-modal" id="scanModal">
+    <div class="scan-card">
+      <div class="scan-top">
+        <span class="scan-sector" id="scanSector">📍 1번 구역 스캔 중</span>
+        <button class="scan-speak" id="btnScanSpeak">🔊 문장 듣기</button>
+      </div>
+
+      <div class="bomb-bar-wrap" id="bombBarWrap">
+        <span style="font-size:16px;">💣</span>
+        <div class="bomb-track"><div class="bomb-fill" id="bombFill"></div></div>
+        <span class="bomb-sec" id="bombSec">10s</span>
+      </div>
+
+      <div class="scan-sent-box">
+        <div class="scan-en" id="scanEn"></div>
+        <div class="scan-ko" id="scanKo"></div>
+      </div>
+
+      <div class="scan-btns" id="scanBtns">
+        <button class="jbtn safe" id="btnPickSafe">
+          <span>✅ 안전 (O)</span>
+          <small>문법상 맞는 문장!</small>
+        </button>
+        <button class="jbtn mine" id="btnPickMine">
+          <span>💣 지뢰! (X)</span>
+          <small>틀린 곳이 있는 문장!</small>
+        </button>
+      </div>
+
+      <div class="scan-result" id="scanResult">
+        <div class="sr-verdict" id="srVerdict"></div>
+        <div class="sr-fix" id="srFix"></div>
+        <div class="sr-tip" id="srTip"></div>
+        <button class="btn-continue" id="btnContinue">계속 탐색하기 ▶</button>
+      </div>
     </div>
   </div>
+
+  <!-- ================= RESULT SCREEN ================= -->
+  <section id="resultScreen" class="screen">
+    <div class="res-card">
+      <div style="font-size:44px;line-height:1;" id="resEmoji">🏆</div>
+      <h2 id="resTitle">지뢰밭 완전 정복!</h2>
+      <p style="margin:2px 0 0;font-size:12.5px;color:#cbd5e1;font-weight:700;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="rstat"><small>최종 점수</small><b id="rScore" style="color:#fde047;">0 PT</b></div>
+        <div class="rstat"><small>정확도</small><b id="rAcc" style="color:#4ade80;">0%</b></div>
+        <div class="rstat"><small>최대 콤보</small><b id="rCombo" style="color:#38bdf8;">0연속</b></div>
+      </div>
+    </div>
+
+    <div class="wrong-box" id="wrongBox"></div>
+
+    <div class="res-actions">
+      <button class="rbtn" id="btnRetryWrong" style="background:linear-gradient(90deg,#f59e0b,#e11d48);display:none;">⚡ 터진 지뢰만 다시 해체하기</button>
+      <button class="rbtn" id="btnRetrySame" style="background:linear-gradient(90deg,#7c3aed,#2563eb);">💣 같은 난이도 새 지뢰밭 도전</button>
+      <button class="rbtn" id="btnResHome" style="background:#1e293b;border-color:#64748b;">🏠 난이도 선택으로</button>
+    </div>
+  </section>
 </div>
 
 <script>
-(()=>{
-  const POOL = {
-    basic: [
-      {s:'She doesn't likes pizza.',ok:false,tip:'지뢰! doesn't 뒤에는 동사원형 like!'},
-      {s:'Did you went to the park?',ok:false,tip:'지뢰! Did 뒤에는 동사원형 go!'},
-      {s:'He is swimming in the pool.',ok:true,tip:'안전! swim은 m을 두 번 쓰는 swimming, 완벽!'},
-      {s:'They was happy yesterday.',ok:false,tip:'지뢰! 복수 주어 They의 과거 be동사는 were!'},
-      {s:'Does your brother play soccer?',ok:true,tip:'안전! 3인칭 단수 Does + 동사원형 play!'},
-      {s:'I am not go to school today.',ok:false,tip:'지뢰! 일반동사 부정은 am not이 아니라 don't go!'},
-      {s:'Look! The birds are singing.',ok:true,tip:'안전! 복수 birds + are singing 완벽!'},
-      {s:'There are a book on the desk.',ok:false,tip:'지뢰! a book(단수)이므로 There is a book!'},
-      {s:'She can speaks English well.',ok:false,tip:'지뢰! 조동사 can 뒤에는 동사원형 speak!'},
-      {s:'We ate delicious pasta last night.',ok:true,tip:'안전! eat의 과거 ate + last night 완벽!'},
-      {s:'My sister study hard every day.',ok:false,tip:'지뢰! 3인칭 단수 My sister → studies!'},
-      {s:'Were you at home last Sunday?',ok:true,tip:'안전! 주어 you + 과거 장소 be동사 Were!'},
-      {s:'He didn't saw the movie.',ok:false,tip:'지뢰! didn't 뒤에는 동사원형 see!'},
-      {s:'Mom bought a new cap for me.',ok:true,tip:'안전! buy의 과거 bought + for me 완벽!'},
-      {s:'This soup smells deliciously.',ok:false,tip:'지뢰! 감각동사 smell 뒤에는 형용사 delicious!'},
-      {s:'You must not run in the hall.',ok:true,tip:'안전! must not + 동사원형(~해서는 안 된다) 완벽!'}
-    ],
-    hard: [
-      {s:'Mom made me to clean my room.',ok:false,tip:'지뢰! 사역동사 make + 목적어 + 동사원형(clean)!'},
-      {s:'I have been to Jeju Island twice.',ok:true,tip:'안전! have been to(~에 가본 적이 있다) 완벽!'},
-      {s:'He has went to London.',ok:false,tip:'지뢰! 현재완료는 have/has + p.p.(gone)!'},
-      {s:'She is looking forward to meet you.',ok:false,tip:'지뢰! look forward to 뒤에는 동명사 meeting!'},
-      {s:'The bridge was built in 1995.',ok:true,tip:'안전! 과거 수동태 was built 완벽!'},
-      {s:'I saw him to cross the street.',ok:false,tip:'지뢰! 지각동사 능동태는 원형(cross) 또는 crossing!'},
-      {s:'He was seen to enter the building.',ok:true,tip:'안전! 지각동사 수동태에서는 to부정사(to enter)가 살아남!'},
-      {s:'She finished to write the report.',ok:false,tip:'지뢰! finish 뒤에는 동명사 writing만 가능!'},
-      {s:'I want something cold to drink.',ok:true,tip:'안전! -thing + 형용사(cold) + to부정사 어순 완벽!'},
-      {s:'If it will rain tomorrow, I'll stay home.',ok:false,tip:'지뢰! 조건절(If)에서는 현재시제(rains)가 미래를 대신!'},
-      {s:'He gave me a nice advice.',ok:false,tip:'지뢰! advice는 셀 수 없는 명사! a를 붙일 수 없어요!'},
-      {s:'Not only you but also he is kind.',ok:true,tip:'안전! Not only A but also B는 B(he)에 수일치 → is!'},
-      {s:'The news were very shocking.',ok:false,tip:'지뢰! news는 단수 취급! The news was!'},
-      {s:'She is one of the smartest students.',ok:true,tip:'안전! one of the + 최상급 + 복수명사(students) 완벽!'},
-      {s:'He lay on the sofa all day yesterday.',ok:true,tip:'안전! lie(눕다)의 과거형 lay! 아주 잘 찾았어요!'},
-      {s:'I am used to wake up early.',ok:false,tip:'지뢰! be used to -ing(~에 익숙하다) → waking!'}
-    ]
-  };
+(() => {
+  /* ================= 32 VERIFIED GRAMMAR SENTENCES (100% DOUBLE-QUOTED SAFE STRINGS) ================= */
+  const BASIC_POOL = [
+    {
+      s: "She doesn't likes pizza.",
+      k: "그녀는 피자를 좋아하지 않는다.",
+      ok: false,
+      fix: "She doesn't <del>likes</del> <ins>like</ins> pizza.",
+      tip: "조동사 doesn't 뒤에는 반드시 동사원형(like)을 써야 해요!"
+    },
+    {
+      s: "Did you went to the park?",
+      k: "너는 공원에 갔니?",
+      ok: false,
+      fix: "Did you <del>went</del> <ins>go</ins> to the park?",
+      tip: "과거 의문문 Did가 이미 과거를 나타내므로 뒤에는 동사원형(go)!"
+    },
+    {
+      s: "He is swimming in the pool.",
+      k: "그는 수영장에서 수영하고 있다.",
+      ok: true,
+      fix: "✅ He is swimming in the pool. (완벽한 문장!)",
+      tip: "단모음+단자음 swim은 m을 한 번 더 써서 swimming! 시제도 완벽해요!"
+    },
+    {
+      s: "They was happy yesterday.",
+      k: "그들은 어제 행복했다.",
+      ok: false,
+      fix: "They <del>was</del> <ins>were</ins> happy yesterday.",
+      tip: "복수 주어 They의 과거 be동사는 was가 아니라 were예요!"
+    },
+    {
+      s: "Does your brother play soccer?",
+      k: "네 남동생은 축구를 하니?",
+      ok: true,
+      fix: "✅ Does your brother play soccer? (완벽한 문장!)",
+      tip: "3인칭 단수 주어(your brother) + Does + 동사원형(play) 완벽해요!"
+    },
+    {
+      s: "I am not go to school today.",
+      k: "나는 오늘 학교에 가지 않는다.",
+      ok: false,
+      fix: "I <del>am not</del> <ins>don't</ins> go to school today.",
+      tip: "일반동사 go의 현재 부정은 am not이 아니라 don't go!"
+    },
+    {
+      s: "Look! The birds are singing.",
+      k: "봐! 새들이 노래하고 있어.",
+      ok: true,
+      fix: "✅ Look! The birds are singing. (완벽한 문장!)",
+      tip: "복수 주어(The birds) + are + singing 현재진행형이 정확해요!"
+    },
+    {
+      s: "There are a book on the desk.",
+      k: "책상 위에 책이 한 권 있다.",
+      ok: false,
+      fix: "There <del>are</del> <ins>is</ins> a book on the desk.",
+      tip: "There is/are는 뒤의 명사에 수일치! a book(단수)이므로 There is!"
+    },
+    {
+      s: "She can speaks English well.",
+      k: "그녀는 영어를 잘 말할 수 있다.",
+      ok: false,
+      fix: "She can <del>speaks</del> <ins>speak</ins> English well.",
+      tip: "조동사 can 뒤에는 주어가 She여도 반드시 동사원형(speak)!"
+    },
+    {
+      s: "We ate delicious pasta last night.",
+      k: "우리는 어젯밤 맛있는 파스타를 먹었다.",
+      ok: true,
+      fix: "✅ We ate delicious pasta last night. (완벽한 문장!)",
+      tip: "과거 시간(last night) + eat의 불규칙 과거형 ate가 완벽해요!"
+    },
+    {
+      s: "My sister study hard every day.",
+      k: "내 여동생은 매일 열심히 공부한다.",
+      ok: false,
+      fix: "My sister <del>study</del> <ins>studies</ins> hard every day.",
+      tip: "3인칭 단수 주어(My sister) 현재형! 자음+y는 y를 i로 고치고 -es(studies)!"
+    },
+    {
+      s: "Were you at home last Sunday?",
+      k: "너 지난 일요일에 집에 있었니?",
+      ok: true,
+      fix: "✅ Were you at home last Sunday? (완벽한 문장!)",
+      tip: "장소 표현(at home) + 과거(last Sunday) + 주어 you이므로 Were가 정답!"
+    },
+    {
+      s: "He didn't saw the movie.",
+      k: "그는 그 영화를 보지 않았다.",
+      ok: false,
+      fix: "He didn't <del>saw</del> <ins>see</ins> the movie.",
+      tip: "과거 부정 didn't 뒤에는 반드시 동사원형(see)을 써야 해요!"
+    },
+    {
+      s: "Mom bought a new cap for me.",
+      k: "엄마가 나에게 새 모자를 사주셨다.",
+      ok: true,
+      fix: "✅ Mom bought a new cap for me. (완벽한 문장!)",
+      tip: "buy의 과거 bought + 3형식 전환 전치사 for me까지 100점 문장!"
+    },
+    {
+      s: "This soup smells deliciously.",
+      k: "이 수프는 맛있는 냄새가 난다.",
+      ok: false,
+      fix: "This soup smells <del>deliciously</del> <ins>delicious</ins>.",
+      tip: "감각동사(look, sound, smell, taste, feel) 뒤에는 부사가 아니라 형용사(delicious)!"
+    },
+    {
+      s: "You must not run in the hall.",
+      k: "너는 복도에서 뛰어서는 안 된다.",
+      ok: true,
+      fix: "✅ You must not run in the hall. (완벽한 문장!)",
+      tip: "must not + 동사원형(~해서는 안 된다, 강한 금지) 완벽해요!"
+    }
+  ];
 
-  let ac=null;
-  function sfx(ok){
-    if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}
-    if(!ac)return; if(ac.state==='suspended')ac.resume();
-    const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
-    o.type=ok?'sine':'sawtooth';
-    o.frequency.setValueAtTime(ok?740:150,t); o.frequency.exponentialRampToValueAtTime(ok?1180:45,t+(ok?0.18:0.38));
-    g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.001,t+(ok?0.2:0.4));
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.42);
+  const HARD_POOL = [
+    {
+      s: "Mom made me to clean my room.",
+      k: "엄마는 내가 방을 청소하게 시키셨다.",
+      ok: false,
+      fix: "Mom made me <del>to clean</del> <ins>clean</ins> my room.",
+      tip: "사역동사(make, have, let) + 목적어 + 동사원형! to를 빼고 clean!"
+    },
+    {
+      s: "I have been to Jeju Island twice.",
+      k: "나는 제주도에 두 번 가본 적이 있다.",
+      ok: true,
+      fix: "✅ I have been to Jeju Island twice. (완벽한 문장!)",
+      tip: "have been to(~에 가본 적이 있다, 경험)! have gone to와 구별하는 핵심 문장!"
+    },
+    {
+      s: "He has went to London.",
+      k: "그는 런던에 가버렸다.",
+      ok: false,
+      fix: "He has <del>went</del> <ins>gone</ins> to London.",
+      tip: "현재완료는 have/has + 과거분사(p.p.)! go의 p.p.는 gone이에요!"
+    },
+    {
+      s: "She is looking forward to meet you.",
+      k: "그녀는 너를 만나기를 고대하고 있다.",
+      ok: false,
+      fix: "She is looking forward to <del>meet</del> <ins>meeting</ins> you.",
+      tip: "초특급 단골! look forward to의 to는 전치사이므로 뒤에 동명사(meeting)!"
+    },
+    {
+      s: "The bridge was built in 1995.",
+      k: "그 다리는 1995년에 지어졌다.",
+      ok: true,
+      fix: "✅ The bridge was built in 1995. (완벽한 문장!)",
+      tip: "명백한 과거(in 1995) + 사물 주어 수동태(was built) 완벽해요!"
+    },
+    {
+      s: "I saw him to cross the street.",
+      k: "나는 그가 길을 건너는 것을 보았다.",
+      ok: false,
+      fix: "I saw him <del>to cross</del> <ins>cross / crossing</ins> the street.",
+      tip: "지각동사(see, watch, hear) 능동태 목적격보어는 동사원형 또는 -ing! to는 불가!"
+    },
+    {
+      s: "He was seen to enter the building.",
+      k: "그가 건물로 들어가는 것이 목격되었다.",
+      ok: true,
+      fix: "✅ He was seen to enter the building. (완벽한 문장!)",
+      tip: "함정 돌파! 지각동사 수동태에서는 숨어있던 to(to enter)가 살아납니다!"
+    },
+    {
+      s: "She finished to write the report.",
+      k: "그녀는 보고서 쓰는 것을 끝냈다.",
+      ok: false,
+      fix: "She finished <del>to write</del> <ins>writing</ins> the report.",
+      tip: "finish, enjoy, mind, give up 뒤에는 동명사(-ing)만 목적어로 올 수 있어요!"
+    },
+    {
+      s: "I want something cold to drink.",
+      k: "나는 마실 차가운 무언가를 원한다.",
+      ok: true,
+      fix: "✅ I want something cold to drink. (완벽한 문장!)",
+      tip: "-thing + 형용사(cold) + to부정사(to drink) 어순이 완벽해요!"
+    },
+    {
+      s: "If it will rain tomorrow, I'll stay home.",
+      k: "내일 비가 오면 나는 집에 있을 것이다.",
+      ok: false,
+      fix: "If it <del>will rain</del> <ins>rains</ins> tomorrow, I'll stay home.",
+      tip: "시간·조건의 부사절(If, when)에서는 미래 대신 현재시제(rains)를 써요!"
+    },
+    {
+      s: "He gave me a nice advice.",
+      k: "그는 나에게 좋은 조언을 해 주었다.",
+      ok: false,
+      fix: "He gave me <del>a nice advice</del> <ins>some nice advice</ins>.",
+      tip: "advice(조언), information(정보), news(소식)는 불가산 명사! a를 붙일 수 없어요!"
+    },
+    {
+      s: "Not only you but also he is kind.",
+      k: "너뿐만 아니라 그도 친절하다.",
+      ok: true,
+      fix: "✅ Not only you but also he is kind. (완벽한 문장!)",
+      tip: "Not only A but also B는 B(he)에 동사 수일치 → is가 정확해요!"
+    },
+    {
+      s: "The news were very shocking.",
+      k: "그 소식은 매우 충격적이었다.",
+      ok: false,
+      fix: "The news <del>were</del> <ins>was</ins> very shocking.",
+      tip: "news는 끝에 s가 붙어 있지만 단수 취급! The news was!"
+    },
+    {
+      s: "She is one of the smartest students.",
+      k: "그녀는 가장 똑똑한 학생들 중 한 명이다.",
+      ok: true,
+      fix: "✅ She is one of the smartest students. (완벽한 문장!)",
+      tip: "one of the + 최상급 + 복수명사(students) 공식 완벽!"
+    },
+    {
+      s: "He lay on the sofa all day yesterday.",
+      k: "그는 어제 하루 종일 소파에 누워 있었다.",
+      ok: true,
+      fix: "✅ He lay on the sofa all day yesterday. (완벽한 문장!)",
+      tip: "초고난도! lie(눕다)의 과거형은 lay! (lie - lay - lain) 완벽한 문장!"
+    },
+    {
+      s: "I am used to wake up early.",
+      k: "나는 일찍 일어나는 것에 익숙하다.",
+      ok: false,
+      fix: "I am used to <del>wake</del> <ins>waking</ins> up early.",
+      tip: "be used to -ing(~하는 것에 익숙하다)! used to + 원형(~하곤 했다)과 구별 필수!"
+    }
+  ];
+
+  /* ================= AUDIO ENGINE (SFX + TTS) ================= */
+  let ac = null, sfxOn = true;
+  function initAC() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ac = new AC();
+    }
+    if (ac && ac.state === "suspended") ac.resume();
   }
-  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
 
-  let lv='basic', tiles=[], curIdx=-1, score=0, hp=3, cleared=0;
-  function build(){
-    tiles=shuf(POOL[lv]); score=0; hp=3; cleared=0; updHud();
-    document.getElementById('info').innerHTML='💣 타일을 눌러 문장이 <b>맞으면 안전(O)</b>, <b>틀리면 지뢰(X)</b>를 외쳐 제거하세요!';
-    const b=document.getElementById('board'); b.innerHTML='';
-    tiles.forEach((item,i)=>{
-      const d=document.createElement('button'); d.className='tile'; d.id='t'+i;
-      d.innerHTML=`<span>${i+1}</span><small style="font-size:10px;color:#c7d2fe;">탐색</small>`;
-      d.onclick=()=>openTile(i); b.appendChild(d);
+  function playScanBeep() {
+    if (!sfxOn) return;
+    initAC(); if (!ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(880, t);
+    o.frequency.exponentialRampToValueAtTime(1320, t + 0.08);
+    g.gain.setValueAtTime(0.09, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.11);
+  }
+
+  function playDefuseSfx() {
+    if (!sfxOn) return;
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(f, t + i * 0.055);
+      g.gain.setValueAtTime(0.18, t + i * 0.055);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.055 + 0.25);
+      o.connect(g); g.connect(ac.destination); o.start(t + i * 0.055); o.stop(t + i * 0.055 + 0.27);
     });
   }
-  function updHud(){
-    document.getElementById('sc').textContent=`${score} PT`;
-    document.getElementById('hp').textContent='❤️'.repeat(hp)+'🖤'.repeat(3-hp);
+
+  function playBoomSfx() {
+    if (!sfxOn) return;
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    // White noise blast
+    const len = Math.floor(ac.sampleRate * 0.55);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const ns = ac.createBufferSource(); ns.buffer = buf;
+    const lp = ac.createBiquadFilter(); lp.type = "lowpass";
+    lp.frequency.setValueAtTime(900, t);
+    lp.frequency.exponentialRampToValueAtTime(90, t + 0.5);
+    const ng = ac.createGain();
+    ng.gain.setValueAtTime(0.36, t);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.52);
+    ns.connect(lp); lp.connect(ng); ng.connect(ac.destination);
+    ns.start(t); ns.stop(t + 0.54);
+
+    // Sub bass impact
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(140, t);
+    o.frequency.exponentialRampToValueAtTime(32, t + 0.42);
+    g.gain.setValueAtTime(0.28, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.46);
   }
-  function openTile(i){
-    curIdx=i; const q=tiles[i];
-    document.getElementById('qHead').textContent=`📍 ${i+1}번 구역 문법 판별`;
-    document.getElementById('qSent').textContent=q.s;
-    document.getElementById('qBtns').style.display='grid';
-    document.getElementById('qExp').style.display='none';
-    document.getElementById('btnCloseQ').style.display='none';
-    document.getElementById('qModal').classList.add('open');
+
+  function speakEn(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
   }
-  function judge(pickOk){
-    const q=tiles[curIdx], correct=(pickOk===q.ok);
-    const tileEl=document.getElementById('t'+curIdx);
-    document.getElementById('qBtns').style.display='none';
-    const exp=document.getElementById('qExp'); exp.style.display='block';
-    sfx(correct);
-    if(correct){
-      score+=100; cleared++;
-      tileEl.classList.add('safe'); tileEl.innerHTML=`<span>${q.ok?'✅':'🚩'}</span><small style="font-size:10px;">제거!</small>`;
-      exp.style.background='#dcfce7'; exp.textContent='🎉 성공! +100 PT — '+q.tip;
-    }else{
-      hp=Math.max(0,hp-1); cleared++;
-      tileEl.classList.add('boom'); tileEl.innerHTML=`<span>💥</span><small style="font-size:10px;">폭발!</small>`;
-      exp.style.background='#ffe4e6'; exp.textContent='💥 펑!! 지뢰 폭발! — '+q.tip;
+
+  /* ================= STATE & LOGIC ================= */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
     }
-    updHud();
-    document.getElementById('btnCloseQ').style.display='block';
+    return a;
   }
-  document.getElementById('btnO').onclick=()=>judge(true);
-  document.getElementById('btnX').onclick=()=>judge(false);
-  document.getElementById('btnCloseQ').onclick=()=>{
-    document.getElementById('qModal').classList.remove('open');
-    if(hp<=0) document.getElementById('info').innerHTML=`💀 <b>지뢰 3번 폭발!</b> 최종 점수 ${score} PT — 아래 버튼으로 다시 도전하세요!`;
-    else if(cleared>=tiles.length) document.getElementById('info').innerHTML=`🏆 <b>지뢰밭 완전 정복!</b> 최종 점수 ${score} PT! 최고예요!`;
-  };
-  document.querySelectorAll('.lbtn[data-lv]').forEach(b=>b.onclick=()=>{
-    document.querySelectorAll('.lbtn[data-lv]').forEach(x=>x.classList.remove('act'));
-    b.classList.add('act'); lv=b.dataset.lv; build();
+
+  let level = "basic";
+  let timerMode = false;
+  let tiles = [];
+  let openedFlags = [];
+  let curTileIdx = -1;
+  let score = 0;
+  let hp = 3;
+  let combo = 0;
+  let maxCombo = 0;
+  let okCnt = 0;
+  let clearedCnt = 0;
+  let wrongs = [];
+  let bombInterval = null;
+  let bombTimeout = null;
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (id !== "gameScreen") {
+      stopBombTimer();
+      document.getElementById("scanModal").classList.remove("open");
+    }
+  }
+
+  function stopBombTimer() {
+    clearInterval(bombInterval);
+    clearTimeout(bombTimeout);
+    bombInterval = bombTimeout = null;
+  }
+
+  function startBoard(lv, customList) {
+    level = lv;
+    if (customList && customList.length) {
+      tiles = shuffle(customList);
+    } else if (lv === "basic") {
+      tiles = shuffle(BASIC_POOL);
+    } else if (lv === "hard") {
+      tiles = shuffle(HARD_POOL);
+    } else {
+      tiles = shuffle([...BASIC_POOL, ...HARD_POOL]).slice(0, 16);
+    }
+
+    openedFlags = tiles.map(() => false);
+    score = 0; hp = 3; combo = 0; maxCombo = 0; okCnt = 0; clearedCnt = 0; wrongs = [];
+    curTileIdx = -1;
+
+    const boardEl = document.getElementById("board");
+    boardEl.innerHTML = "";
+    tiles.forEach((item, idx) => {
+      const b = document.createElement("button");
+      b.className = "tile";
+      b.id = "tile_" + idx;
+      b.innerHTML = `<span class="t-num">${idx + 1}</span><span class="t-lbl">SCAN</span>`;
+      b.addEventListener("click", () => openSector(idx));
+      boardEl.appendChild(b);
+    });
+
+    updateHud();
+    document.getElementById("radarStatus").textContent = "구역을 눌러 문법 지뢰를 탐지하세요!";
+    showScreen("gameScreen");
+  }
+
+  function updateHud() {
+    document.getElementById("hudScore").textContent = `${score.toLocaleString()} PT`;
+    document.getElementById("hudHp").textContent = "❤️".repeat(hp) + "🖤".repeat(Math.max(0, 3 - hp));
+    document.getElementById("radarProg").textContent = `탐색 ${clearedCnt} / ${tiles.length}`;
+  }
+
+  function openSector(idx) {
+    if (openedFlags[idx] || hp <= 0) return;
+    curTileIdx = idx;
+    const q = tiles[idx];
+    playScanBeep();
+
+    document.getElementById("scanSector").textContent = `📍 ${idx + 1}번 구역 문법 스캔`;
+    document.getElementById("scanEn").textContent = q.s;
+    document.getElementById("scanKo").textContent = q.k;
+
+    document.getElementById("scanBtns").style.display = "grid";
+    document.getElementById("scanResult").classList.remove("show");
+    document.getElementById("scanModal").classList.add("open");
+
+    stopBombTimer();
+    const bw = document.getElementById("bombBarWrap");
+    if (timerMode) {
+      bw.classList.add("show");
+      let rem = 10;
+      document.getElementById("bombSec").textContent = rem + "s";
+      const fill = document.getElementById("bombFill");
+      fill.style.transition = "none";
+      fill.style.transform = "scaleX(1)";
+      void fill.offsetWidth;
+      fill.style.transition = "transform 10000ms linear";
+      fill.style.transform = "scaleX(0)";
+
+      bombInterval = setInterval(() => {
+        rem--;
+        document.getElementById("bombSec").textContent = Math.max(0, rem) + "s";
+      }, 1000);
+      bombTimeout = setTimeout(() => {
+        judgeSector(null, true);
+      }, 10000);
+    } else {
+      bw.classList.remove("show");
+    }
+  }
+
+  function triggerExplosionFX() {
+    const app = document.getElementById("app");
+    const fl = document.getElementById("boomFlash");
+    app.classList.remove("boom-shake");
+    fl.classList.add("show");
+    void app.offsetWidth;
+    app.classList.add("boom-shake");
+    setTimeout(() => fl.classList.remove("show"), 90);
+  }
+
+  function judgeSector(pickedSafe, timedOut = false) {
+    if (curTileIdx < 0 || openedFlags[curTileIdx]) return;
+    stopBombTimer();
+    openedFlags[curTileIdx] = true;
+    clearedCnt++;
+
+    const q = tiles[curTileIdx];
+    const correct = !timedOut && (pickedSafe === q.ok);
+    const tileEl = document.getElementById("tile_" + curTileIdx);
+    tileEl.disabled = true;
+
+    document.getElementById("scanBtns").style.display = "none";
+    document.getElementById("bombBarWrap").classList.remove("show");
+
+    const vEl = document.getElementById("srVerdict");
+    if (correct) {
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+      okCnt++;
+      const pt = 100 + Math.min(150, (combo - 1) * 25);
+      score += pt;
+      playDefuseSfx();
+
+      if (q.ok) {
+        tileEl.classList.add("cleared-safe");
+        tileEl.innerHTML = `<span class="t-num">✅</span><span class="t-lbl">안전통과</span>`;
+        vEl.textContent = `✅ 안전 확인! +${pt} PT` + (combo >= 2 ? ` (🔥${combo}연속)` : "");
+      } else {
+        tileEl.classList.add("cleared-mine");
+        tileEl.innerHTML = `<span class="t-num">🚩</span><span class="t-lbl">지뢰해체</span>`;
+        vEl.textContent = `🚩 지뢰 해체 성공! +${pt} PT` + (combo >= 2 ? ` (🔥${combo}연속)` : "");
+      }
+      vEl.style.color = "#15803d";
+      document.getElementById("radarStatus").textContent = q.ok ? `${curTileIdx + 1}번 구역 안전 확인!` : `${curTileIdx + 1}번 구역 문법 지뢰 해체 완료!`;
+    } else {
+      combo = 0;
+      hp = Math.max(0, hp - 1);
+      if (!wrongs.includes(q)) wrongs.push(q);
+      playBoomSfx();
+      triggerExplosionFX();
+
+      tileEl.classList.add("exploded");
+      tileEl.innerHTML = `<span class="t-num">💥</span><span class="t-lbl">폭발!</span>`;
+      vEl.textContent = timedOut ? "⏰ 시간 초과!! 지뢰 폭발!" : "💥 펑!! 지뢰 판별 실패!";
+      vEl.style.color = "#dc2626";
+      document.getElementById("radarStatus").textContent = `💥 ${curTileIdx + 1}번 구역 폭발! 남은 하트 ${hp}개`;
+    }
+
+    updateHud();
+    document.getElementById("srFix").innerHTML = q.fix;
+    document.getElementById("srTip").textContent = "💡 " + q.tip;
+    document.getElementById("btnContinue").textContent = (hp <= 0 || clearedCnt >= tiles.length) ? "📊 최종 작전 결과 보기 ▶" : "계속 탐색하기 ▶";
+    document.getElementById("scanResult").classList.add("show");
+  }
+
+  function showResult() {
+    stopBombTimer();
+    document.getElementById("scanModal").classList.remove("open");
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+    const answered = Math.max(1, clearedCnt);
+    const acc = Math.round((okCnt / answered) * 100);
+    const failed = hp <= 0;
+
+    if (failed) {
+      document.getElementById("resEmoji").textContent = "💥";
+      document.getElementById("resTitle").textContent = "지뢰 3회 폭발! 작전 중단!";
+      document.getElementById("resSub").textContent = "터진 문법 지뢰들을 확인하고 다시 해체에 도전하세요!";
+    } else if (wrongs.length === 0 && clearedCnt === tiles.length) {
+      document.getElementById("resEmoji").textContent = "👑";
+      document.getElementById("resTitle").textContent = "PERFECT! 지뢰밭 무결점 해체!";
+      document.getElementById("resSub").textContent = "단 하나의 폭발도 없이 16구역을 모두 안전하게 통과했습니다!";
+    } else {
+      document.getElementById("resEmoji").textContent = "🎖️";
+      document.getElementById("resTitle").textContent = "문법 지뢰밭 탈출 성공!";
+      document.getElementById("resSub").textContent = `남은 하트 ${hp}개로 작전을 완료했습니다!`;
+    }
+
+    document.getElementById("rScore").textContent = `${score.toLocaleString()} PT`;
+    document.getElementById("rAcc").textContent = `${okCnt}/${answered} (${acc}%)`;
+    document.getElementById("rCombo").textContent = `${maxCombo}연속`;
+
+    const wb = document.getElementById("wrongBox");
+    const rwBtn = document.getElementById("btnRetryWrong");
+    if (wrongs.length === 0) {
+      wb.innerHTML = "<div style=\"text-align:center;padding:28px 10px;color:#4ade80;font-size:15px;font-weight:900;\">✨ 폭발한 지뢰 0개! 최고의 문법 탐지 전문가예요!</div>";
+      rwBtn.style.display = "none";
+    } else {
+      wb.innerHTML = `<div style="color:#fda4af;font-weight:900;font-size:13px;margin-bottom:7px;">💥 터진 문법 지뢰 복습 (${wrongs.length}개)</div>` +
+        wrongs.map(q => `<div class="w-item"><div><b>${q.ok ? "✅ 원래 맞는 문장" : "💣 틀린 문장"}:</b> ${q.s}</div><div style="color:#7dd3fc;margin-top:2px;">→ ${q.fix.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}</div><div style="color:#cbd5e1;font-size:11.5px;margin-top:2px;">💡 ${q.tip}</div></div>`).join("");
+      rwBtn.style.display = "block";
+    }
+    showScreen("resultScreen");
+  }
+
+  /* ================= EVENTS ================= */
+  document.getElementById("modeList").addEventListener("click", (e) => {
+    const b = e.target.closest(".mode-btn");
+    if (!b) return;
+    document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel");
+    level = b.dataset.lv;
   });
-  document.getElementById('btnReset').onclick=build;
-  build();
+
+  document.getElementById("btnTimerToggle").addEventListener("click", () => {
+    timerMode = !timerMode;
+    const p = document.getElementById("timerPill");
+    p.textContent = timerMode ? "ON · 10초" : "OFF";
+    p.classList.toggle("on", timerMode);
+  });
+
+  document.getElementById("btnStart").addEventListener("click", () => startBoard(level, null));
+  document.getElementById("btnNewBoard").addEventListener("click", () => startBoard(level, null));
+  document.getElementById("btnRetrySame").addEventListener("click", () => startBoard(level, null));
+  document.getElementById("btnRetryWrong").addEventListener("click", () => startBoard(level, wrongs));
+  document.getElementById("btnHome").addEventListener("click", () => showScreen("startScreen"));
+  document.getElementById("btnResHome").addEventListener("click", () => showScreen("startScreen"));
+  document.getElementById("btnShowRes").addEventListener("click", showResult);
+
+  document.getElementById("btnSfx").addEventListener("click", () => {
+    sfxOn = !sfxOn;
+    const b = document.getElementById("btnSfx");
+    b.textContent = sfxOn ? "🔊 효과음" : "🔇 음소거";
+    b.classList.toggle("off", !sfxOn);
+  });
+
+  document.getElementById("btnScanSpeak").addEventListener("click", () => {
+    if (curTileIdx >= 0 && tiles[curTileIdx]) speakEn(tiles[curTileIdx].s);
+  });
+
+  document.getElementById("btnPickSafe").addEventListener("click", () => judgeSector(true, false));
+  document.getElementById("btnPickMine").addEventListener("click", () => judgeSector(false, false));
+
+  document.getElementById("btnContinue").addEventListener("click", () => {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    document.getElementById("scanModal").classList.remove("open");
+    if (hp <= 0 || clearedCnt >= tiles.length) {
+      showResult();
+    }
+  });
 })();
 </script>
 </body>
