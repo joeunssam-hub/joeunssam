@@ -757,17 +757,17 @@
       </button>
       <button class="cbtn-start" data-c="hard">
         <div>
-          <b>🔥 내신 킬러 서바이벌 12제</b>
+          <b>🔥 내신 킬러 서바이벌 14제</b>
           <small>가주어 진주어 · 의문사+to · 전치사 수식 · 판단 근거 · 형용사 수식</small>
         </div>
-        <span class="cpill">심화 12</span>
+        <span class="cpill">심화 14</span>
       </button>
       <button class="cbtn-start" data-c="all">
         <div>
-          <b>👑 끝장 생존전 풀코스 30제</b>
-          <small>기초부터 최상위 내신까지 30문항 논스톱 육각 발판 생존!</small>
+          <b>👑 끝장 생존전 풀코스 31제</b>
+          <small>기초부터 최상위 내신까지 31문항 논스톱 육각 발판 생존!</small>
         </div>
-        <span class="cpill">전체 30</span>
+        <span class="cpill">전체 31</span>
       </button>
     </div>
 
@@ -891,6 +891,31 @@
 
 <script>
 (() => {
+  /* Safe polyfill for older Safari/WebView without Canvas roundRect */
+  if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+      var rad = typeof r === "number" ? r : (Array.isArray(r) ? r[0] : 4);
+      if (w < 2 * rad) rad = w / 2;
+      if (h < 2 * rad) rad = h / 2;
+      this.moveTo(x + rad, y);
+      this.arcTo(x + w, y, x + w, y + h, rad);
+      this.arcTo(x + w, y + h, x, y + h, rad);
+      this.arcTo(x, y + h, x, y, rad);
+      this.arcTo(x, y, x + w, y, rad);
+      this.closePath();
+      return this;
+    };
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   /* ================= 30 DETAILED TO-INFINITIVE QUESTIONS (ALL 9 SUB-USAGES · DOUBLE-QUOTED SAFE) ================= */
   const QUESTIONS = [
     // --- 명사적 용법 - 주어 (4) ---
@@ -1700,8 +1725,11 @@
       player.y = player.fromY + (player.toY - player.fromY) * player.hopT;
       player.z = Math.sin(player.hopT * Math.PI) * 34;
     } else {
-      const tp = getTilePos(tiles[player.tileId].col, tiles[player.tileId].row);
-      player.x = tp.x; player.y = tp.y;
+      const curTile = tiles[player.tileId];
+      if (curTile) {
+        const tp = getTilePos(curTile.col, curTile.row);
+        player.x = tp.x; player.y = tp.y;
+      }
       player.z = Math.abs(Math.sin(now * 0.005)) * 3;
     }
 
@@ -1714,8 +1742,11 @@
         r.rot += dt * 5;
         if (r.y + r.fallY > ch + 60) r.gone = true;
       } else {
-        const rp = getTilePos(tiles[r.tileId].col, tiles[r.tileId].row);
-        r.x = rp.x; r.y = rp.y;
+        const rt = tiles[r.tileId];
+        if (rt) {
+          const rp = getTilePos(rt.col, rt.row);
+          r.x = rp.x; r.y = rp.y;
+        }
       }
     });
 
@@ -1730,7 +1761,7 @@
 
       // Rivals standing on this row (if not falling)
       rivals.forEach(r => {
-        if (!r.gone && !r.falling && tiles[r.tileId].row === row) {
+        if (!r.gone && !r.falling && tiles[r.tileId] && tiles[r.tileId].row === row) {
           const rBob = Math.abs(Math.sin(now * 0.005 + r.hopPhase)) * 3;
           drawStumbleGuy(r.x, r.y, rBob, r.cap, r.shirt, r.name, false, false, 0, now);
         }
