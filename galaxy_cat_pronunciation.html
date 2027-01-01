@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - 우주 고양이 반전 발음 챌린지</title>
+<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<script>
+(function(){
+  function unhide(){ var st = document.getElementById('authPrehide'); if(st) st.remove(); }
+  var s = document.createElement('script');
+  s.src = 'access.js?v=' + Date.now();
+  s.onerror = unhide;
+  document.head.appendChild(s);
+  setTimeout(unhide, 2500);
+})();
+</script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#090d1f;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:#fff;}
+  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 20%,#312e81 0%,#0f172a 65%,#020617 100%);position:relative;overflow:hidden;}
+  .hud{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(15,23,42,0.75);border-bottom:1px solid rgba(167,139,250,0.3);font-size:12.5px;font-weight:900;}
+  .hbtn{background:#4c1d95;border:1.5px solid #c4b5fd;color:#fff;border-radius:9px;padding:4px 8px;font-size:11.5px;font-weight:900;cursor:pointer;}
+
+  .main{flex:1 1 auto;min-height:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:8px;position:relative;}
+  .cat-stage{flex:0 0 105px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;}
+  .astro-cat{font-size:56px;animation:floatCat 1.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 16px rgba(167,139,250,0.7));}
+  @keyframes floatCat{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-10px) rotate(4deg)}}
+  .beat-tag{font-size:11.5px;font-weight:900;color:#c4b5fd;background:rgba(76,29,149,0.55);border:1px solid #a78bfa;padding:3px 10px;border-radius:99px;margin-top:4px;}
+
+  .word-card{background:rgba(15,23,42,0.86);border:3px solid #a78bfa;border-radius:20px;padding:16px 12px;text-align:center;box-shadow:0 0 24px rgba(139,92,246,0.3);}
+  .w-en{font-size:clamp(34px,10vw,46px);font-weight:900;color:#fde047;letter-spacing:0.5px;}
+  .w-ko{font-size:15px;font-weight:800;color:#e0e7ff;margin-top:5px;}
+  .w-warn{font-size:11.5px;font-weight:800;color:#f472b6;margin-top:6px;}
+
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .opt{padding:15px 8px;border-radius:14px;border:2.5px solid #818cf8;background:rgba(30,41,59,0.92);color:#fff;font-size:clamp(17px,5vw,21px);font-weight:900;box-shadow:0 4px 0 #312e81;cursor:pointer;}
+  .opt:active:not(:disabled){transform:translateY(2px);}
+  .opt.ok{background:#16a34a;border-color:#bbf7d0;}
+  .opt.ng{background:#e11d48;border-color:#fecdd3;}
+
+  .exp{background:rgba(15,23,42,0.96);border:2.5px solid #fde047;border-radius:16px;padding:11px 12px;display:none;flex-direction:column;gap:7px;text-align:center;}
+  .exp.show{display:flex;}
+  .exp-row{display:flex;gap:7px;}
+  .exp-row button{flex:1;padding:11px;border-radius:11px;border:none;font-size:14px;font-weight:900;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#4c1d95 0%,#6d28d9 50%,#5b21b6 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
+  <div class="hud">
+    <span>🌌 반전 발음 <span id="prog">1/30</span></span>
+    <span style="color:#fde047;" id="sc">0 PT</span>
+    <button class="hbtn" id="btnBgm">🎵 리듬 ON</button>
+  </div>
+
+  <div class="main">
+    <div class="cat-stage">
+      <div class="astro-cat" id="cat">👩‍🚀🐱</div>
+      <div class="beat-tag" id="tag">진짜 원어민 발음은 무엇일까요? (스포일러 차단!)</div>
+    </div>
+
+    <div class="word-card">
+      <div class="w-en" id="wEn">herb</div>
+      <div class="w-ko" id="wKo">허브 / 약초</div>
+      <div class="w-warn">🚫 정답 선택 후 진짜 발음을 들려드려요!</div>
+    </div>
+
+    <div class="opts" id="opts"></div>
+
+    <div class="exp" id="exp">
+      <div style="font-size:15px;font-weight:900;color:#fde047;" id="expH"></div>
+      <div style="font-size:13px;font-weight:700;color:#e0e7ff;line-height:1.35;" id="expB"></div>
+      <div class="exp-row">
+        <button style="background:#38bdf8;color:#0f172a;" id="btnSpeak">🔊 원어민 발음 듣기</button>
+        <button style="background:#22c55e;color:#fff;" id="btnNext">다음 별자리 ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+  const WORDS = [
+    {w:'herb',k:'허브 / 약초',a:'얼브 (h 묵음)',d:['허브','헤르브','하브'],t:'미국식 영어에서는 맨 앞 h가 묵음이라 [ɜːrb / 얼브]로 발음해요!'},
+    {w:'genre',k:'장르',a:'쟌러',d:['젠르','제너','갠러'],t:'프랑스어 유래! [ˈʒɑːnrə / 쟌러]라고 부드럽게 발음해요!'},
+    {w:'comb',k:'빗 / 빗다',a:'코움 (b 묵음)',d:['콤브','컴브','코믑'],t:'mb로 끝날 때 b는 묵음! [koʊm / 코움]!'},
+    {w:'island',k:'섬',a:'아일랜드 (s 묵음)',d:['이스랜드','아이슬랜드','이즐랜드'],t:'s가 완전히 묵음! [ˈaɪlənd / 아일랜드]!'},
+    {w:'receipt',k:'영수증',a:'리시트 (p 묵음)',d:['리셉트','리시프트','레시피트'],t:'p가 소리 나지 않는 묵음! [rɪˈsiːt / 리시트]!'},
+    {w:'debt',k:'빚 / 채무',a:'뎃 (b 묵음)',d:['데브트','뎁트','디트'],t:'b가 묵음이라 [det / 뎃]으로 발음해요!'},
+    {w:'salmon',k:'연어',a:'새먼 (l 묵음)',d:['살몬','샐몬','삼몬'],t:'l이 묵음! [ˈsæmən / 새먼]으로 발음해요!'},
+    {w:'chaos',k:'혼돈 / 대혼란',a:'케이아스',d:['차오스','카오스','채오스'],t:'ch가 [k] 소리! [ˈkeɪɑːs / 케이아스]!'},
+    {w:'choir',k:'합창단',a:'콰이어',d:['초이어','코이어','차이어'],t:'생긴 것과 완전히 다른 반전 발음! [ˈkwaɪər / 콰이어]!'},
+    {w:'castle',k:'성(城)',a:'캐슬 (t 묵음)',d:['캐스틀','카스틀','캐틀'],t:'-stle에서 t는 묵음! [ˈkæsl / 캐슬]!'},
+    {w:'plumber',k:'배관공',a:'플러머 (b 묵음)',d:['플럼버','플룸버','플람버'],t:'b가 묵음! [ˈplʌmər / 플러머]!'},
+    {w:'almond',k:'아몬드',a:'아먼드 (l 묵음)',d:['알몬드','앨먼드','올몬드'],t:'l을 거의 발음하지 않고 [ˈɑːmənd / 아먼드]!'},
+    {w:'sword',k:'검 / 칼',a:'소드 (w 묵음)',d:['스워드','스올드','수워드'],t:'w가 완전히 묵음! [sɔːrd / 소드]!'},
+    {w:'ballet',k:'발레',a:'밸레이 (t 묵음)',d:['발렛','밸릿','발레트'],t:'프랑스어 유래로 끝 t가 묵음! [bæˈleɪ / 밸레이]!'},
+    {w:'buffet',k:'뷔페',a:'버페이 (t 묵음)',d:['버펫','부페트','버핏'],t:'끝 t가 묵음! [bəˈfeɪ / 버페이]!'},
+    {w:'debris',k:'잔해 / 파편',a:'더브리 (s 묵음)',d:['데브리스','디브리스','데브라이스'],t:'끝 s가 묵음! [dəˈbriː / 더브리]!'},
+    {w:'gauge',k:'계기 / 측정하다',a:'게이지',d:['가우지','고지','구지'],t:'au가 [eɪ] 소리! [ɡeɪdʒ / 게이지]!'},
+    {w:'knight',k:'기사(중세)',a:'나이트 (k,gh 묵음)',d:['크나이트','크니트','니그트'],t:'k와 gh 모두 묵음! night(밤)과 발음이 100% 같아요!'},
+    {w:'listen',k:'듣다',a:'리슨 (t 묵음)',d:['리스튼','라이슨','리스텐'],t:'t가 묵음! [ˈlɪsn / 리슨]!'},
+    {w:'muscle',k:'근육',a:'머슬 (c 묵음)',d:['머스클','무스클','머클'],t:'c가 묵음! [ˈmʌsl / 머슬]!'},
+    {w:'psychology',k:'심리학',a:'사이콜러지 (p 묵음)',d:['프사이콜로지','피콜로지','사이솔로지'],t:'맨 앞 p가 묵음! [saɪˈkɑːlədʒi / 사이콜러지]!'},
+    {w:'queue',k:'줄 / 대기열',a:'큐',d:['퀘우','쿠에우','퀴유'],t:'뒤에 ueue가 모두 묵음! 알파벳 Q와 똑같이 [kjuː / 큐]!'},
+    {w:'subtle',k:'미묘한',a:'서틀 (b 묵음)',d:['섭틀','수브틀','서브틀'],t:'b가 묵음! [ˈsʌtl / 서틀]!'},
+    {w:'tongue',k:'혀 / 언어',a:'텅',d:['통그','통구','턴규'],t:'ue가 묵음! [tʌŋ / 텅]!'},
+    {w:'Wednesday',k:'수요일',a:'웬즈데이 (d 묵음)',d:['웨드네스데이','웨덴즈데이','위드네스데이'],t:'첫 번째 d가 묵음! [ˈwenzdeɪ / 웬즈데이]!'},
+    {w:'yacht',k:'요트',a:'얃 (ch 묵음)',d:['야흐트','야치트','예트'],t:'ch가 묵음! [jɑːt / 얃(요트)]!'},
+    {w:'depot',k:'창고 / 정거장',a:'디포우 (t 묵음)',d:['데폿','디포트','데포우트'],t:'끝 t가 묵음! [ˈdiːpoʊ / 디포우]!'},
+    {w:'schedule',k:'일정 / 스케줄',a:'스케줄',d:['셰듈레','스체둘','쉐들'],t:'미국식에서는 [ˈskedʒuːl / 스케줄]!'},
+    {w:'often',k:'자주',a:'오픈 / 오프튼',d:['옵텐','오펜','어프텐'],t:'t를 묵음처럼 약하게 [ˈɔːfn / 오픈]으로 많이 발음해요!'},
+    {w:'rendezvous',k:'만남 / 약속 장소',a:'랑데부',d:['렌데즈부스','란데즈바우스','렌디부스'],t:'프랑스어 유래! [ˈrɑːndeɪvuː / 랑데부]!'}
+  ];
+
+  let ac=null, bgmOn=true, bt=null, bs=0;
+  const SEQ=[261,329,392,523,392,329,293,392];
+  function initAC(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}
+  function startBgm(){
+    clearInterval(bt); if(!bgmOn)return; initAC();
+    bt=setInterval(()=>{if(!ac||!bgmOn)return; const f=SEQ[bs%SEQ.length]; bs++; const o=ac.createOscillator(),g=ac.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(0.04,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.18); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.19);},210);
+  }
+  function sfx(ok){
+    initAC(); if(!ac)return; const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(ok?587:240,t); o.frequency.setValueAtTime(ok?880:160,t+0.08);
+    g.gain.setValueAtTime(0.18,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.26);
+  }
+  function speakEn(w){ if(!window.speechSynthesis)return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(w); u.lang='en-US'; u.rate=0.88; speechSynthesis.speak(u); }
+
+  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+  let list=shuf(WORDS), idx=0, score=0, okCnt=0, locked=false;
+
+  function render(){
+    document.getElementById('exp').classList.remove('show');
+    if(idx>=list.length){
+      document.getElementById('wEn').textContent='🌟 CLEAR!';
+      document.getElementById('wKo').textContent=`${okCnt} / ${list.length} 정답 · 총 ${score} PT!`;
+      document.getElementById('opts').innerHTML=`<button class="opt ok" style="grid-column:1/-1;" onclick="location.reload()">🚀 우주 발음 챌린지 다시 도전!</button>`;
+      return;
+    }
+    const q=list[idx]; locked=false;
+    document.getElementById('prog').textContent=`${idx+1}/${list.length}`;
+    document.getElementById('sc').textContent=`${score} PT`;
+    document.getElementById('wEn').textContent=q.w;
+    document.getElementById('wKo').textContent=q.k;
+    const oEl=document.getElementById('opts'); oEl.innerHTML='';
+    shuf([q.a,...q.d]).forEach(opt=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=opt;
+      b.onclick=()=>ans(b,opt,q); oEl.appendChild(b);
+    });
+  }
+  function ans(b,opt,q){
+    if(locked)return; locked=true; if(!bt&&bgmOn)startBgm();
+    const ok=opt===q.a;
+    document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    b.classList.add(ok?'ok':'ng');
+    if(!ok) document.querySelectorAll('.opt').forEach(x=>{if(x.textContent===q.a)x.classList.add('ok');});
+    if(ok){ score+=10; okCnt++; }
+    sfx(ok);
+    document.getElementById('sc').textContent=`${score} PT`;
+    document.getElementById('expH').textContent=ok?`🎉 정답! [ ${q.a} ]`:`😱 반전! 정답은 [ ${q.a} ]`;
+    document.getElementById('expB').textContent=q.t;
+    document.getElementById('exp').classList.add('show');
+    speakEn(q.w);
+  }
+  document.getElementById('btnSpeak').onclick=()=>speakEn(list[idx].w);
+  document.getElementById('btnNext').onclick=()=>{ if(window.speechSynthesis)speechSynthesis.cancel(); idx++; render(); };
+  document.getElementById('btnBgm').onclick=()=>{ bgmOn=!bgmOn; document.getElementById('btnBgm').textContent=bgmOn?'🎵 리듬 ON':'🔇 OFF'; if(bgmOn)startBgm(); else clearInterval(bt); };
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - to부정사 피터팬 어드벤처</title>
+<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<script>
+(function(){
+  function unhide(){ var st = document.getElementById('authPrehide'); if(st) st.remove(); }
+  var s = document.createElement('script');
+  s.src = 'access.js?v=' + Date.now();
+  s.onerror = unhide;
+  document.head.appendChild(s);
+  setTimeout(unhide, 2500);
+})();
+</script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#042f2e;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:#fff;}
+  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#042f2e 0%,#0f766e 52%,#134e4a 100%);overflow:hidden;position:relative;}
+  .hud{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:rgba(4,47,46,0.85);font-size:12.5px;font-weight:900;}
+  .hbtn{background:#0d9488;border:1.5px solid #99f6e4;color:#fff;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:900;cursor:pointer;}
+
+  .sky{flex:0 0 112px;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 16px;border-bottom:2px solid rgba(253,224,71,0.45);}
+  .moon{position:absolute;right:18px;top:12px;font-size:44px;filter:drop-shadow(0 0 14px #fde047);}
+  .peter{font-size:44px;position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 10px #5eead4);}
+  .stars{position:absolute;inset:0;pointer-events:none;font-size:14px;opacity:0.7;}
+
+  .main{flex:1 1 auto;min-height:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:8px;}
+  .qcard{background:#fff;color:#0f172a;border:3px solid #fde047;border-radius:18px;padding:14px 12px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,0.28);}
+  .qsent{font-size:clamp(19px,5.8vw,25px);font-weight:900;line-height:1.35;word-break:keep-all;}
+  .qsent u{color:#0f766e;text-decoration:none;background:#ccfbf1;border-bottom:3px solid #0d9488;padding:0 5px;border-radius:6px;}
+  .qkor{margin-top:7px;font-size:14px;font-weight:800;color:#475569;}
+
+  .opts{display:flex;flex-direction:column;gap:8px;}
+  .opt{width:100%;padding:14px 10px;border-radius:14px;border:2.5px solid #99f6e4;background:rgba(15,23,42,0.72);color:#fff;font-size:16px;font-weight:900;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,0.35);}
+  .opt small{font-size:12px;color:#99f6e4;font-weight:700;}
+  .opt.ok{background:#16a34a;border-color:#bbf7d0;}
+  .opt.ng{background:#e11d48;border-color:#fecdd3;}
+
+  .exp{background:rgba(15,23,42,0.92);border:2px solid #fde047;border-radius:13px;padding:9px 11px;display:none;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:800;}
+  .exp.show{display:flex;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#115e59 0%,#0d9488 50%,#0f766e 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
+  <div class="hud">
+    <span>🧚 네버랜드 비행 · <span id="prog">1/18</span></span>
+    <span style="color:#fde047;" id="sc">0 PT</span>
+    <button class="hbtn" id="btnBgm">🎵 요정음</button>
+  </div>
+
+  <div class="sky">
+    <div class="stars"><span style="position:absolute;left:18%;top:16px;">✨</span><span style="position:absolute;left:45%;top:32px;">⭐</span><span style="position:absolute;left:68%;top:18px;">✨</span></div>
+    <div class="moon">🌕</div>
+    <div class="peter" id="peter">🧚‍♂️✨</div>
+  </div>
+
+  <div class="main">
+    <div class="qcard">
+      <div style="font-size:11.5px;font-weight:900;color:#0d9488;margin-bottom:5px;">밑줄 친 to부정사의 용법을 고르세요!</div>
+      <div class="qsent" id="qSent"></div>
+      <div class="qkor" id="qKor"></div>
+    </div>
+
+    <div class="opts" id="opts">
+      <button class="opt" data-v="명사적"><span>📘 명사적 용법</span><small>~하는 것 (주어·목적어·보어)</small></button>
+      <button class="opt" data-v="형용사적"><span>📗 형용사적 용법</span><small>~할 / ~하는 (앞 명사 수식)</small></button>
+      <button class="opt" data-v="부사적"><span>📙 부사적 용법</span><small>~하기 위해 / ~해서 (목적·감정·근거)</small></button>
+    </div>
+
+    <div class="exp" id="exp">
+      <span id="expTxt" style="line-height:1.35;"></span>
+      <button class="hbtn" style="background:#16a34a;padding:8px 12px;font-size:13px;flex-shrink:0;" id="btnNext">비행 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+  const QS = [
+    {s:'I want <u>to fly</u> to Neverland.',k:'나는 네버랜드로 날아가기를 원한다.',a:'명사적',tip:'want의 목적어 자리! "~하는 것을" → 명사적 용법!'},
+    {s:'<u>To learn</u> English is very fun.',k:'영어를 배우는 것은 매우 재미있다.',a:'명사적',tip:'문장의 주어 자리! "~하는 것은" → 명사적 용법!'},
+    {s:'My dream is <u>to become</u> a pilot.',k:'내 꿈은 조종사가 되는 것이다.',a:'명사적',tip:'be동사 뒤 보어 자리! "~하는 것이다" → 명사적 용법!'},
+    {s:'It is important <u>to keep</u> a promise.',k:'약속을 지키는 것은 중요하다.',a:'명사적',tip:'가주어 It ~ 진주어 to부정사! → 명사적 용법!'},
+    {s:'She decided <u>to join</u> the club.',k:'그녀는 동아리에 가입하기로 결정했다.',a:'명사적',tip:'decide의 목적어! "~하기로" → 명사적 용법!'},
+    {s:'I don't know what <u>to do</u>.',k:'나는 무엇을 해야 할지 모르겠다.',a:'명사적',tip:'의문사 + to부정사 = 명사구(목적어)! → 명사적 용법!'},
+
+    {s:'Give me something cold <u>to drink</u>.',k:'나에게 마실 차가운 것 좀 주세요.',a:'형용사적',tip:'앞의 명사 something을 꾸며주는 "~할"! → 형용사적 용법!'},
+    {s:'I have a lot of homework <u>to do</u>.',k:'나는 해야 할 숙제가 많다.',a:'형용사적',tip:'명사 homework 뒤에서 꾸밈 ("해야 할 숙제") → 형용사적 용법!'},
+    {s:'He needs a chair <u>to sit on</u>.',k:'그는 앉을 의자가 필요하다.',a:'형용사적',tip:'명사 a chair 수식 ("앉을 의자")! 전치사 on도 챙기세요! → 형용사적 용법!'},
+    {s:'Do you have any books <u>to read</u>?',k:'너 읽을 책 좀 있니?',a:'형용사적',tip:'명사 books를 꾸며주는 "~할"! → 형용사적 용법!'},
+    {s:'It is time <u>to go</u> to bed.',k:'잠자리에 들 시간이다.',a:'형용사적',tip:'명사 time을 수식 ("~할 시간") → 형용사적 용법!'},
+    {s:'She has no friends <u>to talk with</u>.',k:'그녀는 함께 이야기할 친구가 없다.',a:'형용사적',tip:'명사 friends를 수식 ("함께 말할 친구") → 형용사적 용법!'},
+
+    {s:'I went to the library <u>to study</u>.',k:'나는 공부하기 위해 도서관에 갔다.',a:'부사적',tip:'"~하기 위해" (목적) → 부사적 용법!'},
+    {s:'I am so happy <u>to meet</u> you.',k:'너를 만나서 정말 행복해.',a:'부사적',tip:'감정 형용사(happy) 뒤에서 "~해서" (감정의 원인) → 부사적 용법!'},
+    {s:'She was surprised <u>to hear</u> the news.',k:'그녀는 그 소식을 듣고 놀랐다.',a:'부사적',tip:'감정 형용사(surprised)의 원인! → 부사적 용법!'},
+    {s:'He must be smart <u>to solve</u> it.',k:'그것을 풀다니 그는 똑똑함이 틀림없다.',a:'부사적',tip:'"~하다니" (판단의 근거) → 부사적 용법!'},
+    {s:'He grew up <u>to be</u> a great doctor.',k:'그는 자라서 훌륭한 의사가 되었다.',a:'부사적',tip:'"자라서 ~가 되었다" (결과) → 부사적 용법!'},
+    {s:'Turn on the light <u>to see</u> clearly.',k:'잘 보기 위해 불을 켜라.',a:'부사적',tip:'"~하기 위해서" (목적) → 부사적 용법!'}
+  ];
+
+  let ac=null, bgmOn=true, bt=null, bs=0;
+  const SEQ=[523,659,784,988,1047,988,784,659];
+  function initAC(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}
+  function startBgm(){
+    clearInterval(bt); if(!bgmOn)return; initAC();
+    bt=setInterval(()=>{if(!ac||!bgmOn)return; const f=SEQ[bs%SEQ.length]; bs++; const o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0.035,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.26); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.28);},280);
+  }
+  function sfx(ok){
+    initAC(); if(!ac)return; const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(ok?784:240,t); o.frequency.setValueAtTime(ok?1175:150,t+0.09);
+    g.gain.setValueAtTime(0.16,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.26);
+  }
+  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+
+  let list=shuf(QS), qi=0, score=0, okCnt=0, locked=false;
+  function render(){
+    document.getElementById('exp').classList.remove('show');
+    document.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','ng');});
+    if(qi>=list.length){
+      document.getElementById('qSent').innerHTML=`🌟 네버랜드 도착!<br>${okCnt} / ${list.length} 정답!`;
+      document.getElementById('qKor').textContent=`최종 점수 ${score} PT! to부정사 용법 마스터!`;
+      document.getElementById('opts').innerHTML=`<button class="opt ok" style="justify-content:center;" onclick="location.reload()">🧚 네버랜드 다시 비행하기</button>`;
+      return;
+    }
+    const q=list[qi]; locked=false;
+    document.getElementById('prog').textContent=`${qi+1}/${list.length}`;
+    document.getElementById('sc').textContent=`${score} PT`;
+    document.getElementById('qSent').innerHTML=q.s;
+    document.getElementById('qKor').textContent=q.k;
+    const pct=Math.min(230,(qi/list.length)*230);
+    document.getElementById('peter').style.transform=`translate(${pct}px, ${Math.sin(qi)*-12}px)`;
+  }
+  document.getElementById('opts').addEventListener('click',e=>{
+    const b=e.target.closest('.opt'); if(!b||locked||!b.dataset.v) return;
+    locked=true; if(!bt&&bgmOn)startBgm();
+    const q=list[qi], ok=b.dataset.v===q.a;
+    document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    b.classList.add(ok?'ok':'ng');
+    if(!ok) document.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===q.a)x.classList.add('ok');});
+    if(ok){score+=10;okCnt++;}
+    sfx(ok);
+    document.getElementById('sc').textContent=`${score} PT`;
+    document.getElementById('expTxt').textContent=(ok?'✨ 정답! ':'💡 아쉽네요! ')+q.tip;
+    document.getElementById('exp').classList.add('show');
+  });
+  document.getElementById('btnNext').onclick=()=>{ qi++; render(); };
+  document.getElementById('btnBgm').onclick=()=>{ bgmOn=!bgmOn; document.getElementById('btnBgm').textContent=bgmOn?'🎵 요정음':'🔇 OFF'; if(bgmOn)startBgm(); else clearInterval(bt); };
+  render();
+})();
+</script>
+</body>
+</html>

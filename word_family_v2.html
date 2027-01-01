@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - 변화무쌍 품사 챌린지 v2</title>
+<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<script>
+(function(){
+  function unhide(){ var st = document.getElementById('authPrehide'); if(st) st.remove(); }
+  var s = document.createElement('script');
+  s.src = 'access.js?v=' + Date.now();
+  s.onerror = unhide;
+  document.head.appendChild(s);
+  setTimeout(unhide, 2500);
+})();
+</script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;}
+  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:repeating-linear-gradient(180deg,#facc15 0px,#facc15 26px,#eab308 27px);position:relative;overflow:hidden;}
+  .top-ctrl{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:#1e3a8a;color:#fff;gap:4px;}
+  .m-tabs{display:flex;gap:4px;}
+  .mtab{padding:4px 8px;border-radius:8px;border:1.5px solid #93c5fd;background:#1d4ed8;color:#dbeafe;font-size:11.5px;font-weight:900;cursor:pointer;}
+  .mtab.act{background:#fde047;color:#0f172a;border-color:#fff;}
+  .hbtn{background:#0f172a;color:#fde047;border:1px solid #fde047;border-radius:8px;padding:4px 7px;font-size:11px;font-weight:900;cursor:pointer;}
+
+  .body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 10px 4px;gap:7px;overflow:hidden;}
+  .pane{display:none;flex:1 1 auto;min-height:0;flex-direction:column;gap:7px;}
+  .pane.act{display:flex;}
+
+  /* Dual Ring-Binder Cards */
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 auto;}
+  .rcard{background:#fff;border:3px solid #1d4ed8;border-radius:16px;padding:12px 7px 10px;text-align:center;position:relative;box-shadow:0 4px 0 rgba(29,78,216,0.3);}
+  .rings{position:absolute;top:-8px;left:18px;right:18px;display:flex;justify-content:space-between;}
+  .ring{width:7px;height:16px;border-radius:99px;background:#1d4ed8;border:1.5px solid #fff;}
+  .pbadge{display:inline-block;background:#1d4ed8;color:#fff;font-size:11px;font-weight:900;padding:2px 9px;border-radius:99px;margin-bottom:5px;}
+  .cword{font-size:clamp(16px,4.8vw,22px);font-weight:900;color:#ca8a04;-webkit-text-stroke:0.6px #422006;word-break:break-all;line-height:1.15;}
+  .ckor{font-size:12px;font-weight:800;color:#334155;margin-top:3px;}
+  .cpron{font-size:11px;font-weight:700;color:#1d4ed8;margin-top:2px;cursor:pointer;}
+
+  /* Quiz 4-choice */
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1 1 auto;align-content:center;}
+  .qopt{padding:13px 6px;border-radius:13px;border:2.5px solid #1d4ed8;background:#fff;color:#0f172a;font-size:clamp(14px,4.2vw,18px);font-weight:900;box-shadow:0 4px 0 #1d4ed8;cursor:pointer;word-break:break-all;}
+  .qopt.ok{background:#16a34a;color:#fff;border-color:#14532d;}
+  .qopt.ng{background:#e11d48;color:#fff;border-color:#881337;}
+
+  /* Spelling mode */
+  .sp-switch{display:flex;justify-content:center;gap:6px;}
+  .swbtn{padding:5px 10px;border-radius:99px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font-size:11.5px;font-weight:900;cursor:pointer;}
+  .swbtn.act{background:#1e3a8a;color:#fde047;}
+  .sp-slots{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:6px;background:rgba(255,255,255,0.85);border-radius:12px;border:2px solid #1d4ed8;min-height:44px;align-items:center;}
+  .slot{min-width:24px;height:30px;padding:0 4px;border-bottom:3px solid #1d4ed8;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#0f172a;}
+  .slot.filled{background:#dbeafe;border-radius:6px;}
+  .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;flex:1 1 auto;align-content:center;}
+  .tile{min-width:34px;height:38px;padding:0 8px;border-radius:9px;border:2px solid #0f172a;background:#fff;color:#0f172a;font-size:16px;font-weight:900;box-shadow:0 3px 0 #0f172a;cursor:pointer;}
+  .tile.used{opacity:0.25;pointer-events:none;}
+  .qwerty{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;justify-content:center;}
+  .qrow{display:flex;justify-content:center;gap:3px;}
+  .qkey{flex:1;max-width:36px;height:36px;border-radius:7px;border:1.5px solid #0f172a;background:#fff;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 #0f172a;}
+  .qkey:active{transform:translateY(1px);}
+
+  /* Arrow matching mode */
+  .match-wrap{flex:1 1 auto;min-height:0;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;padding:4px 2px;}
+  #mSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .mcol{display:flex;flex-direction:column;gap:8px;z-index:2;}
+  .mitem{background:#fff;border:2.5px solid #1d4ed8;border-radius:12px;padding:10px 6px;text-align:center;font-size:clamp(12px,3.6vw,15px);font-weight:900;color:#0f172a;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,0.3);}
+  .mitem.sel{background:#fde047;border-color:#0f172a;}
+  .mitem.done{background:#dcfce7;border-color:#16a34a;color:#15803d;pointer-events:none;}
+
+  .fb-bar{flex:0 0 auto;background:#0f172a;color:#fde047;border-radius:11px;padding:7px 10px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:6px;}
+  .foot{flex:0 0 auto;padding:4px 10px max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:10px;}
+  .hp-widget{background:#fff;border:2.5px solid #1d4ed8;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:900;color:#1d4ed8;cursor:pointer;animation:hpBounce .8s infinite alternate;}
+  @keyframes hpBounce{from{transform:scale(1)}to{transform:scale(1.06)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#1e3a8a 0%,#1d4ed8 50%,#1e40af 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
+  <div class="top-ctrl">
+    <div class="m-tabs">
+      <button class="mtab act" data-m="quiz">🎯 4지선다</button>
+      <button class="mtab" data-m="spell">✍️ 스펠링</button>
+      <button class="mtab" data-m="match">🏹 화살표</button>
+    </div>
+    <span style="font-size:12px;font-weight:900;color:#fde047;" id="scTxt">0점</span>
+  </div>
+
+  <div class="body">
+    <!-- Quiz & Spell share Dual Flashcard -->
+    <div class="dual" id="dualCards">
+      <div class="rcard">
+        <div class="rings"><span class="ring"></span><span class="ring"></span></div>
+        <span class="pbadge" id="lPos">동사 (v.)</span>
+        <div class="cword" id="lWord">determine</div>
+        <div class="ckor" id="lKor">결정하다</div>
+        <div class="cpron" id="lPron">🔊 발음 듣기</div>
+      </div>
+      <div class="rcard" style="border-color:#e11d48;">
+        <div class="rings"><span class="ring" style="background:#e11d48;"></span><span class="ring" style="background:#e11d48;"></span></div>
+        <span class="pbadge" style="background:#e11d48;" id="rPos">명사 (n.)</span>
+        <div class="cword" id="rWord" style="color:#e11d48;">?</div>
+        <div class="ckor" id="rKor">결심 / 결정</div>
+        <div class="cpron" id="rPron" style="color:#e11d48;">정답을 찾아보세요!</div>
+      </div>
+    </div>
+
+    <div class="pane act" id="paneQuiz">
+      <div class="qgrid" id="qGrid"></div>
+    </div>
+
+    <div class="pane" id="paneSpell">
+      <div class="sp-switch">
+        <button class="swbtn act" id="swTile">💣 함정 타일</button>
+        <button class="swbtn" id="swKey">⌨️ QWERTY 자판</button>
+        <button class="swbtn" id="swHint" style="background:#fef08a;color:#0f172a;">💡 힌트</button>
+        <button class="swbtn" id="swBack">⌫</button>
+      </div>
+      <div class="sp-slots" id="spSlots"></div>
+      <div class="tiles" id="spTiles"></div>
+      <div class="qwerty" id="spQwerty" style="display:none;"></div>
+    </div>
+
+    <div class="pane" id="paneMatch">
+      <div style="text-align:center;font-size:12px;font-weight:900;color:#1e3a8a;background:rgba(255,255,255,0.8);padding:4px;border-radius:8px;">왼쪽 단어를 누른 뒤 알맞은 변신 단어를 눌러 화살표로 연결!</div>
+      <div class="match-wrap" id="matchWrap">
+        <svg id="mSvg"></svg>
+        <div class="mcol" id="mLeft"></div>
+        <div class="mcol" id="mRight"></div>
+      </div>
+    </div>
+
+    <div class="fb-bar">
+      <span id="fbTxt">알맞은 품사 변신 단어를 골라보세요!</span>
+      <button class="hbtn" id="btnNext" style="display:none;">다음 ▶</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <button class="hp-widget" id="btnBgm">🎧 트로피컬 마림바 (노래 변경)</button>
+  </div>
+</div>
+
+<script>
+(()=>{
+  const FAM = [
+    {lp:'동사',lw:'determine',lk:'결정하다',rp:'명사',rw:'determination',rk:'결심/결정',w:['determinion','determinity','determinance']},
+    {lp:'동사',lw:'apologize',lk:'사과하다',rp:'명사',rw:'apology',rk:'사과',w:['apologization','apologism','apologion']},
+    {lp:'동사',lw:'explain',lk:'설명하다',rp:'명사',rw:'explanation',rk:'설명',w:['explaination','explainion','explainment']},
+    {lp:'동사',lw:'pronounce',lk:'발음하다',rp:'명사',rw:'pronunciation',rk:'발음',w:['pronounciation','pronouncement','pronouncion']},
+    {lp:'동사',lw:'decide',lk:'결정하다',rp:'명사',rw:'decision',rk:'결정',w:['decidion','decidement','decidation']},
+    {lp:'동사',lw:'succeed',lk:'성공하다',rp:'명사',rw:'success',rk:'성공',w:['succeedment','succeedion','succession']},
+    {lp:'형용사',lw:'responsible',lk:'책임감 있는',rp:'명사',rw:'responsibility',rk:'책임',w:['responsibleness','responsion','responsity']},
+    {lp:'동사',lw:'describe',lk:'묘사하다',rp:'명사',rw:'description',rk:'묘사',w:['describation','describement','descripion']},
+    {lp:'동사',lw:'choose',lk:'선택하다',rp:'명사',rw:'choice',rk:'선택',w:['choosion','choicement','choosation']},
+    {lp:'동사',lw:'believe',lk:'믿다',rp:'명사',rw:'belief',rk:'믿음/신념',w:['believement','believion','beliefty']},
+    {lp:'동사',lw:'solve',lk:'해결하다',rp:'명사',rw:'solution',rk:'해결책',w:['solvation','solvement','solvion']},
+    {lp:'동사',lw:'create',lk:'창조하다',rp:'형용사',rw:'creative',rk:'창의적인',w:['creatable','creatous','creatic']},
+    {lp:'동사',lw:'imagine',lk:'상상하다',rp:'명사',rw:'imagination',rk:'상상력',w:['imaginion','imaginment','imaginity']},
+    {lp:'명사',lw:'courage',lk:'용기',rp:'형용사',rw:'courageous',rk:'용감한',w:['courageful','couragic','couragive']},
+    {lp:'형용사',lw:'curious',lk:'호기심 많은',rp:'명사',rw:'curiosity',rk:'호기심',w:['curiousness','curion','curiosion']},
+    {lp:'형용사',lw:'generous',lk:'관대한',rp:'명사',rw:'generosity',rk:'관대함',w:['generousity','generion','generance']},
+    {lp:'동사',lw:'appear',lk:'나타나다',rp:'명사',rw:'appearance',rk:'외모/출현',w:['appearion','appearment','appearity']},
+    {lp:'동사',lw:'perform',lk:'공연하다/수행하다',rp:'명사',rw:'performance',rk:'공연/성과',w:['performion','performation','performity']},
+    {lp:'동사',lw:'compare',lk:'비교하다',rp:'명사',rw:'comparison',rk:'비교',w:['comparion','comparement','comparity']},
+    {lp:'동사',lw:'destroy',lk:'파괴하다',rp:'명사',rw:'destruction',rk:'파괴',w:['destroyion','destroyment','destroytion']},
+    {lp:'동사',lw:'satisfy',lk:'만족시키다',rp:'명사',rw:'satisfaction',rk:'만족',w:['satisfyion','satisfication','satisfyment']},
+    {lp:'동사',lw:'vary',lk:'다르다/변화하다',rp:'명사',rw:'variety',rk:'다양성',w:['varyness','varition','varyment']},
+    {lp:'형용사',lw:'anxious',lk:'불안한',rp:'명사',rw:'anxiety',rk:'불안',w:['anxiousity','anxion','anxience']},
+    {lp:'동사',lw:'behave',lk:'행동하다',rp:'명사',rw:'behavior',rk:'행동',w:['behavement','behavion','behavation']},
+    {lp:'동사',lw:'grow',lk:'자라다',rp:'명사',rw:'growth',rk:'성장',w:['growment','growion','growness']},
+    {lp:'형용사',lw:'deep',lk:'깊은',rp:'명사',rw:'depth',rk:'깊이',w:['deepth','deepity','deepion']},
+    {lp:'형용사',lw:'wide',lk:'넓은',rp:'명사',rw:'width',rk:'너비/폭',w:['wideth','wideness','widion']},
+    {lp:'형용사',lw:'wise',lk:'지혜로운',rp:'명사',rw:'wisdom',rk:'지혜',w:['wisement','wision','wisety']},
+    {lp:'동사',lw:'know',lk:'알다',rp:'명사',rw:'knowledge',rk:'지식',w:['knowment','knowion','knowity']},
+    {lp:'형용사',lw:'patient',lk:'인내심 있는',rp:'명사',rw:'patience',rk:'인내심',w:['patienty','pation','patientness']}
+  ];
+
+  // 4 brand-new BGM tracks
+  let ac=null, bgm=1, bt=null, bs=0;
+  const BNAMES=['🔇 노래 끄기','🌴 트로피컬 마림바','🌃 서울 시티팝','🎺 해피 스윙 재즈','🎸 써니 어쿠스틱'];
+  const BTR=[
+    null,
+    {w:'sine',bpm:190,seq:[523,659,784,1047,880,784,659,587]},
+    {w:'triangle',bpm:230,seq:[440,523,659,784,698,659,523,494]},
+    {w:'square',bpm:205,seq:[392,494,587,740,659,587,494,440]},
+    {w:'triangle',bpm:180,seq:[587,659,740,880,740,659,587,494]}
+  ];
+  function initAC(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}
+  function startBgm(){
+    clearInterval(bt); if(bgm===0)return; initAC();
+    const tr=BTR[bgm];
+    bt=setInterval(()=>{if(!ac||bgm===0)return; const f=tr.seq[bs%tr.seq.length]; bs++; const o=ac.createOscillator(),g=ac.createGain(); o.type=tr.w; o.frequency.value=f; g.gain.setValueAtTime(0.04,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.15); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.16);},tr.bpm);
+  }
+  function sfx(ok){
+    initAC(); if(!ac)return; const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(ok?660:220,t); o.frequency.setValueAtTime(ok?990:150,t+0.09);
+    g.gain.setValueAtTime(0.16,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.24);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.25);
+  }
+  function speak(w){ if(!window.speechSynthesis)return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(w); u.lang='en-US'; u.rate=0.92; speechSynthesis.speak(u); }
+
+  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+  let mode='quiz', list=shuf(FAM), idx=0, score=0, locked=false;
+  let spMode='tile', spTyped=[], spTileEls=[];
+
+  // Build built-in QWERTY keyboard
+  const ROWS=['qwertyuiop','asdfghjkl','zxcvbnm'];
+  const qEl=document.getElementById('spQwerty');
+  ROWS.forEach(row=>{
+    const rdiv=document.createElement('div'); rdiv.className='qrow';
+    row.split('').forEach(ch=>{
+      const b=document.createElement('button'); b.className='qkey'; b.textContent=ch;
+      b.onclick=()=>addSpellChar(ch,null); rdiv.appendChild(b);
+    });
+    qEl.appendChild(rdiv);
+  });
+
+  function loadItem(){
+    const cur=list[idx%list.length]; locked=false;
+    document.getElementById('btnNext').style.display='none';
+    document.getElementById('lPos').textContent=cur.lp;
+    document.getElementById('lWord').textContent=cur.lw;
+    document.getElementById('lKor').textContent=cur.lk;
+    document.getElementById('lPron').onclick=()=>speak(cur.lw);
+
+    document.getElementById('rPos').textContent=cur.rp;
+    document.getElementById('rWord').textContent='?';
+    document.getElementById('rKor').textContent=cur.rk;
+    document.getElementById('rPron').textContent='정답을 찾아보세요!';
+    document.getElementById('rPron').onclick=null;
+    document.getElementById('fbTxt').textContent=`${idx+1}/${list.length} · ${cur.lw}의 ${cur.rp}형은?`;
+
+    if(mode==='quiz'){
+      const g=document.getElementById('qGrid'); g.innerHTML='';
+      shuf([cur.rw,...cur.w]).forEach(opt=>{
+        const b=document.createElement('button'); b.className='qopt'; b.textContent=opt;
+        b.onclick=()=>{
+          if(locked)return; locked=true; if(!bt&&bgm>0)startBgm();
+          const ok=opt===cur.rw;
+          b.classList.add(ok?'ok':'ng');
+          if(!ok) document.querySelectorAll('.qopt').forEach(x=>{if(x.textContent===cur.rw)x.classList.add('ok');});
+          revealRight(cur,ok);
+        };
+        g.appendChild(b);
+      });
+    } else if(mode==='spell'){
+      setupSpell(cur);
+    }
+  }
+
+  function revealRight(cur,ok){
+    if(ok) score+=10;
+    sfx(ok);
+    document.getElementById('scTxt').textContent=score+'점';
+    document.getElementById('rWord').textContent=cur.rw;
+    document.getElementById('rPron').textContent='🔊 정답 발음 듣기';
+    document.getElementById('rPron').onclick=()=>speak(cur.rw);
+    document.getElementById('fbTxt').textContent=ok?`🎉 정답! ${cur.lw} → ${cur.rw}`:`❌ 정답은 [ ${cur.rw} ]!`;
+    document.getElementById('btnNext').style.display='inline-block';
+  }
+
+  function setupSpell(cur){
+    spTyped=[cur.rw[0]]; // First letter given as starter!
+    spTileEls=[];
+    renderSlots(cur.rw);
+    // Build trap tiles (remaining letters + 4 decoy letters)
+    const rest=cur.rw.slice(1).split('');
+    const decoys=shuf('aeioustrnlcmpd'.split('')).slice(0,4);
+    const pool=shuf([...rest,...decoys]);
+    const tEl=document.getElementById('spTiles'); tEl.innerHTML='';
+    pool.forEach(ch=>{
+      const b=document.createElement('button'); b.className='tile'; b.textContent=ch;
+      b.onclick=()=>addSpellChar(ch,b);
+      tEl.appendChild(b);
+    });
+    document.getElementById('spTiles').style.display=spMode==='tile'?'flex':'none';
+    document.getElementById('spQwerty').style.display=spMode==='key'?'flex':'none';
+  }
+
+  function renderSlots(ans){
+    const sEl=document.getElementById('spSlots'); sEl.innerHTML='';
+    for(let i=0;i<ans.length;i++){
+      const d=document.createElement('div'); d.className='slot'+(i<spTyped.length?' filled':'');
+      d.textContent=spTyped[i]||''; sEl.appendChild(d);
+    }
+  }
+
+  function addSpellChar(ch,tileBtn){
+    if(locked)return; if(!bt&&bgm>0)startBgm();
+    const cur=list[idx%list.length];
+    if(spTyped.length>=cur.rw.length) return;
+    spTyped.push(ch);
+    if(tileBtn){ tileBtn.classList.add('used'); spTileEls.push(tileBtn); }
+    else spTileEls.push(null);
+    renderSlots(cur.rw);
+    if(spTyped.length===cur.rw.length){
+      const guess=spTyped.join('');
+      if(guess===cur.rw){ locked=true; revealRight(cur,true); }
+      else{ sfx(false); document.getElementById('fbTxt').textContent='😅 스펠링이 달라요! ⌫로 지우고 다시 시도!'; }
+    }
+  }
+
+  document.getElementById('swBack').onclick=()=>{
+    if(locked||spTyped.length<=1)return;
+    spTyped.pop();
+    const b=spTileEls.pop(); if(b) b.classList.remove('used');
+    renderSlots(list[idx%list.length].rw);
+  };
+  document.getElementById('swHint').onclick=()=>{
+    if(locked)return;
+    const cur=list[idx%list.length];
+    const nextCh=cur.rw[spTyped.length];
+    if(!nextCh)return;
+    let found=null;
+    if(spMode==='tile'){
+      document.querySelectorAll('#spTiles .tile:not(.used)').forEach(t=>{if(!found&&t.textContent===nextCh)found=t;});
+    }
+    addSpellChar(nextCh,found);
+  };
+  document.getElementById('swTile').onclick=()=>{ spMode='tile'; document.getElementById('swTile').classList.add('act'); document.getElementById('swKey').classList.remove('act'); setupSpell(list[idx%list.length]); };
+  document.getElementById('swKey').onclick=()=>{ spMode='key'; document.getElementById('swKey').classList.add('act'); document.getElementById('swTile').classList.remove('act'); setupSpell(list[idx%list.length]); };
+
+  // Match mode (Arrow connecting 4 pairs)
+  let mSelL=null, mDone=0;
+  function loadMatch(){
+    const batch=shuf(FAM).slice(0,4); mSelL=null; mDone=0;
+    document.getElementById('mSvg').innerHTML='';
+    document.getElementById('btnNext').style.display='none';
+    document.getElementById('fbTxt').textContent='짝이 맞는 품사 단어 4쌍을 화살표로 연결하세요!';
+    const ml=document.getElementById('mLeft'), mr=document.getElementById('mRight');
+    ml.innerHTML=''; mr.innerHTML='';
+    batch.forEach(item=>{
+      const d=document.createElement('div'); d.className='mitem'; d.dataset.id=item.lw;
+      d.innerHTML=`${item.lw}<br><small style="color:#64748b;">(${item.lk})</small>`;
+      d.onclick=()=>{ document.querySelectorAll('#mLeft .mitem').forEach(x=>x.classList.remove('sel')); d.classList.add('sel'); mSelL=d; };
+      ml.appendChild(d);
+    });
+    shuf(batch).forEach(item=>{
+      const d=document.createElement('div'); d.className='mitem'; d.dataset.id=item.lw;
+      d.innerHTML=`${item.rw}<br><small style="color:#be123c;">(${item.rk})</small>`;
+      d.onclick=()=>{
+        if(!mSelL)return; if(!bt&&bgm>0)startBgm();
+        if(mSelL.dataset.id===d.dataset.id){
+          mSelL.classList.remove('sel'); mSelL.classList.add('done'); d.classList.add('done');
+          drawArrow(mSelL,d); mSelL=null; mDone++; score+=10; sfx(true);
+          document.getElementById('scTxt').textContent=score+'점';
+          if(mDone===4){ document.getElementById('fbTxt').textContent='🎉 4쌍 모두 완벽 연결!'; document.getElementById('btnNext').style.display='inline-block'; }
+        }else{ sfx(false); document.getElementById('fbTxt').textContent='😅 짝이 달라요! 다시 골라보세요!'; }
+      };
+      mr.appendChild(d);
+    });
+  }
+  function drawArrow(a,b){
+    const w=document.getElementById('matchWrap').getBoundingClientRect();
+    const ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect();
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',ra.right-w.left); line.setAttribute('y1',ra.top+ra.height/2-w.top);
+    line.setAttribute('x2',rb.left-w.left); line.setAttribute('y2',rb.top+rb.height/2-w.top);
+    line.setAttribute('stroke','#16a34a'); line.setAttribute('stroke-width','4'); line.setAttribute('stroke-linecap','round');
+    document.getElementById('mSvg').appendChild(line);
+  }
+
+  document.querySelectorAll('.mtab').forEach(btn=>btn.onclick=()=>{
+    document.querySelectorAll('.mtab').forEach(x=>x.classList.remove('act'));
+    btn.classList.add('act'); mode=btn.dataset.m;
+    document.getElementById('dualCards').style.display=mode==='match'?'none':'grid';
+    document.getElementById('paneQuiz').classList.toggle('act',mode==='quiz');
+    document.getElementById('paneSpell').classList.toggle('act',mode==='spell');
+    document.getElementById('paneMatch').classList.toggle('act',mode==='match');
+    if(mode==='match') loadMatch(); else loadItem();
+  });
+
+  document.getElementById('btnNext').onclick=()=>{ if(mode==='match') loadMatch(); else { idx++; loadItem(); } };
+  document.getElementById('btnBgm').onclick=()=>{ bgm=(bgm+1)%5; document.getElementById('btnBgm').textContent=`🎧 ${BNAMES[bgm]}`; startBgm(); };
+  loadItem();
+})();
+</script>
+</body>
+</html>

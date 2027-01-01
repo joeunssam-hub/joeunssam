@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="조은쌤 스카이코스터" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - 스카이 레드 포스 p.p. 심화 & DRILL</title>
+<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<script>
+(function(){
+  var s = document.createElement('script');
+  s.src = 'access.js?v=' + Date.now();
+  s.onerror = function(){
+    var st = document.getElementById('authPrehide');
+    if(st) st.remove();
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<style>
+  :root {
+    --red: #e11d48;
+    --red-dark: #9f1239;
+    --gold: #facc15;
+    --gold-dark: #ca8a04;
+    --sky-top: #0c4a6e;
+    --sky-bot: #38bdf8;
+    --navy: #0f172a;
+    --card: #ffffff;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --blue: #2563eb;
+    --muted: #64748b;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    color: #0f172a;
+  }
+
+  #app {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #0f172a;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+  }
+
+  /* Brand Banner - never clipped */
+  .brand-bar {
+    flex: 0 0 auto;
+    background: linear-gradient(90deg, #9f1239 0%, #e11d48 50%, #be123c 100%);
+    color: #fff;
+    text-align: center;
+    padding: max(6px, env(safe-area-inset-top)) 10px 6px;
+    font-size: clamp(11px, 3.2vw, 13.5px);
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    border-bottom: 2px solid #facc15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 30;
+  }
+  .brand-bar span { color: #fde047; }
+
+  /* Screen management */
+  .screen {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .screen.active { display: flex; }
+
+  /* ================= START SCREEN ================= */
+  #startScreen {
+    background: linear-gradient(180deg, #0b2447 0%, #19376d 45%, #0284c7 100%);
+    color: #fff;
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-box {
+    text-align: center;
+    background: rgba(15, 23, 42, 0.55);
+    border: 2px solid rgba(250, 204, 21, 0.55);
+    border-radius: 18px;
+    padding: 12px 10px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #e11d48;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    box-shadow: 0 2px 0 #881337;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 900;
+    line-height: 1.18;
+    color: #fde047;
+    text-shadow: 0 3px 0 #7f1d1d;
+  }
+  .hero-sub {
+    margin: 5px 0 0;
+    font-size: clamp(12px, 3.3vw, 13.5px);
+    color: #e0f2fe;
+    font-weight: 700;
+  }
+  .rule-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .rule-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+  }
+
+  .course-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: #bae6fd;
+    padding-left: 4px;
+  }
+  .course-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .course-btn {
+    background: rgba(15, 23, 42, 0.65);
+    border: 2px solid rgba(148, 163, 184, 0.45);
+    border-radius: 14px;
+    padding: 9px 8px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .course-btn:active { transform: scale(0.97); }
+  .course-btn.selected {
+    background: rgba(225, 29, 72, 0.28);
+    border-color: #facc15;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+  }
+  .course-btn .c-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    display: block;
+  }
+  .course-btn.selected .c-title { color: #fde047; }
+  .course-btn .c-desc {
+    font-size: 10.5px;
+    color: #cbd5e1;
+    font-weight: 600;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .start-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-drill-start {
+    width: 100%;
+    padding: 13px 12px;
+    border-radius: 15px;
+    border: 2px solid #93c5fd;
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    box-shadow: 0 4px 0 #1e3a8a;
+    cursor: pointer;
+  }
+  .btn-drill-start:active { transform: translateY(2px); box-shadow: 0 2px 0 #1e3a8a; }
+  .btn-ride-start {
+    width: 100%;
+    padding: 15px 12px;
+    border-radius: 16px;
+    border: 2px solid #fde047;
+    background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #881337;
+    cursor: pointer;
+  }
+  .btn-ride-start:active { transform: translateY(2px); box-shadow: 0 2px 0 #881337; }
+  .start-tip {
+    text-align: center;
+    font-size: 11px;
+    color: #e0f2fe;
+    opacity: 0.9;
+    font-weight: 700;
+  }
+
+  /* ================= DRILL SCREEN ================= */
+  #drillScreen {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .drill-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    background: #0f172a;
+    color: #fff;
+    gap: 6px;
+  }
+  .drill-back {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .drill-course-label {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #fde047;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .drill-tabs {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 7px 10px;
+    background: #1e293b;
+  }
+  .drill-tab {
+    padding: 7px 4px;
+    border-radius: 10px;
+    border: 1.5px solid #475569;
+    background: #334155;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .drill-tab.active {
+    background: #facc15;
+    border-color: #fef08a;
+    color: #0f172a;
+  }
+
+  .drill-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    overflow: hidden;
+  }
+  .drill-pane {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .drill-pane.active { display: flex; }
+
+  /* Flip Card */
+  .drill-progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #334155;
+  }
+  .flip-card-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+  }
+  .flip-card {
+    width: 100%;
+    height: 100%;
+    max-height: 310px;
+    background: #fff;
+    border-radius: 20px;
+    border: 3px solid #2563eb;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.12);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s, border-color 0.2s, background 0.2s;
+  }
+  .flip-card:active { transform: scale(0.985); }
+  .flip-card.flipped {
+    border-color: #e11d48;
+    background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+  }
+  .flip-tag {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .flip-card.flipped .flip-tag {
+    background: #ffe4e6;
+    color: #be123c;
+  }
+  .flip-tap-hint {
+    position: absolute;
+    bottom: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748b;
+  }
+  .flip-base {
+    font-size: clamp(28px, 8.5vw, 38px);
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .flip-kor {
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 4px;
+  }
+  .flip-past {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 10px;
+  }
+  .flip-answer-box {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px 8px;
+    border-radius: 14px;
+    background: #e11d48;
+    color: #fff;
+  }
+  .flip-pp {
+    font-size: clamp(28px, 8.5vw, 38px);
+    font-weight: 900;
+    color: #fde047;
+    letter-spacing: 0.5px;
+  }
+  .flip-tip {
+    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    padding: 6px 10px;
+    border-radius: 10px;
+    line-height: 1.35;
+  }
+  .flip-btns {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-again {
+    padding: 12px 8px;
+    border-radius: 13px;
+    border: 2px solid #fb923c;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .btn-gotit {
+    padding: 12px 8px;
+    border-radius: 13px;
+    border: 2px solid #16a34a;
+    background: #16a34a;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* Speed Check */
+  .check-card {
+    background: #fff;
+    border-radius: 18px;
+    border: 2.5px solid #0f172a;
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+  }
+  .check-q-word {
+    font-size: clamp(26px, 8vw, 34px);
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .check-q-sub {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 3px;
+  }
+  .check-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .check-choice-btn {
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: 14px;
+    border: 2.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #cbd5e1;
+  }
+  .check-choice-btn:active { transform: translateY(2px); }
+  .check-choice-btn.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #15803d;
+    box-shadow: 0 3px 0 #16a34a;
+  }
+  .check-choice-btn.wrong {
+    background: #ffe4e6;
+    border-color: #e11d48;
+    color: #be123c;
+    box-shadow: 0 3px 0 #e11d48;
+  }
+  .check-feedback {
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Sheet */
+  .sheet-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-mask {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 2px solid #0f172a;
+    background: #0f172a;
+    color: #fde047;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .btn-mask.masked {
+    background: #e11d48;
+    border-color: #9f1239;
+    color: #fff;
+  }
+  .sheet-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #fff;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+  }
+  .sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .sheet-table th {
+    position: sticky;
+    top: 0;
+    background: #1e293b;
+    color: #fff;
+    padding: 7px 4px;
+    font-size: 11.5px;
+    font-weight: 900;
+    z-index: 2;
+  }
+  .sheet-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+    font-weight: 700;
+  }
+  .sheet-table tr:nth-child(even) td { background: #f8fafc; }
+  .pp-pill {
+    display: inline-block;
+    min-width: 72px;
+    padding: 3px 7px;
+    border-radius: 8px;
+    background: #ffe4e6;
+    color: #be123c;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .pp-pill.hidden-pp {
+    background: #0f172a;
+    color: #fde047;
+  }
+
+  .drill-footer {
+    flex: 0 0 auto;
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 2px solid #e2e8f0;
+  }
+  .btn-go-coaster {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #fde047;
+    background: linear-gradient(90deg, #e11d48 0%, #f43f5e 50%, #be123c 100%);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 900;
+    box-shadow: 0 4px 0 #881337;
+    cursor: pointer;
+  }
+  .btn-go-coaster:active { transform: translateY(2px); box-shadow: 0 2px 0 #881337; }
+
+  /* ================= GAME SCREEN ================= */
+  #gameScreen {
+    background: #0f172a;
+    position: relative;
+  }
+  .game-hud {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: #0f172a;
+    color: #fff;
+    gap: 5px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    z-index: 20;
+  }
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hud-pill {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    padding: 4px 7px;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .hud-pill.score { color: #fde047; border-color: rgba(250,204,21,0.4); }
+  .hud-pill.riders { color: #67e8f9; }
+  .hud-pill.riders.danger { color: #fda4af; border-color: #f43f5e; animation: pulseDanger 0.7s infinite; }
+  .hud-btn {
+    background: #334155;
+    border: 1px solid #475569;
+    color: #fff;
+    border-radius: 9px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+
+  /* Coaster Canvas Stage */
+  .stage-wrap {
+    position: relative;
+    flex: 1 1 50%;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    background: #0c4a6e;
+  }
+  #coasterCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Telemetry overlay on canvas */
+  .telemetry {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .tele-box {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    border-radius: 10px;
+    padding: 4px 8px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    backdrop-filter: blur(4px);
+    line-height: 1.3;
+  }
+  .tele-speed { color: #fde047; font-size: 13px; }
+  .tele-alt { color: #7dd3fc; }
+  .combo-badge {
+    background: linear-gradient(135deg, #f59e0b, #e11d48);
+    color: #fff;
+    border: 2px solid #fde047;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 900;
+    box-shadow: 0 3px 10px rgba(225,29,72,0.5);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .combo-badge.show { opacity: 1; transform: scale(1); }
+
+  /* Big English Exclamation Subtitle */
+  .shout-banner {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    transform: translate(-50%, -50%) scale(0.5);
+    font-size: clamp(26px, 8vw, 38px);
+    font-weight: 900;
+    font-style: italic;
+    color: #fde047;
+    text-shadow: 0 4px 0 #9f1239, 0 0 18px rgba(0,0,0,0.65);
+    -webkit-text-stroke: 1.5px #0f172a;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 15;
+    transition: transform 0.18s cubic-bezier(.18,.89,.32,1.28), opacity 0.2s;
+  }
+  .shout-banner.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .shout-banner.bad {
+    color: #fda4af;
+    text-shadow: 0 4px 0 #4c0519, 0 0 14px rgba(0,0,0,0.75);
+  }
+
+  /* Auto-advance Feedback Toast on bottom of canvas */
+  .feedback-toast {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 7px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 2px solid #facc15;
+    border-radius: 13px;
+    padding: 7px 10px;
+    color: #fff;
+    z-index: 16;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  }
+  .feedback-toast.show { display: flex; }
+  .feedback-toast.wrong-toast { border-color: #fb7185; }
+  .toast-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .toast-forms {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #fde047;
+  }
+  .feedback-toast.wrong-toast .toast-forms { color: #fda4af; }
+  .toast-pause-btn {
+    background: #334155;
+    border: 1.5px solid #94a3b8;
+    color: #fff;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .toast-tip {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+    line-height: 1.25;
+  }
+  .toast-bar-bg {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .toast-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: #facc15;
+    transform-origin: left;
+  }
+
+  /* Quiz Panel */
+  .quiz-panel {
+    flex: 0 0 auto;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+    border-top: 3px solid #e11d48;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 20;
+  }
+  .q-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 8px 10px;
+    text-align: center;
+    border: 2.5px solid #facc15;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .q-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+  .q-num {
+    font-size: 11px;
+    font-weight: 900;
+    background: #0f172a;
+    color: #fde047;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .q-hint-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: #be123c;
+  }
+  .q-main-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .q-base {
+    font-size: clamp(22px, 6.8vw, 30px);
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .q-arrow {
+    font-size: 16px;
+    font-weight: 900;
+    color: #94a3b8;
+  }
+  .q-past {
+    font-size: clamp(18px, 5.2vw, 23px);
+    font-weight: 800;
+    color: #334155;
+  }
+  .q-blank {
+    display: inline-block;
+    min-width: 70px;
+    padding: 1px 10px;
+    border-radius: 9px;
+    background: #ffe4e6;
+    border: 2px dashed #e11d48;
+    color: #e11d48;
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 900;
+  }
+  .q-kor {
+    font-size: 13px;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .choices-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .choice-btn {
+    padding: 12px 6px;
+    border-radius: 13px;
+    border: 2.5px solid #38bdf8;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    color: #0f172a;
+    font-size: clamp(17px, 5vw, 21px);
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0284c7;
+    transition: transform 0.08s;
+    word-break: keep-all;
+  }
+  .choice-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #0284c7; }
+  .choice-btn:disabled { cursor: default; }
+  .choice-btn.correct {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    border-color: #bbf7d0;
+    color: #fff;
+    box-shadow: 0 4px 0 #14532d;
+  }
+  .choice-btn.wrong {
+    background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+    border-color: #fecdd3;
+    color: #fff;
+    box-shadow: 0 4px 0 #881337;
+  }
+
+  /* ================= RESULT SCREEN ================= */
+  #resultScreen {
+    background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+    color: #fff;
+    padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 2.5px solid #facc15;
+    border-radius: 20px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .res-emoji { font-size: 46px; line-height: 1; }
+  .res-title {
+    margin: 8px 0 4px;
+    font-size: clamp(20px, 6vw, 25px);
+    font-weight: 900;
+    color: #fde047;
+  }
+  .res-sub {
+    margin: 0;
+    font-size: 13px;
+    color: #cbd5e1;
+    font-weight: 700;
+  }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 8px 6px;
+  }
+  .stat-label { font-size: 11px; color: #94a3b8; font-weight: 800; }
+  .stat-val { font-size: 19px; font-weight: 900; color: #fff; margin-top: 2px; }
+  .stat-val.gold { color: #fde047; }
+  .stat-val.cyan { color: #67e8f9; }
+
+  .wrong-summary {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 10px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wrong-summary-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #fda4af;
+    margin-bottom: 6px;
+  }
+  .wrong-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.07);
+    margin-bottom: 5px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .wrong-item .wi-pp { color: #fde047; font-weight: 900; }
+
+  .res-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .btn-res-wrong {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #93c5fd;
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .btn-res-retry {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #fde047;
+    background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .btn-res-home {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1.5px solid #64748b;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Quick Reference Modal */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15,23,42,0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-height: 82dvh;
+    background: #fff;
+    border-radius: 18px;
+    border: 3px solid #e11d48;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #0f172a;
+    color: #fde047;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .modal-close {
+    background: #e11d48;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .modal-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="brand-bar" style="display:flex;align-items:center;justify-content:space-between;padding-left:8px;padding-right:8px;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.45);border:1px solid rgba(253,224,71,0.7);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span>조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
+
+  <!-- ================= START SCREEN ================= -->
+  <section id="startScreen" class="screen active">
+    <div class="hero-box">
+      <div class="hero-badge">ALT 380m · SKY RED FORCE</div>
+      <h1 class="hero-title">🎢 스카이 레드 포스<br>과거분사(p.p.) 심화</h1>
+      <p class="hero-sub">탑승 전 DRILL로 익히고, 구름 위 380m 수직 급상승 도전!</p>
+      <div class="rule-pills">
+        <span class="rule-pill">⚡ 콤보 최고 320 km/h</span>
+        <span class="rule-pill">😱 오답 시 탑승자 1명씩 낙하</span>
+        <span class="rule-pill">🔊 리얼 레일 굉음·폭죽음</span>
+      </div>
+    </div>
+
+    <div class="course-section">
+      <div class="section-label">📌 심화 코스 선택 (36개 핵심 불규칙 과거분사)</div>
+      <div class="course-grid" id="courseGrid">
+        <button class="course-btn selected" data-course="abc">
+          <span class="c-title">🔥 A-B-C 변신 12</span>
+          <span class="c-desc">swim-swam-swum 등</span>
+        </button>
+        <button class="course-btn" data-course="trap">
+          <span class="c-title">⚡ 내신 함정 12</span>
+          <span class="c-desc">lie/lay, forbid, beat 등</span>
+        </button>
+        <button class="course-btn" data-course="master">
+          <span class="c-title">🏆 최상위 심화 12</span>
+          <span class="c-desc">overcome, seek, shrink 등</span>
+        </button>
+        <button class="course-btn" data-course="all">
+          <span class="c-title">🚀 전체 36 풀코스</span>
+          <span class="c-desc">36문항 논스톱 완주 도전</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="start-actions">
+      <button class="btn-drill-start" id="btnOpenDrill">📚 탑승 전 DRILL 먼저 공부하기 (카드·확인·표)</button>
+      <button class="btn-ride-start" id="btnStartCoaster">🎢 바로 스카이 레드 포스 탑승!</button>
+      <div class="start-tip">💡 정답 시 영어 감탄사 자막 + 폭죽 효과음! 틀리면 6명 중 1명씩 낙하산 탈출!</div>
+    </div>
+  </section>
+
+  <!-- ================= DRILL SCREEN ================= -->
+  <section id="drillScreen" class="screen">
+    <div class="drill-header">
+      <button class="drill-back" id="btnDrillHome">◀ 홈</button>
+      <div class="drill-course-label" id="drillCourseTitle">탑승 전 DRILL</div>
+      <button class="drill-back" id="btnDrillReset">🔄 초기화</button>
+    </div>
+    <div class="drill-tabs">
+      <button class="drill-tab active" data-tab="flip">🃏 암기 카드</button>
+      <button class="drill-tab" data-tab="check">⚡ 스피드 확인</button>
+      <button class="drill-tab" data-tab="sheet">📋 암기표</button>
+    </div>
+
+    <div class="drill-body">
+      <!-- Pane 1: Flip -->
+      <div class="drill-pane active" id="paneFlip">
+        <div class="drill-progress-row">
+          <span id="flipCounter">남은 카드 12장</span>
+          <span id="flipMastered" style="color:#16a34a;">외움 0 / 12</span>
+        </div>
+        <div class="flip-card-wrap">
+          <div class="flip-card" id="flipCard">
+            <span class="flip-tag" id="flipTag">카드를 터치해 과거분사 확인!</span>
+            <div class="flip-base" id="flipBase">swim</div>
+            <div class="flip-kor" id="flipKor">수영하다</div>
+            <div class="flip-past" id="flipPast">과거형: swam</div>
+            <div class="flip-answer-box" id="flipAnswerBox" style="display:none;">
+              <div style="font-size:11px;font-weight:800;opacity:0.9;">과거분사 (p.p.)</div>
+              <div class="flip-pp" id="flipPP">swum</div>
+            </div>
+            <div class="flip-tip" id="flipTip" style="display:none;">i → a → u 모음 3단 변신!</div>
+            <div class="flip-tap-hint" id="flipTapHint">👆 터치해서 정답 확인</div>
+          </div>
+        </div>
+        <div class="flip-btns">
+          <button class="btn-again" id="btnFlipAgain">😅 다시 볼래요</button>
+          <button class="btn-gotit" id="btnFlipGotIt">😎 외웠어요!</button>
+        </div>
+      </div>
+
+      <!-- Pane 2: Speed Check -->
+      <div class="drill-pane" id="paneCheck">
+        <div class="drill-progress-row">
+          <span id="checkCounter">워밍업 1 / 12</span>
+          <span id="checkRetryInfo" style="color:#e11d48;">오답 자동 복습</span>
+        </div>
+        <div class="check-card">
+          <div class="check-q-word" id="checkWord">swim → swam → ?</div>
+          <div class="check-q-sub" id="checkKor">수영하다</div>
+        </div>
+        <div class="check-choices" id="checkChoices"></div>
+        <div class="check-feedback" id="checkFeedback">알맞은 과거분사(p.p.)를 골라보세요!</div>
+      </div>
+
+      <!-- Pane 3: Sheet -->
+      <div class="drill-pane" id="paneSheet">
+        <div class="sheet-toolbar">
+          <span style="font-size:12px;font-weight:800;color:#475569;">p.p. 칸을 터치해 가리고 확인!</span>
+          <button class="btn-mask" id="btnToggleMask">🙈 과거분사 가리기 OFF</button>
+        </div>
+        <div class="sheet-scroll">
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th>원형</th>
+                <th>과거</th>
+                <th>과거분사(p.p.)</th>
+                <th>뜻</th>
+              </tr>
+            </thead>
+            <tbody id="sheetBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="drill-footer">
+      <button class="btn-go-coaster" id="btnDrillToCoaster">🎢 준비 완료! 바로 롤러코스터 탑승 →</button>
+    </div>
+  </section>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <section id="gameScreen" class="screen">
+    <div class="game-hud">
+      <div class="hud-group">
+        <button class="hud-btn" id="btnGameHome">🏠</button>
+        <div class="hud-pill score" id="hudScore">0 PT</div>
+        <div class="hud-pill riders" id="hudRiders">👥 6/6</div>
+      </div>
+      <div class="hud-group">
+        <button class="hud-btn" id="btnSoundToggle">🔊 효과음</button>
+        <button class="hud-btn" id="btnOpenRef">📖 분사표</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="coasterCanvas"></canvas>
+      <div class="telemetry">
+        <div class="tele-box">
+          <div class="tele-speed" id="teleSpeed">95 km/h</div>
+          <div class="tele-alt" id="teleAlt">ALT 42m · CLIMB</div>
+        </div>
+        <div class="combo-badge" id="comboBadge">🔥 3 COMBO</div>
+      </div>
+      <div class="shout-banner" id="shoutBanner">WOOHOO!!</div>
+
+      <div class="feedback-toast" id="feedbackToast">
+        <div class="toast-top">
+          <div class="toast-forms" id="toastForms">swim → swam → swum</div>
+          <button class="toast-pause-btn" id="btnToastPause">⏸ 멈춤</button>
+        </div>
+        <div class="toast-tip" id="toastTip">i-a-u 모음 변화!</div>
+        <div class="toast-bar-bg"><div class="toast-bar-fill" id="toastBarFill"></div></div>
+      </div>
+    </div>
+
+    <div class="quiz-panel">
+      <div class="q-card">
+        <div class="q-top-row">
+          <span class="q-num" id="qNum">Q 1 / 12</span>
+          <span class="q-hint-tag">과거분사(p.p.) 찾기!</span>
+        </div>
+        <div class="q-main-line">
+          <span class="q-base" id="qBase">swim</span>
+          <span class="q-arrow">→</span>
+          <span class="q-past" id="qPast">swam</span>
+          <span class="q-arrow">→</span>
+          <span class="q-blank" id="qBlank">?</span>
+        </div>
+        <div class="q-kor" id="qKor">수영하다</div>
+      </div>
+      <div class="choices-grid" id="choicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT SCREEN ================= -->
+  <section id="resultScreen" class="screen">
+    <div class="res-card">
+      <div class="res-emoji" id="resEmoji">🏆</div>
+      <h2 class="res-title" id="resTitle">380m 스카이 레드 포스 완주!</h2>
+      <p class="res-sub" id="resSub">탑승자 전원과 함께 무사히 도착했습니다!</p>
+      <div class="res-stats">
+        <div class="stat-box">
+          <div class="stat-label">최종 점수</div>
+          <div class="stat-val gold" id="resScore">0 PT</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">정답률</div>
+          <div class="stat-val" id="resAcc">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">최고 속도 / 콤보</div>
+          <div class="stat-val cyan" id="resSpeedCombo">0 km/h</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">생존 탑승자</div>
+          <div class="stat-val" id="resSurvivors">6 / 6명</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrong-summary" id="wrongSummaryBox">
+      <div class="wrong-summary-title" id="wrongSummaryTitle">❌ 틀린 동사 목록</div>
+      <div id="wrongList"></div>
+    </div>
+
+    <div class="res-actions">
+      <button class="btn-res-wrong" id="btnReviewWrongDrill" style="display:none;">📚 틀린 동사만 DRILL 집중 복습</button>
+      <button class="btn-res-retry" id="btnRetryCoaster">🎢 같은 코스 다시 타기</button>
+      <button class="btn-res-home" id="btnResultHome">🏠 코스 선택 화면으로</button>
+    </div>
+  </section>
+
+  <!-- Reference Modal -->
+  <div class="modal-backdrop" id="refModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>📖 불규칙 과거분사(p.p.) 36선 암기표</span>
+        <button class="modal-close" id="btnCloseRef">닫기 ✕</button>
+      </div>
+      <div class="modal-body">
+        <table class="sheet-table">
+          <thead>
+            <tr><th>원형</th><th>과거</th><th>과거분사(p.p.)</th><th>뜻</th></tr>
+          </thead>
+          <tbody id="refTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ================= VERB DATABASE (36 HIGH-DIFFICULTY P.P.) ================= */
+  const VERBS = [
+    // Course 1: abc (12)
+    { c:'abc', base:'swim', past:'swam', pp:'swum', kor:'수영하다', wrong:['swam','swimmed','swom'], tip:'i → a → u 모음 3단 변신! (swim-swam-swum)' },
+    { c:'abc', base:'drink', past:'drank', pp:'drunk', kor:'마시다', wrong:['drank','drinked','drunken'], tip:'i → a → u 패턴! (drink-drank-drunk)' },
+    { c:'abc', base:'begin', past:'began', pp:'begun', kor:'시작하다', wrong:['began','begined','begone'], tip:'i → a → u 패턴! (begin-began-begun)' },
+    { c:'abc', base:'ring', past:'rang', pp:'rung', kor:'(종이) 울리다', wrong:['rang','ringed','rong'], tip:'i → a → u 패턴! (ring-rang-rung)' },
+    { c:'abc', base:'sing', past:'sang', pp:'sung', kor:'노래하다', wrong:['sang','singed','song'], tip:'i → a → u 패턴! (sing-sang-sung)' },
+    { c:'abc', base:'sink', past:'sank', pp:'sunk', kor:'가라앉다', wrong:['sank','sinked','sankened'], tip:'i → a → u 패턴! (sink-sank-sunk)' },
+    { c:'abc', base:'fly', past:'flew', pp:'flown', kor:'날다', wrong:['flew','flied','flowed'], tip:'flowed는 "흐르다(flow)"의 과거! 날다는 flown!' },
+    { c:'abc', base:'blow', past:'blew', pp:'blown', kor:'불다', wrong:['blew','blowed','blewn'], tip:'-ow → -ew → -own 패턴! (blow-blew-blown)' },
+    { c:'abc', base:'throw', past:'threw', pp:'thrown', kor:'던지다', wrong:['threw','throwed','threwn'], tip:'-ow → -ew → -own 패턴! (throw-threw-thrown)' },
+    { c:'abc', base:'draw', past:'drew', pp:'drawn', kor:'그리다 / 끌다', wrong:['drew','drawed','drewn'], tip:'draw-drew-drawn (n만 붙여서 drawn!)' },
+    { c:'abc', base:'wear', past:'wore', pp:'worn', kor:'입다 / 쓰다', wrong:['wore','weared','woren'], tip:'-ear → -ore → -orn! (wear-wore-worn)' },
+    { c:'abc', base:'tear', past:'tore', pp:'torn', kor:'찢다', wrong:['tore','teared','toren'], tip:'wear와 쌍둥이 패턴! (tear-tore-torn)' },
+
+    // Course 2: trap (12)
+    { c:'trap', base:'lie', past:'lay', pp:'lain', kor:'눕다 / 놓여있다', wrong:['laid','lied','lay'], tip:'자동사 "눕다"는 lie-lay-lain! (laid는 "놓다" lay의 p.p.)' },
+    { c:'trap', base:'lay', past:'laid', pp:'laid', kor:'놓다 / 알을 낳다', wrong:['lain','layed','lied'], tip:'타동사 "놓다"는 lay-laid-laid! (lie와 구별 필수!)' },
+    { c:'trap', base:'rise', past:'rose', pp:'risen', kor:'오르다 / 뜨다', wrong:['rose','rised','raised'], tip:'raise(올리다)와 구별! 오르다는 rise-rose-risen' },
+    { c:'trap', base:'arise', past:'arose', pp:'arisen', kor:'생겨나다 / 일어나다', wrong:['arose','arised','aroused'], tip:'rise 앞에 a만 붙은 형태! arise-arose-arisen' },
+    { c:'trap', base:'forbid', past:'forbade', pp:'forbidden', kor:'금지하다', wrong:['forbade','forbided','forbiden'], tip:'d를 두 번 쓰고 -en! (forbid-forbade-forbidden)' },
+    { c:'trap', base:'forgive', past:'forgave', pp:'forgiven', kor:'용서하다', wrong:['forgave','forgived','forgive'], tip:'give-gave-given과 동일! forgive-forgave-forgiven' },
+    { c:'trap', base:'hide', past:'hid', pp:'hidden', kor:'숨다 / 숨기다', wrong:['hid','hided','hiden'], tip:'d가 두 개! hide-hid-hidden' },
+    { c:'trap', base:'bite', past:'bit', pp:'bitten', kor:'물다', wrong:['bit','bited','biten'], tip:'t가 두 개! bite-bit-bitten' },
+    { c:'trap', base:'beat', past:'beat', pp:'beaten', kor:'이기다 / 치다', wrong:['beat','beated','bet'], tip:'원형·과거는 beat로 같지만 p.p.는 beaten!' },
+    { c:'trap', base:'freeze', past:'froze', pp:'frozen', kor:'얼다 / 얼리다', wrong:['froze','freezed','frozed'], tip:'겨울왕국 Frozen! freeze-froze-frozen' },
+    { c:'trap', base:'choose', past:'chose', pp:'chosen', kor:'선택하다', wrong:['chose','choosed','chosed'], tip:'o가 하나로 줄어요! choose-chose-chosen' },
+    { c:'trap', base:'shake', past:'shook', pp:'shaken', kor:'흔들다', wrong:['shook','shaked','shooken'], tip:'take-took-taken과 같은 패턴! shake-shook-shaken' },
+
+    // Course 3: master (12)
+    { c:'master', base:'overcome', past:'overcame', pp:'overcome', kor:'극복하다', wrong:['overcame','overcomed','overcomen'], tip:'come-came-come처럼 A-B-A형! overcome!' },
+    { c:'master', base:'become', past:'became', pp:'become', kor:'~이 되다', wrong:['became','becomed','becomen'], tip:'A-B-A형! 과거만 became, p.p.는 다시 become!' },
+    { c:'master', base:'seek', past:'sought', pp:'sought', kor:'찾다 / 추구하다', wrong:['seeked','saught','soughed'], tip:'buy-bought처럼 -ought! seek-sought-sought' },
+    { c:'master', base:'strike', past:'struck', pp:'struck', kor:'치다 / 파업하다', wrong:['striked','stroke','stroken'], tip:'strike-struck-struck (A-B-B형)' },
+    { c:'master', base:'stick', past:'stuck', pp:'stuck', kor:'붙이다 / 찌르다', wrong:['sticked','stack','stucked'], tip:'"be stuck in traffic"의 stuck! stick-stuck-stuck' },
+    { c:'master', base:'hang', past:'hung', pp:'hung', kor:'걸다 / 매달다', wrong:['hanged','hang','hunged'], tip:'물건을 걸 때는 hung! (hanged는 교수형)' },
+    { c:'master', base:'shoot', past:'shot', pp:'shot', kor:'쏘다 / 촬영하다', wrong:['shooted','shotten','shat'], tip:'o가 하나 줄어요! shoot-shot-shot' },
+    { c:'master', base:'slide', past:'slid', pp:'slid', kor:'미끄러지다', wrong:['slided','slidden','slode'], tip:'e가 빠지며 A-B-B형! slide-slid-slid' },
+    { c:'master', base:'sweep', past:'swept', pp:'swept', kor:'쓸다 / 휩쓸다', wrong:['sweeped','swepped','swapt'], tip:'keep-kept, sleep-slept와 동일! sweep-swept-swept' },
+    { c:'master', base:'shrink', past:'shrank', pp:'shrunk', kor:'줄어들다 / 오그라들다', wrong:['shrank','shrinked','shranken'], tip:'i → a → u 패턴! shrink-shrank-shrunk' },
+    { c:'master', base:'weave', past:'wove', pp:'woven', kor:'(천을) 짜다 / 엮다', wrong:['wove','weaved','woved'], tip:'weave-wove-woven (심화 빈출!)' },
+    { c:'master', base:'understand', past:'understood', pp:'understood', kor:'이해하다', wrong:['understanded','understook','understod'], tip:'stand-stood-stood 결합! understand-understood-understood' }
+  ];
+
+  const COURSE_NAMES = {
+    abc: '🔥 A-B-C 변신 12',
+    trap: '⚡ 내신 함정 12',
+    master: '🏆 최상위 심화 12',
+    all: '🚀 전체 36 풀코스',
+    customWrong: '📚 틀린 동사 집중 복습'
+  };
+
+  const GOOD_SHOUTS = ['WOOHOO!!', 'SO HIGH!!', 'AWESOME!!', 'AMAZING!!', 'YES!! YEAH!!', 'FLYING!!'];
+  const COMBO_SHOUTS = ['HYPER SPEED!!', 'UNBELIEVABLE!!', 'MAX FORCE!!', 'INSANE!!', 'SKY LIMIT!!'];
+  const BAD_SHOUTS = ['WHOA!! FALLING!!', 'UH-OH!! BYE!!', 'WAIT FOR ME!!', 'NOOO!!'];
+
+  /* ================= AUDIO ENGINE (PURE REAL SFX - NO BGM, NO TTS) ================= */
+  let audioCtx = null;
+  let soundEnabled = true;
+  let rumbleNode = null, rumbleGain = null, rumbleFilter = null;
+  let windNode = null, windGain = null, windFilter = null;
+  let lsmOsc = null, lsmGain = null;
+  let coasterAudioActive = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function createNoiseBuffer(seconds = 2) {
+    const rate = audioCtx.sampleRate;
+    const len = rate * seconds;
+    const buf = audioCtx.createBuffer(1, len, rate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+
+  function startCoasterAmbience() {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx || coasterAudioActive) return;
+
+    const noiseBuf = createNoiseBuffer(2);
+
+    // 1. Steel Rail Rumble
+    rumbleNode = audioCtx.createBufferSource();
+    rumbleNode.buffer = noiseBuf;
+    rumbleNode.loop = true;
+    rumbleFilter = audioCtx.createBiquadFilter();
+    rumbleFilter.type = 'bandpass';
+    rumbleFilter.frequency.value = 110;
+    rumbleFilter.Q.value = 1.6;
+    rumbleGain = audioCtx.createGain();
+    rumbleGain.gain.value = 0.04;
+    rumbleNode.connect(rumbleFilter);
+    rumbleFilter.connect(rumbleGain);
+    rumbleGain.connect(audioCtx.destination);
+    rumbleNode.start();
+
+    // 2. High-altitude Wind Rush
+    windNode = audioCtx.createBufferSource();
+    windNode.buffer = noiseBuf;
+    windNode.loop = true;
+    windFilter = audioCtx.createBiquadFilter();
+    windFilter.type = 'bandpass';
+    windFilter.frequency.value = 600;
+    windFilter.Q.value = 0.9;
+    windGain = audioCtx.createGain();
+    windGain.gain.value = 0.015;
+    windNode.connect(windFilter);
+    windFilter.connect(windGain);
+    windGain.connect(audioCtx.destination);
+    windNode.start();
+
+    // 3. LSM Magnetic Launch Hum
+    lsmOsc = audioCtx.createOscillator();
+    lsmOsc.type = 'sawtooth';
+    lsmOsc.frequency.value = 120;
+    const lsmFilter = audioCtx.createBiquadFilter();
+    lsmFilter.type = 'lowpass';
+    lsmFilter.frequency.value = 380;
+    lsmGain = audioCtx.createGain();
+    lsmGain.gain.value = 0.0;
+    lsmOsc.connect(lsmFilter);
+    lsmFilter.connect(lsmGain);
+    lsmGain.connect(audioCtx.destination);
+    lsmOsc.start();
+
+    coasterAudioActive = true;
+  }
+
+  function stopCoasterAmbience() {
+    if (!coasterAudioActive) return;
+    try { rumbleNode.stop(); } catch(e){}
+    try { windNode.stop(); } catch(e){}
+    try { lsmOsc.stop(); } catch(e){}
+    rumbleNode = windNode = lsmOsc = null;
+    coasterAudioActive = false;
+  }
+
+  function updateCoasterAmbience(speedKmh, isClimbing, boostLevel) {
+    if (!coasterAudioActive || !audioCtx || !soundEnabled) return;
+    const now = audioCtx.currentTime;
+    const norm = Math.min(1, Math.max(0, (speedKmh - 40) / 280));
+    rumbleFilter.frequency.setTargetAtTime(85 + norm * 240, now, 0.08);
+    rumbleGain.gain.setTargetAtTime(0.03 + norm * 0.11, now, 0.08);
+
+    windFilter.frequency.setTargetAtTime(420 + norm * 1400, now, 0.08);
+    windGain.gain.setTargetAtTime(0.01 + norm * 0.085, now, 0.08);
+
+    const lsmVol = (isClimbing || boostLevel > 0.2) ? (0.02 + boostLevel * 0.04) : 0.002;
+    lsmOsc.frequency.setTargetAtTime(110 + norm * 280, now, 0.08);
+    lsmGain.gain.setTargetAtTime(lsmVol, now, 0.08);
+  }
+
+  // Punchy Firework + Celebration Fanfare SFX
+  function playCorrectSFX(combo) {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    // 1. Crisp celebratory brass/chime arpeggio
+    const baseFreqs = combo >= 3 ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+    baseFreqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now + idx * 0.055);
+      g.gain.setValueAtTime(0.001, now + idx * 0.055);
+      g.gain.linearRampToValueAtTime(0.24, now + idx * 0.055 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.34);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(now + idx * 0.055);
+      osc.stop(now + idx * 0.055 + 0.36);
+    });
+
+    // 2. Three punchy firework POPs ("팡! 팡! 팡!")
+    const noiseBuf = createNoiseBuffer(0.3);
+    [0.02, 0.14, 0.27].forEach((delay, idx) => {
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuf;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(950 + idx * 350, now + delay);
+      bp.Q.value = 1.1;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.36, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.18);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(audioCtx.destination);
+      src.start(now + delay);
+      src.stop(now + delay + 0.2);
+
+      // Low thump kick for pop impact
+      const kick = audioCtx.createOscillator();
+      const kg = audioCtx.createGain();
+      kick.type = 'sine';
+      kick.frequency.setValueAtTime(190 + idx * 30, now + delay);
+      kick.frequency.exponentialRampToValueAtTime(48, now + delay + 0.11);
+      kg.gain.setValueAtTime(0.32, now + delay);
+      kg.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.12);
+      kick.connect(kg);
+      kg.connect(audioCtx.destination);
+      kick.start(now + delay);
+      kick.stop(now + delay + 0.13);
+    });
+
+    // 3. Turbo whoosh sweep
+    const sw = audioCtx.createOscillator();
+    const sg = audioCtx.createGain();
+    sw.type = 'sawtooth';
+    sw.frequency.setValueAtTime(220, now);
+    sw.frequency.exponentialRampToValueAtTime(880, now + 0.28);
+    sg.gain.setValueAtTime(0.07, now);
+    sg.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    sw.connect(sg);
+    sg.connect(audioCtx.destination);
+    sw.start(now);
+    sw.stop(now + 0.32);
+  }
+
+  // Wrong SFX: Air-brake hiss + Falling slide whistle + comical thud
+  function playWrongSFX() {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    // 1. Air-brake hiss ("푸쉬이~")
+    const noiseBuf = createNoiseBuffer(0.45);
+    const hiss = audioCtx.createBufferSource();
+    hiss.buffer = noiseBuf;
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 1800;
+    const hg = audioCtx.createGain();
+    hg.gain.setValueAtTime(0.22, now);
+    hg.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+    hiss.connect(hp);
+    hp.connect(hg);
+    hg.connect(audioCtx.destination);
+    hiss.start(now);
+    hiss.stop(now + 0.4);
+
+    // 2. Buzzer honk
+    const buzz = audioCtx.createOscillator();
+    const bg = audioCtx.createGain();
+    buzz.type = 'sawtooth';
+    buzz.frequency.setValueAtTime(175, now);
+    buzz.frequency.linearRampToValueAtTime(125, now + 0.24);
+    bg.gain.setValueAtTime(0.18, now);
+    bg.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    buzz.connect(bg);
+    bg.connect(audioCtx.destination);
+    buzz.start(now);
+    buzz.stop(now + 0.28);
+
+    // 3. Cartoon falling slide whistle ("휘이이익~")
+    const wh = audioCtx.createOscillator();
+    const wg = audioCtx.createGain();
+    wh.type = 'sine';
+    wh.frequency.setValueAtTime(1180, now + 0.1);
+    wh.frequency.exponentialRampToValueAtTime(260, now + 0.78);
+    wg.gain.setValueAtTime(0.001, now + 0.1);
+    wg.gain.linearRampToValueAtTime(0.18, now + 0.14);
+    wg.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+    wh.connect(wg);
+    wg.connect(audioCtx.destination);
+    wh.start(now + 0.1);
+    wh.stop(now + 0.82);
+  }
+
+  function playClickSFX() {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(640, now);
+    o.frequency.exponentialRampToValueAtTime(880, now + 0.05);
+    g.gain.setValueAtTime(0.09, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start(now);
+    o.stop(now + 0.07);
+  }
+
+  /* ================= STATE ================= */
+  let selectedCourse = 'abc';
+  let customDrillVerbs = null; // used for wrong-verb focused drill
+
+  // Drill state
+  let drillVerbs = [];
+  let flipQueue = [];
+  let flipMasteredCount = 0;
+  let flipFlipped = false;
+
+  let checkQueue = [];
+  let checkDone = 0;
+  let checkLocked = false;
+  let sheetMasked = false;
+
+  // Game state
+  let gameQuestions = [];
+  let qIndex = 0;
+  let score = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let maxSpeed = 95;
+  let correctCount = 0;
+  let ridersLeft = 6;
+  let wrongVerbs = [];
+  let answeringLocked = false;
+  let autoTimer = null;
+  let toastPaused = false;
+  let toastRemainingMs = 0;
+  let toastDurationMs = 1750;
+  let toastStartTime = 0;
+
+  /* ================= HELPERS ================= */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getCourseVerbs(courseKey) {
+    if (courseKey === 'customWrong' && customDrillVerbs && customDrillVerbs.length) {
+      return customDrillVerbs.slice();
+    }
+    if (courseKey === 'all') return VERBS.slice();
+    return VERBS.filter(v => v.c === courseKey);
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id !== 'gameScreen') {
+      stopCoasterAmbience();
+      clearAutoTimer();
+    }
+  }
+
+  /* ================= START SCREEN EVENTS ================= */
+  document.getElementById('courseGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.course-btn');
+    if (!btn) return;
+    playClickSFX();
+    document.querySelectorAll('.course-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedCourse = btn.dataset.course;
+  });
+
+  document.getElementById('btnOpenDrill').addEventListener('click', () => {
+    playClickSFX();
+    customDrillVerbs = null;
+    openDrill(selectedCourse);
+  });
+
+  document.getElementById('btnStartCoaster').addEventListener('click', () => {
+    initAudio();
+    playClickSFX();
+    customDrillVerbs = null;
+    startGame(selectedCourse);
+  });
+
+  /* ================= DRILL LOGIC ================= */
+  function openDrill(courseKey) {
+    drillVerbs = getCourseVerbs(courseKey);
+    document.getElementById('drillCourseTitle').textContent = (COURSE_NAMES[courseKey] || 'DRILL') + ' · DRILL';
+    initFlip();
+    initCheck();
+    renderSheet();
+    setDrillTab('flip');
+    showScreen('drillScreen');
+  }
+
+  function setDrillTab(tabName) {
+    document.querySelectorAll('.drill-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+    document.getElementById('paneFlip').classList.toggle('active', tabName === 'flip');
+    document.getElementById('paneCheck').classList.toggle('active', tabName === 'check');
+    document.getElementById('paneSheet').classList.toggle('active', tabName === 'sheet');
+  }
+
+  document.querySelectorAll('.drill-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playClickSFX();
+      setDrillTab(btn.dataset.tab);
+    });
+  });
+
+  document.getElementById('btnDrillHome').addEventListener('click', () => {
+    playClickSFX();
+    showScreen('startScreen');
+  });
+
+  document.getElementById('btnDrillReset').addEventListener('click', () => {
+    playClickSFX();
+    initFlip();
+    initCheck();
+  });
+
+  document.getElementById('btnDrillToCoaster').addEventListener('click', () => {
+    initAudio();
+    playClickSFX();
+    startGame(customDrillVerbs ? 'customWrong' : selectedCourse);
+  });
+
+  // 1. Flip Card
+  function initFlip() {
+    flipQueue = drillVerbs.slice();
+    flipMasteredCount = 0;
+    flipFlipped = false;
+    renderFlipCard();
+  }
+
+  function renderFlipCard() {
+    const total = drillVerbs.length;
+    document.getElementById('flipMastered').textContent = `외움 ${flipMasteredCount} / ${total}`;
+    const card = document.getElementById('flipCard');
+
+    if (flipQueue.length === 0) {
+      document.getElementById('flipCounter').textContent = '🎉 모든 카드 암기 완료!';
+      card.classList.add('flipped');
+      document.getElementById('flipTag').textContent = 'DRILL COMPLETE!';
+      document.getElementById('flipBase').textContent = 'PERFECT!';
+      document.getElementById('flipKor').textContent = '이제 롤러코스터에 탑승해 보세요!';
+      document.getElementById('flipPast').textContent = `${total}개 단어 모두 정복 완료`;
+      document.getElementById('flipAnswerBox').style.display = 'none';
+      document.getElementById('flipTip').style.display = 'none';
+      document.getElementById('flipTapHint').textContent = '아래 빨간 버튼으로 바로 탑승!';
+      return;
+    }
+
+    const v = flipQueue[0];
+    document.getElementById('flipCounter').textContent = `남은 카드 ${flipQueue.length}장`;
+    card.classList.toggle('flipped', flipFlipped);
+    document.getElementById('flipBase').textContent = v.base;
+    document.getElementById('flipKor').textContent = v.kor;
+    document.getElementById('flipPast').textContent = `과거형: ${v.past}`;
+    document.getElementById('flipPP').textContent = v.pp;
+    document.getElementById('flipTip').textContent = `💡 ${v.tip}`;
+
+    if (flipFlipped) {
+      document.getElementById('flipTag').textContent = '과거분사(p.p.) 정답 공개!';
+      document.getElementById('flipAnswerBox').style.display = 'block';
+      document.getElementById('flipTip').style.display = 'block';
+      document.getElementById('flipTapHint').textContent = '외웠으면 초록 버튼, 헷갈리면 주황 버튼!';
+    } else {
+      document.getElementById('flipTag').textContent = '카드를 터치해 과거분사 확인!';
+      document.getElementById('flipAnswerBox').style.display = 'none';
+      document.getElementById('flipTip').style.display = 'none';
+      document.getElementById('flipTapHint').textContent = '👆 여기를 터치해서 정답 확인';
+    }
+  }
+
+  document.getElementById('flipCard').addEventListener('click', () => {
+    if (flipQueue.length === 0) return;
+    playClickSFX();
+    flipFlipped = !flipFlipped;
+    renderFlipCard();
+  });
+
+  document.getElementById('btnFlipAgain').addEventListener('click', () => {
+    if (flipQueue.length === 0) return;
+    playClickSFX();
+    const cur = flipQueue.shift();
+    flipQueue.push(cur);
+    flipFlipped = false;
+    renderFlipCard();
+  });
+
+  document.getElementById('btnFlipGotIt').addEventListener('click', () => {
+    if (flipQueue.length === 0) return;
+    playClickSFX();
+    flipQueue.shift();
+    flipMasteredCount++;
+    flipFlipped = false;
+    renderFlipCard();
+  });
+
+  // 2. Speed Check
+  function initCheck() {
+    checkQueue = shuffle(drillVerbs);
+    checkDone = 0;
+    checkLocked = false;
+    renderCheck();
+  }
+
+  function renderCheck() {
+    const total = drillVerbs.length;
+    const choicesEl = document.getElementById('checkChoices');
+    const fb = document.getElementById('checkFeedback');
+
+    if (checkQueue.length === 0) {
+      document.getElementById('checkCounter').textContent = `워밍업 완료! (${total}/${total})`;
+      document.getElementById('checkWord').textContent = '🎉 ALL CLEAR!';
+      document.getElementById('checkKor').textContent = '모든 과거분사 워밍업을 통과했습니다!';
+      choicesEl.innerHTML = `<button class="check-choice-btn correct" onclick="document.getElementById('btnDrillReset').click()">🔄 스피드 확인 다시 하기</button>`;
+      fb.textContent = '이제 아래 버튼으로 스카이 레드 포스에 탑승하세요!';
+      return;
+    }
+
+    const v = checkQueue[0];
+    document.getElementById('checkCounter').textContent = `남은 문제 ${checkQueue.length}개`;
+    document.getElementById('checkWord').textContent = `${v.base} → ${v.past} → ?`;
+    document.getElementById('checkKor').textContent = v.kor;
+    fb.textContent = '알맞은 과거분사(p.p.)를 터치하세요!';
+    fb.style.background = '#e2e8f0';
+    fb.style.color = '#334155';
+
+    const opts = shuffle([v.pp, ...shuffle(v.wrong).slice(0, 2)]);
+    choicesEl.innerHTML = '';
+    opts.forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'check-choice-btn';
+      b.textContent = opt;
+      b.addEventListener('click', () => handleCheckChoice(b, opt, v));
+      choicesEl.appendChild(b);
+    });
+  }
+
+  function handleCheckChoice(btn, opt, v) {
+    if (checkLocked) return;
+    checkLocked = true;
+    const fb = document.getElementById('checkFeedback');
+    const isRight = opt === v.pp;
+    if (isRight) {
+      btn.classList.add('correct');
+      playClickSFX();
+      fb.textContent = `✅ 정답! ${v.base} - ${v.past} - ${v.pp}`;
+      fb.style.background = '#dcfce7';
+      fb.style.color = '#15803d';
+      checkQueue.shift();
+      checkDone++;
+    } else {
+      btn.classList.add('wrong');
+      playWrongSFX();
+      document.querySelectorAll('#checkChoices .check-choice-btn').forEach(b => {
+        if (b.textContent === v.pp) b.classList.add('correct');
+      });
+      fb.textContent = `❌ 정답은 [ ${v.pp} ]! 잠시 후 다시 복습할게요.`;
+      fb.style.background = '#ffe4e6';
+      fb.style.color = '#be123c';
+      const missed = checkQueue.shift();
+      checkQueue.splice(Math.min(2, checkQueue.length), 0, missed);
+    }
+    setTimeout(() => {
+      checkLocked = false;
+      renderCheck();
+    }, isRight ? 650 : 1350);
+  }
+
+  // 3. Sheet
+  function renderSheet() {
+    const body = document.getElementById('sheetBody');
+    body.innerHTML = '';
+    drillVerbs.forEach(v => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${v.base}</td>
+        <td>${v.past}</td>
+        <td><span class="pp-pill ${sheetMasked ? 'hidden-pp' : ''}" data-pp="${v.pp}">${sheetMasked ? '🙈 터치' : v.pp}</span></td>
+        <td style="font-size:11.5px;color:#475569;">${v.kor}</td>
+      `;
+      body.appendChild(tr);
+    });
+  }
+
+  document.getElementById('sheetBody').addEventListener('click', (e) => {
+    const pill = e.target.closest('.pp-pill');
+    if (!pill) return;
+    playClickSFX();
+    if (pill.classList.contains('hidden-pp')) {
+      pill.classList.remove('hidden-pp');
+      pill.textContent = pill.dataset.pp;
+    } else {
+      pill.classList.add('hidden-pp');
+      pill.textContent = '🙈 터치';
+    }
+  });
+
+  document.getElementById('btnToggleMask').addEventListener('click', () => {
+    playClickSFX();
+    sheetMasked = !sheetMasked;
+    const btn = document.getElementById('btnToggleMask');
+    btn.classList.toggle('masked', sheetMasked);
+    btn.textContent = sheetMasked ? '👀 과거분사 모두 보기' : '🙈 과거분사 가리기 ON';
+    renderSheet();
+  });
+
+  /* ================= REFERENCE MODAL ================= */
+  (function buildRefTable() {
+    const tbody = document.getElementById('refTableBody');
+    VERBS.forEach(v => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${v.base}</td><td>${v.past}</td><td style="color:#be123c;font-weight:900;">${v.pp}</td><td style="font-size:11.5px;color:#475569;">${v.kor}</td>`;
+      tbody.appendChild(tr);
+    });
+  })();
+
+  document.getElementById('btnOpenRef').addEventListener('click', () => {
+    playClickSFX();
+    pauseToastIfRunning();
+    document.getElementById('refModal').classList.add('open');
+  });
+  document.getElementById('btnCloseRef').addEventListener('click', () => {
+    playClickSFX();
+    document.getElementById('refModal').classList.remove('open');
+  });
+
+  /* ================= SKY RED FORCE 380m COASTER ENGINE ================= */
+  const canvas = document.getElementById('coasterCanvas');
+  const ctx = canvas.getContext('2d');
+  let cw = 400, ch = 300, dpr = 1;
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(200, rect.width);
+    ch = Math.max(150, rect.height);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  // Build dramatic repeating Sky Red Force track (world coordinates: x right, y up in meters-ish)
+  // One full cycle = 2400 units long, peaks at y = 380!
+  const CYCLE_LEN = 2400;
+  const TRACK_SAMPLES = [];
+
+  function buildTrack() {
+    TRACK_SAMPLES.length = 0;
+    const steps = 480;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps; // 0..1
+      let x = t * CYCLE_LEN;
+      let y = 36;
+      let zone = 'LAUNCH';
+
+      if (t < 0.14) {
+        // LSM Launch flat & slight rise
+        const u = t / 0.14;
+        y = 36 + u * u * 18;
+        zone = 'LSM LAUNCH';
+      } else if (t < 0.36) {
+        // Dramatic near-vertical 90-degree Sky Climb to 380m!
+        const u = (t - 0.14) / 0.22;
+        // S-curve steep climb
+        const s = u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+        y = 54 + s * 326;
+        zone = '⬆️ SKY CLIMB';
+      } else if (t < 0.44) {
+        // 380m Sky Peak Crest above clouds
+        const u = (t - 0.36) / 0.08;
+        y = 380 + Math.sin(u * Math.PI) * 14;
+        zone = '☁️ 380m PEAK!';
+      } else if (t < 0.62) {
+        // Vertical Mega Drop!
+        const u = (t - 0.44) / 0.18;
+        const s = u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+        y = 380 - s * 335;
+        zone = '⬇️ MEGA DROP!';
+      } else if (t < 0.78) {
+        // Giant 360-degree Vertical Loop!
+        const u = (t - 0.62) / 0.16;
+        const baseX = 0.70 * CYCLE_LEN;
+        const r = 96;
+        const ang = -Math.PI / 2 + u * Math.PI * 2;
+        x = baseX + Math.cos(ang) * r + (u - 0.5) * 130;
+        y = 45 + r + Math.sin(ang) * r;
+        zone = '🔄 360° LOOP!';
+      } else if (t < 0.92) {
+        // High-speed Airtime Camelback Hill
+        const u = (t - 0.78) / 0.14;
+        x = (0.78 + u * 0.14) * CYCLE_LEN;
+        y = 45 + Math.sin(u * Math.PI) * 175;
+        zone = '⚡ AIRTIME!';
+      } else {
+        // Return glide into launch straight
+        const u = (t - 0.92) / 0.08;
+        x = (0.92 + u * 0.08) * CYCLE_LEN;
+        y = 45 - u * 9;
+        zone = '🔥 BOOST STRAIGHT';
+      }
+
+      TRACK_SAMPLES.push({ x, y, zone });
+    }
+    // Compute cumulative arc length
+    let dist = 0;
+    TRACK_SAMPLES[0].s = 0;
+    for (let i = 1; i < TRACK_SAMPLES.length; i++) {
+      const dx = TRACK_SAMPLES[i].x - TRACK_SAMPLES[i-1].x;
+      const dy = TRACK_SAMPLES[i].y - TRACK_SAMPLES[i-1].y;
+      dist += Math.hypot(dx, dy);
+      TRACK_SAMPLES[i].s = dist;
+    }
+  }
+  buildTrack();
+  const TOTAL_ARC = TRACK_SAMPLES[TRACK_SAMPLES.length - 1].s;
+
+  function sampleTrackAtS(sInput) {
+    let cycles = Math.floor(sInput / TOTAL_ARC);
+    let s = ((sInput % TOTAL_ARC) + TOTAL_ARC) % TOTAL_ARC;
+    // Binary search
+    let lo = 0, hi = TRACK_SAMPLES.length - 1;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (TRACK_SAMPLES[mid].s <= s) lo = mid; else hi = mid;
+    }
+    const p0 = TRACK_SAMPLES[lo];
+    const p1 = TRACK_SAMPLES[hi];
+    const span = Math.max(0.0001, p1.s - p0.s);
+    const frac = (s - p0.s) / span;
+    const x = cycles * CYCLE_LEN + p0.x + (p1.x - p0.x) * frac;
+    const y = p0.y + (p1.y - p0.y) * frac;
+    const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+    return { x, y, angle, zone: p0.zone };
+  }
+
+  // Coaster animation state
+  let trainS = 120;
+  let trainSpeedPx = 180; // arc units/sec
+  let targetSpeedPx = 180;
+  let displayKmh = 95;
+  let boostTimer = 0;
+  let cheerTimer = 0;
+  let brakeTimer = 0;
+  let shakeTime = 0;
+  let camX = 0, camY = 120;
+
+  let particles = [];
+  let fallingRiders = [];
+  const RIDER_COLORS = ['#facc15', '#38bdf8', '#a855f7', '#4ade80', '#fb923c', '#f472b6'];
+  const RIDER_HAIR = ['#1e293b', '#78350f', '#0f172a', '#92400e', '#1e1b4b', '#451a03'];
+
+  function spawnFireworks(worldX, worldY, big) {
+    const colors = ['#fde047', '#f43f5e', '#38bdf8', '#4ade80', '#fb923c', '#ffffff'];
+    const count = big ? 48 : 28;
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const spd = (big ? 110 : 75) + Math.random() * 140;
+      particles.push({
+        x: worldX + (Math.random() - 0.5) * 30,
+        y: worldY + 20 + (Math.random() - 0.5) * 30,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd + 35,
+        life: 0.75 + Math.random() * 0.45,
+        maxLife: 1.15,
+        size: 3 + Math.random() * 4,
+        color: colors[i % colors.length],
+        type: 'spark'
+      });
+    }
+  }
+
+  function spawnFallingRider(riderIdx) {
+    // Eject from the back-most occupied seat
+    const carIdx = Math.floor(riderIdx / 2); // 0=front, 1=mid, 2=back
+    const pt = sampleTrackAtS(trainS - carIdx * 42);
+    fallingRiders.push({
+      x: pt.x,
+      y: pt.y + 18,
+      vx: -45 - Math.random() * 35,
+      vy: 140 + Math.random() * 30,
+      rot: 0,
+      vrot: (Math.random() > 0.5 ? 1 : -1) * 7,
+      chuteOpen: false,
+      age: 0,
+      shirt: RIDER_COLORS[riderIdx % RIDER_COLORS.length],
+      hair: RIDER_HAIR[riderIdx % RIDER_HAIR.length],
+      chuteColor: RIDER_COLORS[(riderIdx + 2) % RIDER_COLORS.length],
+      shout: BAD_SHOUTS[riderIdx % BAD_SHOUTS.length]
+    });
+  }
+
+  let lastFrame = performance.now();
+
+  function renderCoaster(now) {
+    requestAnimationFrame(renderCoaster);
+    if (!document.getElementById('gameScreen').classList.contains('active')) {
+      lastFrame = now;
+      return;
+    }
+
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+
+    // Speed dynamics
+    if (boostTimer > 0) boostTimer = Math.max(0, boostTimer - dt);
+    if (cheerTimer > 0) cheerTimer = Math.max(0, cheerTimer - dt);
+    if (brakeTimer > 0) brakeTimer = Math.max(0, brakeTimer - dt);
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+    const head = sampleTrackAtS(trainS);
+    const slopeSin = Math.sin(head.angle);
+
+    // Base cruise speed scales with combo + boost
+    const comboSpeedBonus = Math.min(260, combo * 42);
+    const boostBonus = boostTimer > 0 ? 220 : 0;
+    const gravityEffect = -slopeSin * 85; // faster downhill!
+
+    if (brakeTimer > 0) {
+      targetSpeedPx = 45;
+    } else {
+      targetSpeedPx = Math.max(125, 195 + comboSpeedBonus + boostBonus + gravityEffect);
+    }
+
+    trainSpeedPx += (targetSpeedPx - trainSpeedPx) * Math.min(1, dt * 4.5);
+    trainS += trainSpeedPx * dt;
+
+    const curHead = sampleTrackAtS(trainS);
+    displayKmh = Math.round(Math.min(320, Math.max(35, trainSpeedPx * 0.56)));
+    if (displayKmh > maxSpeed) maxSpeed = displayKmh;
+
+    // Update Telemetry HUD
+    const altM = Math.max(12, Math.round(curHead.y));
+    document.getElementById('teleSpeed').textContent = `${displayKmh} km/h${combo >= 4 ? ' ⚡MAX!' : ''}`;
+    document.getElementById('teleAlt').textContent = `ALT ${altM}m · ${curHead.zone}`;
+
+    // Update real coaster sound engine
+    updateCoasterAmbience(displayKmh, slopeSin > 0.25, boostTimer > 0 ? 1 : combo * 0.15);
+
+    // Camera smoothly follows train with vertical look-ahead
+    const zoom = cw < 380 ? 0.62 : 0.72;
+    const targetCamX = curHead.x + 55;
+    const targetCamY = Math.max(115, curHead.y + 18);
+    camX += (targetCamX - camX) * Math.min(1, dt * 6);
+    camY += (targetCamY - camY) * Math.min(1, dt * 5.5);
+
+    const shakeX = shakeTime > 0 ? (Math.random() - 0.5) * 8 : 0;
+    const shakeY = shakeTime > 0 ? (Math.random() - 0.5) * 8 : 0;
+
+    // World -> Screen projection
+    const toSX = (wx) => cw * 0.42 + (wx - camX) * zoom + shakeX;
+    const toSY = (wy) => ch * 0.64 - (wy - camY) * zoom + shakeY;
+
+    // 1. Dynamic Altitude Sky Gradient (gets deeper cobalt above 250m!)
+    const altFrac = Math.min(1, Math.max(0, (camY - 80) / 300));
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, ch);
+    skyGrad.addColorStop(0, altFrac > 0.55 ? '#081b4b' : '#0369a1');
+    skyGrad.addColorStop(0.55, altFrac > 0.55 ? '#1d4ed8' : '#38bdf8');
+    skyGrad.addColorStop(1, '#bae6fd');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // Subtle stars near 380m stratosphere
+    if (altFrac > 0.45) {
+      ctx.save();
+      ctx.globalAlpha = (altFrac - 0.45) * 1.4;
+      ctx.fillStyle = '#fff';
+      for (let i = 0; i < 24; i++) {
+        const sx = ((i * 97 - camX * 0.04) % cw + cw) % cw;
+        const sy = (i * 37) % (ch * 0.45);
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+      ctx.restore();
+    }
+
+    // Distant Ocean & Coastline Ground
+    const groundY = toSY(0);
+    if (groundY < ch + 40) {
+      // Sea horizon
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(0, groundY - 22, cw, 26);
+      // Park ground
+      const gGrad = ctx.createLinearGradient(0, groundY, 0, ch);
+      gGrad.addColorStop(0, '#16a34a');
+      gGrad.addColorStop(1, '#14532d');
+      ctx.fillStyle = gGrad;
+      ctx.fillRect(0, groundY, cw, ch - groundY + 40);
+    }
+
+    // Fluffy Cloud Layers (at y = 175m and y = 290m — train punches through them!)
+    drawCloudLayer(toSX, toSY, 175, 0.72, 1.0);
+    drawCloudLayer(toSX, toSY, 290, 0.85, 0.85);
+
+    // Speed lines when combo >= 3 or boosting
+    if (displayKmh >= 185 || boostTimer > 0) {
+      ctx.save();
+      ctx.strokeStyle = combo >= 4 ? 'rgba(253, 224, 71, 0.45)' : 'rgba(255,255,255,0.38)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 12; i++) {
+        const lx = ((now * 0.9 + i * 130) % (cw + 120)) - 60;
+        const ly = (i * 43 + 15) % ch;
+        ctx.beginPath();
+        ctx.moveTo(cw - lx, ly);
+        ctx.lineTo(cw - lx + 55, ly);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 2. Draw Red Force Steel Lattice Towers & Supports
+    const minCycle = Math.floor((camX - cw / zoom) / CYCLE_LEN) - 1;
+    const maxCycle = Math.floor((camX + cw / zoom) / CYCLE_LEN) + 1;
+
+    for (let cyc = minCycle; cyc <= maxCycle; cyc++) {
+      const ox = cyc * CYCLE_LEN;
+
+      // Iconic Red Force Giant Red Truss Tower under the 380m peak!
+      drawRedForceTower(toSX, toSY, ox + CYCLE_LEN * 0.40, 380);
+
+      // Vertical Red Steel Supports along track
+      ctx.strokeStyle = '#b91c1c';
+      ctx.lineWidth = Math.max(2.5, 4.5 * zoom);
+      for (let i = 0; i < TRACK_SAMPLES.length; i += 24) {
+        const p = TRACK_SAMPLES[i];
+        const sx = toSX(ox + p.x);
+        if (sx < -60 || sx > cw + 60) continue;
+        const sy = toSY(p.y);
+        const gy = toSY(0);
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + 4);
+        ctx.lineTo(sx, gy);
+        ctx.stroke();
+
+        // Diagonal brace
+        if (p.y > 90) {
+          ctx.save();
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = Math.max(1.5, 2.5 * zoom);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy + 18);
+          ctx.lineTo(sx + 26 * zoom, gy);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Track Spine (Red steel truss backbone)
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < TRACK_SAMPLES.length; i += 2) {
+        const p = TRACK_SAMPLES[i];
+        const sx = toSX(ox + p.x);
+        const sy = toSY(p.y);
+        if (!started) { ctx.moveTo(sx, sy + 5 * zoom); started = true; }
+        else ctx.lineTo(sx, sy + 5 * zoom);
+      }
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = Math.max(5, 8.5 * zoom);
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // Track Metallic Silver Twin Rail
+      ctx.beginPath();
+      started = false;
+      for (let i = 0; i < TRACK_SAMPLES.length; i += 2) {
+        const p = TRACK_SAMPLES[i];
+        const sx = toSX(ox + p.x);
+        const sy = toSY(p.y);
+        if (!started) { ctx.moveTo(sx, sy); started = true; }
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = Math.max(4, 6.5 * zoom);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = Math.max(1.5, 2.5 * zoom);
+      ctx.stroke();
+    }
+
+    // 3. Draw 3-Car F1 Red Force Train + Remaining Riders
+    // Cars: car 0 (front, riders 0,1), car 1 (mid, riders 2,3), car 2 (back, riders 4,5)
+    for (let car = 2; car >= 0; car--) {
+      const pt = sampleTrackAtS(trainS - car * 44);
+      const sx = toSX(pt.x);
+      const sy = toSY(pt.y);
+
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(-pt.angle); // canvas y is downward
+
+      // Turbo Flame behind back car!
+      if (car === 2 && (boostTimer > 0 || combo >= 2)) {
+        const flameLen = (boostTimer > 0 ? 46 : 24 + combo * 6) * zoom * (0.85 + Math.random() * 0.3);
+        const fg = ctx.createLinearGradient(-18 * zoom, 0, -18 * zoom - flameLen, 0);
+        fg.addColorStop(0, '#fef08a');
+        fg.addColorStop(0.45, '#f97316');
+        fg.addColorStop(1, 'rgba(225,29,72,0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(-18 * zoom, -8 * zoom);
+        ctx.lineTo(-18 * zoom - flameLen, -2 * zoom);
+        ctx.lineTo(-18 * zoom, 4 * zoom);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Wheels hugging rail
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(-11 * zoom, 1 * zoom, 4.2 * zoom, 0, Math.PI * 2);
+      ctx.arc(11 * zoom, 1 * zoom, 4.2 * zoom, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.arc(-11 * zoom, 1 * zoom, 1.8 * zoom, 0, Math.PI * 2);
+      ctx.arc(11 * zoom, 1 * zoom, 1.8 * zoom, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Riders sitting in this car (2 per car)
+      for (let slot = 0; slot < 2; slot++) {
+        const riderId = car * 2 + slot;
+        if (riderId < ridersLeft) {
+          const rx = (slot === 0 ? 7 : -7) * zoom;
+          drawSeatedRider(rx, -11 * zoom, zoom, RIDER_COLORS[riderId], RIDER_HAIR[riderId], cheerTimer > 0 || boostTimer > 0 || combo >= 3, now + riderId * 140);
+        }
+      }
+
+      // F1 Red Force Car Chassis
+      ctx.fillStyle = '#e11d48';
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      if (car === 0) {
+        // Pointed F1 nose cone
+        ctx.moveTo(-18 * zoom, -2 * zoom);
+        ctx.lineTo(-18 * zoom, -13 * zoom);
+        ctx.lineTo(14 * zoom, -13 * zoom);
+        ctx.lineTo(25 * zoom, -5 * zoom);
+        ctx.lineTo(22 * zoom, -1 * zoom);
+      } else {
+        ctx.roundRect(-18 * zoom, -13 * zoom, 36 * zoom, 12 * zoom, 4 * zoom);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // White & yellow racing stripe
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(-14 * zoom, -7 * zoom, 28 * zoom, 2.5 * zoom);
+
+      ctx.restore();
+    }
+
+    // 4. Update & Draw Falling Riders with Parachutes!
+    for (let i = fallingRiders.length - 1; i >= 0; i--) {
+      const fr = fallingRiders[i];
+      fr.age += dt;
+      if (fr.age > 0.38) fr.chuteOpen = true;
+
+      if (fr.chuteOpen) {
+        fr.vy = Math.max(-55, fr.vy - 180 * dt); // gentle parachute descent
+        fr.vx *= Math.pow(0.25, dt);
+        fr.rot = Math.sin(fr.age * 5) * 0.25;
+      } else {
+        fr.vy -= 360 * dt;
+        fr.rot += fr.vrot * dt;
+      }
+      fr.x += fr.vx * dt;
+      fr.y += fr.vy * dt;
+
+      const sx = toSX(fr.x);
+      const sy = toSY(fr.y);
+
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(fr.rot);
+
+      // Parachute canopy
+      if (fr.chuteOpen) {
+        const pr = 22 * zoom;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-pr * 0.85, -24 * zoom); ctx.lineTo(0, -4 * zoom);
+        ctx.moveTo(0, -26 * zoom); ctx.lineTo(0, -4 * zoom);
+        ctx.moveTo(pr * 0.85, -24 * zoom); ctx.lineTo(0, -4 * zoom);
+        ctx.stroke();
+
+        ctx.fillStyle = fr.chuteColor;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(0, -24 * zoom, pr, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Waving comical rider body
+      drawSeatedRider(0, 0, zoom * 1.05, fr.shirt, fr.hair, true, now * 1.8);
+
+      // Tiny comic speech bubble
+      ctx.rotate(-fr.rot);
+      ctx.font = `900 ${Math.max(10, Math.round(12 * zoom))}px sans-serif`;
+      ctx.fillStyle = '#fff';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 3;
+      ctx.textAlign = 'center';
+      ctx.strokeText('AAAH!!', 0, fr.chuteOpen ? -50 * zoom : -24 * zoom);
+      ctx.fillText('AAAH!!', 0, fr.chuteOpen ? -50 * zoom : -24 * zoom);
+
+      ctx.restore();
+
+      if (fr.age > 4.5 || fr.y < -60) fallingRiders.splice(i, 1);
+    }
+
+    // 5. Update & Draw Firework Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      p.vy -= 140 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      const sx = toSX(p.x);
+      const sy = toSY(p.y);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(sx, sy, p.size * zoom, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+  }
+
+  function drawCloudLayer(toSX, toSY, worldY, alpha, scale) {
+    const sy = toSY(worldY);
+    if (sy < -80 || sy > ch + 80) return;
+    ctx.save();
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    const spacing = 220;
+    const offset = ((camX * 0.45) % spacing + spacing) % spacing;
+    for (let x = -spacing; x < cw + spacing; x += spacing) {
+      const cx = x - offset;
+      ctx.beginPath();
+      ctx.arc(cx, sy, 32 * scale, 0, Math.PI * 2);
+      ctx.arc(cx + 28 * scale, sy - 10 * scale, 38 * scale, 0, Math.PI * 2);
+      ctx.arc(cx + 62 * scale, sy, 30 * scale, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawRedForceTower(toSX, toSY, centerX, peakY) {
+    const topX = toSX(centerX);
+    if (topX < -240 || topX > cw + 240) return;
+    const topY = toSY(peakY);
+    const botY = toSY(0);
+    const halfW = (botY - topY) * 0.28;
+
+    ctx.save();
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 4;
+    // Left & right main red steel legs
+    ctx.beginPath();
+    ctx.moveTo(topX - 10, topY); ctx.lineTo(topX - halfW, botY);
+    ctx.moveTo(topX + 10, topY); ctx.lineTo(topX + halfW, botY);
+    ctx.stroke();
+
+    // Cross X-bracing
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#ef4444';
+    const levels = 7;
+    for (let i = 0; i < levels; i++) {
+      const f1 = i / levels;
+      const f2 = (i + 1) / levels;
+      const y1 = topY + (botY - topY) * f1;
+      const y2 = topY + (botY - topY) * f2;
+      const w1 = 10 + (halfW - 10) * f1;
+      const w2 = 10 + (halfW - 10) * f2;
+      ctx.beginPath();
+      ctx.moveTo(topX - w1, y1); ctx.lineTo(topX + w2, y2);
+      ctx.moveTo(topX + w1, y1); ctx.lineTo(topX - w2, y2);
+      ctx.moveTo(topX - w2, y2); ctx.lineTo(topX + w2, y2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawSeatedRider(x, y, z, shirt, hair, cheering, t) {
+    ctx.save();
+    ctx.translate(x, y);
+    const bob = cheering ? Math.sin(t * 0.025) * 2 * z : 0;
+
+    // Torso
+    ctx.fillStyle = shirt;
+    ctx.beginPath();
+    ctx.roundRect(-4.5 * z, -5 * z + bob, 9 * z, 9 * z, 2.5 * z);
+    ctx.fill();
+
+    // Arms! Raised high & waving when cheering!
+    ctx.strokeStyle = '#fed7aa';
+    ctx.lineWidth = Math.max(2, 2.8 * z);
+    ctx.lineCap = 'round';
+    if (cheering) {
+      const wave = Math.sin(t * 0.03) * 4 * z;
+      ctx.beginPath();
+      ctx.moveTo(-4 * z, -3 * z + bob);
+      ctx.lineTo(-9 * z, -14 * z + wave);
+      ctx.moveTo(4 * z, -3 * z + bob);
+      ctx.lineTo(9 * z, -14 * z - wave);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(-4 * z, -2 * z);
+      ctx.lineTo(-6 * z, 2 * z);
+      ctx.moveTo(4 * z, -2 * z);
+      ctx.lineTo(6 * z, 2 * z);
+      ctx.stroke();
+    }
+
+    // Head
+    ctx.fillStyle = '#fed7aa';
+    ctx.beginPath();
+    ctx.arc(0, -10 * z + bob, 5.2 * z, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hair
+    ctx.fillStyle = hair;
+    ctx.beginPath();
+    ctx.arc(0, -11.5 * z + bob, 5.2 * z, Math.PI, 0);
+    ctx.fill();
+
+    // Happy open mouth when cheering
+    if (cheering) {
+      ctx.fillStyle = '#e11d48';
+      ctx.beginPath();
+      ctx.arc(1.5 * z, -8.5 * z + bob, 1.8 * z, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  requestAnimationFrame(renderCoaster);
+
+  /* ================= GAMEPLAY LOGIC ================= */
+  function startGame(courseKey) {
+    gameQuestions = shuffle(getCourseVerbs(courseKey));
+    qIndex = 0;
+    score = 0;
+    combo = 0;
+    maxCombo = 0;
+    maxSpeed = 95;
+    correctCount = 0;
+    ridersLeft = 6;
+    wrongVerbs = [];
+    answeringLocked = false;
+    fallingRiders = [];
+    particles = [];
+    trainS = 80;
+    trainSpeedPx = 170;
+    boostTimer = 0.6;
+    cheerTimer = 0.5;
+    brakeTimer = 0;
+
+    showScreen('gameScreen');
+    resizeCanvas();
+    startCoasterAmbience();
+    updateHUD();
+    renderQuestion();
+  }
+
+  function updateHUD() {
+    document.getElementById('hudScore').textContent = `${score.toLocaleString()} PT`;
+    const rEl = document.getElementById('hudRiders');
+    rEl.textContent = `👥 ${ridersLeft}/6`;
+    rEl.classList.toggle('danger', ridersLeft <= 2);
+
+    const cb = document.getElementById('comboBadge');
+    if (combo >= 2) {
+      cb.textContent = combo >= 4 ? `⚡ ${combo} COMBO MAX!` : `🔥 ${combo} COMBO`;
+      cb.classList.add('show');
+    } else {
+      cb.classList.remove('show');
+    }
+  }
+
+  function renderQuestion() {
+    hideToast();
+    if (qIndex >= gameQuestions.length) {
+      finishGame(false);
+      return;
+    }
+    const q = gameQuestions[qIndex];
+    answeringLocked = false;
+
+    document.getElementById('qNum').textContent = `Q ${qIndex + 1} / ${gameQuestions.length}`;
+    document.getElementById('qBase').textContent = q.base;
+    document.getElementById('qPast').textContent = q.past;
+    const blank = document.getElementById('qBlank');
+    blank.textContent = '?';
+    blank.style.background = '#ffe4e6';
+    blank.style.color = '#e11d48';
+    blank.style.borderColor = '#e11d48';
+    document.getElementById('qKor').textContent = q.kor;
+
+    const opts = shuffle([q.pp, ...q.wrong.slice(0, 3)]);
+    const grid = document.getElementById('choicesGrid');
+    grid.innerHTML = '';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => onAnswer(btn, opt, q));
+      grid.appendChild(btn);
+    });
+  }
+
+  function showShout(text, isBad) {
+    const el = document.getElementById('shoutBanner');
+    el.textContent = text;
+    el.classList.toggle('bad', !!isBad);
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1050);
+  }
+
+  function onAnswer(btn, opt, q) {
+    if (answeringLocked) return;
+    answeringLocked = true;
+    initAudio();
+    if (!coasterAudioActive && soundEnabled) startCoasterAmbience();
+
+    const allBtns = document.querySelectorAll('#choicesGrid .choice-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    const blank = document.getElementById('qBlank');
+    blank.textContent = q.pp;
+
+    const isRight = opt === q.pp;
+    const headPt = sampleTrackAtS(trainS);
+
+    if (isRight) {
+      btn.classList.add('correct');
+      blank.style.background = '#dcfce7';
+      blank.style.color = '#15803d';
+      blank.style.borderColor = '#16a34a';
+
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+      correctCount++;
+      const gain = Math.min(500, 100 + (combo - 1) * 50);
+      score += gain;
+
+      boostTimer = 1.45;
+      cheerTimer = 1.65;
+      playCorrectSFX(combo);
+      spawnFireworks(headPt.x, headPt.y, combo >= 3);
+
+      const shout = combo >= 3
+        ? COMBO_SHOUTS[(combo - 3) % COMBO_SHOUTS.length]
+        : GOOD_SHOUTS[qIndex % GOOD_SHOUTS.length];
+      showShout(`${shout} +${gain}`, false);
+
+      updateHUD();
+      showAutoToast(q, true, 1350);
+    } else {
+      btn.classList.add('wrong');
+      allBtns.forEach(b => { if (b.textContent === q.pp) b.classList.add('correct'); });
+
+      combo = 0;
+      if (!wrongVerbs.includes(q)) wrongVerbs.push(q);
+
+      // Eject 1 rider!
+      ridersLeft = Math.max(0, ridersLeft - 1);
+      spawnFallingRider(ridersLeft);
+      brakeTimer = 1.1;
+      shakeTime = 0.45;
+      playWrongSFX();
+      showShout(BAD_SHOUTS[ridersLeft % BAD_SHOUTS.length], true);
+
+      updateHUD();
+
+      if (ridersLeft <= 0) {
+        showAutoToast(q, false, 1800, true);
+      } else {
+        showAutoToast(q, false, 2000, false);
+      }
+    }
+  }
+
+  /* ================= AUTO-ADVANCE TOAST ================= */
+  let toastGameOverAfter = false;
+
+  function clearAutoTimer() {
+    if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function hideToast() {
+    clearAutoTimer();
+    document.getElementById('feedbackToast').classList.remove('show');
+  }
+
+  function showAutoToast(q, isRight, ms, gameOverAfter = false) {
+    clearAutoTimer();
+    toastPaused = false;
+    toastDurationMs = ms;
+    toastRemainingMs = ms;
+    toastGameOverAfter = gameOverAfter;
+
+    const toast = document.getElementById('feedbackToast');
+    toast.classList.toggle('wrong-toast', !isRight);
+    toast.classList.add('show');
+    document.getElementById('toastForms').textContent = `${isRight ? '✅' : '😱 탑승자 낙하!'} ${q.base} → ${q.past} → ${q.pp}`;
+    document.getElementById('toastTip').textContent = `💡 ${q.tip}`;
+    document.getElementById('btnToastPause').textContent = '⏸ 멈춤';
+
+    startToastCountdown(ms);
+  }
+
+  function startToastCountdown(ms) {
+    clearAutoTimer();
+    toastStartTime = performance.now();
+    const fill = document.getElementById('toastBarFill');
+    fill.style.transition = 'none';
+    fill.style.transform = `scaleX(${ms / toastDurationMs})`;
+    void fill.offsetWidth;
+    fill.style.transition = `transform ${ms}ms linear`;
+    fill.style.transform = 'scaleX(0)';
+
+    autoTimer = setTimeout(() => {
+      if (toastGameOverAfter) {
+        finishGame(true);
+      } else {
+        qIndex++;
+        renderQuestion();
+      }
+    }, ms);
+  }
+
+  function pauseToastIfRunning() {
+    if (!document.getElementById('feedbackToast').classList.contains('show')) return;
+    if (toastPaused) return;
+    toastPaused = true;
+    clearAutoTimer();
+    const elapsed = performance.now() - toastStartTime;
+    toastRemainingMs = Math.max(250, toastRemainingMs - elapsed);
+    const fill = document.getElementById('toastBarFill');
+    fill.style.transition = 'none';
+    fill.style.transform = `scaleX(${toastRemainingMs / toastDurationMs})`;
+    document.getElementById('btnToastPause').textContent = '▶ 계속';
+  }
+
+  document.getElementById('btnToastPause').addEventListener('click', () => {
+    playClickSFX();
+    if (!toastPaused) {
+      pauseToastIfRunning();
+    } else {
+      toastPaused = false;
+      document.getElementById('btnToastPause').textContent = '⏸ 멈춤';
+      startToastCountdown(Math.min(toastRemainingMs, 700));
+    }
+  });
+
+  /* ================= GAME HUD BUTTONS ================= */
+  document.getElementById('btnGameHome').addEventListener('click', () => {
+    playClickSFX();
+    showScreen('startScreen');
+  });
+
+  document.getElementById('btnSoundToggle').addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('btnSoundToggle');
+    btn.textContent = soundEnabled ? '🔊 효과음' : '🔇 음소거';
+    if (soundEnabled) {
+      startCoasterAmbience();
+    } else {
+      stopCoasterAmbience();
+    }
+  });
+
+  /* ================= RESULT SCREEN ================= */
+  function finishGame(allFell) {
+    stopCoasterAmbience();
+    clearAutoTimer();
+
+    const answered = Math.max(1, qIndex + (allFell ? 1 : 0));
+    const acc = Math.round((correctCount / gameQuestions.length) * 100);
+
+    if (allFell) {
+      document.getElementById('resEmoji').textContent = '😱';
+      document.getElementById('resTitle').textContent = '전원 낙하! 빈 열차 도착!';
+      document.getElementById('resSub').textContent = '6명 모두 낙하산 탈출! 틀린 동사를 DRILL로 복습해 보세요!';
+    } else if (wrongVerbs.length === 0) {
+      document.getElementById('resEmoji').textContent = '👑';
+      document.getElementById('resTitle').textContent = 'PERFECT! 380m 무결점 완주!';
+      document.getElementById('resSub').textContent = '탑승자 6명 전원 환호하며 정상 정복 완료!';
+    } else {
+      document.getElementById('resEmoji').textContent = '🎢';
+      document.getElementById('resTitle').textContent = '380m 스카이 레드 포스 완주!';
+      document.getElementById('resSub').textContent = `생존 탑승자 ${ridersLeft}명과 함께 멋지게 완주했습니다!`;
+    }
+
+    document.getElementById('resScore').textContent = `${score.toLocaleString()} PT`;
+    document.getElementById('resAcc').textContent = `${correctCount}/${gameQuestions.length} (${acc}%)`;
+    document.getElementById('resSpeedCombo').textContent = `${maxSpeed} km/h · ${maxCombo}콤보`;
+    document.getElementById('resSurvivors').textContent = `${ridersLeft} / 6명`;
+
+    const listEl = document.getElementById('wrongList');
+    const titleEl = document.getElementById('wrongSummaryTitle');
+    const wrongBtn = document.getElementById('btnReviewWrongDrill');
+
+    if (wrongVerbs.length === 0) {
+      titleEl.textContent = '✨ 오답 없음! 완벽합니다!';
+      titleEl.style.color = '#4ade80';
+      listEl.innerHTML = `<div style="text-align:center;padding:18px 8px;color:#cbd5e1;font-size:13px;font-weight:700;">틀린 불규칙 과거분사가 하나도 없어요! 최고예요! 🎉</div>`;
+      wrongBtn.style.display = 'none';
+    } else {
+      titleEl.textContent = `❌ 틀린 과거분사 (${wrongVerbs.length}개) — 꼭 다시 확인!`;
+      titleEl.style.color = '#fda4af';
+      listEl.innerHTML = '';
+      wrongVerbs.forEach(v => {
+        const div = document.createElement('div');
+        div.className = 'wrong-item';
+        div.innerHTML = `<span>${v.base} → ${v.past} (${v.kor})</span><span class="wi-pp">→ ${v.pp}</span>`;
+        listEl.appendChild(div);
+      });
+      wrongBtn.style.display = 'block';
+    }
+
+    showScreen('resultScreen');
+  }
+
+  document.getElementById('btnReviewWrongDrill').addEventListener('click', () => {
+    playClickSFX();
+    customDrillVerbs = wrongVerbs.slice();
+    openDrill('customWrong');
+  });
+
+  document.getElementById('btnRetryCoaster').addEventListener('click', () => {
+    initAudio();
+    playClickSFX();
+    startGame(customDrillVerbs ? 'customWrong' : selectedCourse);
+  });
+
+  document.getElementById('btnResultHome').addEventListener('click', () => {
+    playClickSFX();
+    customDrillVerbs = null;
+    showScreen('startScreen');
+  });
+})();
+</script>
+</body>
+</html>

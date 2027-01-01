@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - Spot the Grammar 1</title>
+<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<script>
+(function(){
+  function unhide(){ var st = document.getElementById('authPrehide'); if(st) st.remove(); }
+  var s = document.createElement('script');
+  s.src = 'access.js?v=' + Date.now();
+  s.onerror = unhide;
+  document.head.appendChild(s);
+  setTimeout(unhide, 2500);
+})();
+</script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;}
+  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:#fde047;position:relative;overflow:hidden;}
+  .hud{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#fef08a;border-bottom:3px solid #1d4ed8;color:#0f172a;font-weight:900;font-size:13px;}
+  .hbtn{background:#1d4ed8;color:#fff;border:2px solid #0f172a;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:900;cursor:pointer;}
+  .main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:7px 10px 4px;gap:7px;position:relative;overflow:hidden;}
+
+  /* Top Compact Picture */
+  .pic-box{flex:0 0 92px;background:#fff;border:3.5px solid #1d4ed8;border-radius:14px;box-shadow:0 4px 0 #0f172a;display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px;position:relative;}
+  .pic-emoji{font-size:52px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,0.15));}
+  .pic-badge{background:#eff6ff;border:2px solid #3b82f6;border-radius:10px;padding:4px 9px;font-size:11.5px;font-weight:900;color:#1d4ed8;}
+  .coin-pop{position:absolute;right:14px;top:8px;font-size:20px;font-weight:900;color:#ca8a04;opacity:0;transform:translateY(10px);transition:.35s;}
+  .coin-pop.show{opacity:1;transform:translateY(-8px);}
+
+  /* Middle HUGE English + Korean Card */
+  .q-card{flex:1 1 auto;min-height:0;background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);border:3.5px solid #0f172a;border-radius:18px;box-shadow:0 5px 0 #0f172a;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;}
+  .q-en{font-size:clamp(22px,6.8vw,30px);font-weight:900;line-height:1.28;word-break:keep-all;text-shadow:0 2px 0 #0f172a;}
+  .q-blank{display:inline-block;min-width:68px;padding:0 8px;border-radius:9px;background:#fde047;color:#0f172a;text-shadow:none;margin:0 3px;}
+  .q-ko{margin-top:8px;font-size:clamp(15px,4.5vw,19px);font-weight:800;color:#fef08a;background:rgba(15,23,42,0.28);padding:5px 12px;border-radius:10px;}
+
+  /* 2x2 Blue Pixel Choices */
+  .choices{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .cbtn{padding:13px 6px;border-radius:13px;border:3px solid #0f172a;background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;font-size:clamp(18px,5.3vw,22px);font-weight:900;box-shadow:0 4px 0 #0f172a;cursor:pointer;}
+  .cbtn:active:not(:disabled){transform:translateY(2px);}
+  .cbtn.ok{background:#16a34a;}
+  .cbtn.ng{background:#e11d48;}
+
+  /* Large Cream Explanation Overlay */
+  .exp{position:absolute;inset:7px 10px 4px;background:#fefce8;border:4px solid #0f172a;border-radius:18px;padding:14px;display:none;flex-direction:column;justify-content:space-between;text-align:center;z-index:15;box-shadow:0 8px 25px rgba(0,0,0,0.3);}
+  .exp.show{display:flex;}
+  .exp-title{font-size:20px;font-weight:900;}
+  .exp-sent{font-size:clamp(20px,6vw,26px);font-weight:900;color:#1d4ed8;background:#dbeafe;padding:10px;border-radius:12px;line-height:1.3;}
+  .exp-body{font-size:clamp(15px,4.4vw,18px);font-weight:800;color:#0f172a;background:#fef08a;border:2px solid #eab308;padding:10px;border-radius:12px;line-height:1.45;}
+  .exp-btns{display:flex;gap:8px;}
+  .exp-btns button{flex:1;padding:12px;border-radius:12px;border:3px solid #0f172a;font-size:15px;font-weight:900;cursor:pointer;}
+
+  /* Bottom Grass + Pixel Cat */
+  .grass{flex:0 0 54px;background:linear-gradient(180deg,#22c55e 0%,#22c55e 34%,#78350f 34%,#78350f 100%);border-top:3px solid #14532d;display:flex;align-items:center;justify-content:center;position:relative;padding-bottom:env(safe-area-inset-bottom);}
+  .cat{font-size:36px;margin-top:-22px;animation:catHop .65s infinite alternate;}
+  @keyframes catHop{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#1e3a8a 0%,#1d4ed8 50%,#1e40af 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
+  <div class="hud">
+    <span>Spot the Grammar 1 · <span id="prog">1/24</span></span>
+    <span style="color:#b45309;" id="sc">SCORE 00</span>
+    <button class="hbtn" id="btnBgm">🎵 1</button>
+  </div>
+  <div class="main">
+    <div class="pic-box">
+      <div class="pic-emoji" id="pEmo">⚽</div>
+      <div class="pic-badge" id="pTag">문법 빈칸 1차 · 24문항</div>
+      <div class="coin-pop" id="coin">🪙 +10</div>
+    </div>
+    <div class="q-card">
+      <div class="q-en" id="qEn"></div>
+      <div class="q-ko" id="qKo"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+
+    <div class="exp" id="exp">
+      <div class="exp-title" id="expT"></div>
+      <div class="exp-sent" id="expS"></div>
+      <div class="exp-body" id="expB"></div>
+      <div class="exp-btns">
+        <button style="background:#dbeafe;color:#1d4ed8;" id="btnSpeak">🔊 문장 듣기</button>
+        <button style="background:#16a34a;color:#fff;" id="btnNext">다음 문제 ▶</button>
+      </div>
+    </div>
+  </div>
+  <div class="grass"><div class="cat" id="cat">🐱</div></div>
+</div>
+
+<script>
+(()=>{
+  const QS = [
+  {e:'⚽',tag:'의문문 (3인칭 단수)',s:'___ he play soccer after school?',k:'그는 방과 후에 축구를 하니?',a:'Does',w:['Do','Is','Are'],tip:'주어가 3인칭 단수(he)이고 일반동사 play가 있으므로 Does!'},
+  {e:'🍎',tag:'부정문 (3인칭 단수)',s:'She ___ like apples.',k:'그녀는 사과를 좋아하지 않는다.',a:"doesn't",w:["don't","isn't","aren't"],tip:'일반동사 like의 3인칭 단수 부정은 doesn\'t + 동사원형!'},
+  {e:'🎬',tag:'과거 의문문',s:'___ you watch the movie yesterday?',k:'너는 어제 그 영화를 봤니?',a:'Did',w:['Do','Does','Were'],tip:'yesterday(어제) + 일반동사 watch이므로 과거 조동사 Did!'},
+  {e:'🐶',tag:'be동사 부정 (단수)',s:'This puppy ___ very big.',k:'이 강아지는 아주 크지 않다.',a:"isn't",w:["aren't","doesn't","don't"],tip:'형용사 big 앞에는 be동사! 단수(This puppy)이므로 isn\'t!'},
+  {e:'🏫',tag:'be동사 과거 (복수)',s:'We ___ at school last Monday.',k:'우리는 지난 월요일에 학교에 있었다.',a:'were',w:['was','are','did'],tip:'과거(last Monday) + 복수 주어(We)이므로 be동사 were!'},
+  {e:'🍕',tag:'불규칙 과거',s:'I ___ two slices of pizza.',k:'나는 피자 두 조각을 먹었다.',a:'ate',w:['eat','eated','eating'],tip:'eat(먹다)의 불규칙 과거형은 ate!'},
+  {e:'🏖️',tag:'불규칙 과거',s:'They ___ to Busan last summer.',k:'그들은 지난여름에 부산에 갔다.',a:'went',w:['go','goed','going'],tip:'go(가다)의 불규칙 과거형은 went!'},
+  {e:'📚',tag:'현재진행형',s:'He is ___ a comic book now.',k:'그는 지금 만화책을 읽고 있다.',a:'reading',w:['read','reads','readed'],tip:'is + 동사-ing = 현재진행형(~하고 있다)!'},
+  {e:'🌧️',tag:'be동사 과거 (단수)',s:'It ___ very cold yesterday.',k:'어제는 매우 추웠다.',a:'was',w:['were','is','did'],tip:'날씨 주어 It + 과거(yesterday)이므로 was!'},
+  {e:'🎸',tag:'일반동사 의문문',s:'___ they play the guitar well?',k:'그들은 기타를 잘 치니?',a:'Do',w:['Does','Are','Is'],tip:'복수 주어 they + 일반동사 play이므로 Do!'},
+  {e:'🛍️',tag:'불규칙 과거',s:'Mom ___ a new bag for me.',k:'엄마가 나에게 새 가방을 사주셨다.',a:'bought',w:['buy','buyed','buying'],tip:'buy(사다)의 불규칙 과거형은 bought!'},
+  {e:'🐱',tag:'be동사 부정 (복수)',s:'The cats ___ hungry now.',k:'그 고양이들은 지금 배고프지 않다.',a:"aren't",w:["isn't","don't","doesn't"],tip:'복수 주어(The cats) + 형용사 hungry이므로 aren\'t!'},
+  {e:'✍️',tag:'불규칙 과거',s:'Minji ___ a letter to her friend.',k:'민지는 친구에게 편지를 썼다.',a:'wrote',w:['write','writed','writing'],tip:'write(쓰다)의 불규칙 과거형은 wrote!'},
+  {e:'🧹',tag:'규칙 과거 (-ed)',s:'I ___ my room last night.',k:'나는 어젯밤에 내 방을 청소했다.',a:'cleaned',w:['clean','cleaning','cleans'],tip:'과거(last night)이므로 일반동사 clean에 -ed를 붙인 cleaned!'},
+  {e:'🚗',tag:'과거 부정문',s:'He ___ go to the park yesterday.',k:'그는 어제 공원에 가지 않았다.',a:"didn't",w:["doesn't","wasn't","don't"],tip:'일반동사 과거 부정 = didn\'t + 동사원형(go)!'},
+  {e:'🦒',tag:'불규칙 과거',s:'We ___ a tall giraffe at the zoo.',k:'우리는 동물원에서 키 큰 기린을 보았다.',a:'saw',w:['see','seed','seeing'],tip:'see(보다)의 불규칙 과거형은 saw!'},
+  {e:'🍰',tag:'현재진행형',s:'She is ___ a birthday cake.',k:'그녀는 생일 케이크를 만들고 있다.',a:'making',w:['make','makeing','made'],tip:'is + -ing 진행형! make는 e를 빼고 making!'},
+  {e:'🏺',tag:'불규칙 과거',s:'Oh no! The dog ___ the vase.',k:'저런! 강아지가 꽃병을 깨뜨렸다.',a:'broke',w:['break','breaked','breaking'],tip:'break(깨뜨리다)의 불규칙 과거형은 broke!'},
+  {e:'😊',tag:'be동사 현재 (복수)',s:'You and I ___ good friends.',k:'너와 나는 좋은 친구들이다.',a:'are',w:['is','am','do'],tip:'You and I는 복수(2명)이므로 be동사 are!'},
+  {e:'⏰',tag:'be동사 과거 의문문',s:'___ you late for class today?',k:'너 오늘 수업에 늦었니?',a:'Were',w:['Was','Did','Do'],tip:'형용사 late와 함께 쓰는 과거 의문문! 주어 you이므로 Were!'},
+  {e:'🏀',tag:'규칙 과거 (-ed)',s:'They ___ basketball for two hours.',k:'그들은 두 시간 동안 농구를 했다.',a:'played',w:['play','playing','plays'],tip:'play의 과거형은 규칙 변화 played!'},
+  {e:'🚲',tag:'현재진행형',s:'Look! Tom is ___ his bike.',k:'봐! 톰이 자전거를 타고 있어.',a:'riding',w:['ride','rideing','rode'],tip:'Look! (지금 진행 중) + is + riding (e 탈락)!'},
+  {e:'🍩',tag:'일반동사 부정',s:'I ___ eat sweet snacks at night.',k:'나는 밤에 단 간식을 먹지 않는다.',a:"don't",w:["doesn't","am not","aren't"],tip:'주어 I + 일반동사 eat의 현재 부정은 don\'t!'},
+  {e:'🌟',tag:'be동사 과거 (단수)',s:'The test ___ not difficult at all.',k:'그 시험은 전혀 어렵지 않았다.',a:'was',w:['were','did','does'],tip:'단수 주어(The test) + 형용사 difficult이므로 was!'}
+];
+  let ac=null, bgm=1, bt=null, bs=0;
+  const TR=[null,[523,659,784,1047,784,659,587,659],[659,784,880,784,659,523,587,784]];
+  function initAC(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}
+  function startBgm(){
+    clearInterval(bt); if(bgm===0)return; initAC();
+    bt=setInterval(()=>{if(!ac||bgm===0)return; const f=TR[bgm][bs%8]; bs++; const o=ac.createOscillator(),g=ac.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0.035,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.14); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.15);},210);
+  }
+  function sfx(ok){
+    initAC(); if(!ac)return; const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+    o.type='triangle';
+    if(ok){o.frequency.setValueAtTime(587,t);o.frequency.setValueAtTime(880,t+0.07);o.frequency.setValueAtTime(1175,t+0.14);}
+    else{o.frequency.setValueAtTime(220,t);o.frequency.linearRampToValueAtTime(130,t+0.25);}
+    g.gain.setValueAtTime(0.18,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.28);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.3);
+  }
+  function speakEn(txt){ if(!window.speechSynthesis)return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt); u.lang='en-US'; u.rate=0.92; speechSynthesis.speak(u); }
+
+  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+  let qi=0, score=0, okCnt=0, locked=false, fullSent='';
+
+  function render(){
+    document.getElementById('exp').classList.remove('show');
+    if(qi>=QS.length){
+      document.getElementById('qEn').innerHTML=`🏆 ALL CLEAR!<br>${okCnt} / ${QS.length} 정답!`;
+      document.getElementById('qKo').textContent=`최종 점수 ${score}점! 정말 잘했어요!`;
+      document.getElementById('choices').innerHTML=`<button class="cbtn ok" style="grid-column:1/-1;" onclick="location.reload()">🔄 다시 풀기</button>`;
+      return;
+    }
+    const q=QS[qi]; locked=false;
+    document.getElementById('prog').textContent=`${qi+1}/${QS.length}`;
+    document.getElementById('sc').textContent=`SCORE ${String(score).padStart(2,'0')}`;
+    document.getElementById('pEmo').textContent=q.e;
+    document.getElementById('pTag').textContent=q.tag;
+    document.getElementById('qEn').innerHTML=q.s.replace('___','<span class="q-blank">___</span>');
+    document.getElementById('qKo').textContent=q.k;
+    const ch=document.getElementById('choices'); ch.innerHTML='';
+    shuf([q.a,...q.w]).forEach(opt=>{
+      const b=document.createElement('button'); b.className='cbtn'; b.textContent=opt;
+      b.onclick=()=>ans(b,opt,q); ch.appendChild(b);
+    });
+  }
+
+  function ans(b,opt,q){
+    if(locked)return; locked=true; if(!bt&&bgm>0)startBgm();
+    const ok=opt===q.a;
+    document.querySelectorAll('.cbtn').forEach(x=>x.disabled=true);
+    fullSent=q.s.replace('___',q.a);
+    if(ok){
+      b.classList.add('ok'); score+=10; okCnt++; sfx(true);
+      const c=document.getElementById('coin'); c.classList.add('show'); setTimeout(()=>c.classList.remove('show'),650);
+      document.getElementById('expT').textContent='🎉 정답! +10 COIN!';
+      document.getElementById('expT').style.color='#15803d';
+    }else{
+      b.classList.add('ng'); sfx(false);
+      document.getElementById('expT').textContent='💡 아쉽네요! 정답을 확인해요!';
+      document.getElementById('expT').style.color='#dc2626';
+    }
+    document.getElementById('sc').textContent=`SCORE ${String(score).padStart(2,'0')}`;
+    document.getElementById('expS').textContent=fullSent;
+    document.getElementById('expB').textContent='📌 '+q.tip;
+    setTimeout(()=>document.getElementById('exp').classList.add('show'),280);
+  }
+
+  document.getElementById('btnSpeak').onclick=()=>speakEn(fullSent);
+  document.getElementById('btnNext').onclick=()=>{ if(window.speechSynthesis)speechSynthesis.cancel(); qi++; render(); };
+  document.getElementById('btnBgm').onclick=()=>{ bgm=(bgm+1)%3; document.getElementById('btnBgm').textContent=bgm?`🎵 ${bgm}`:'🔇'; startBgm(); };
+  render();
+})();
+</script>
+</body>
+</html>

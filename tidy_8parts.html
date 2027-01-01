@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - 8품사 단어 정리정돈</title>
+<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<script>
+(function(){
+  function unhide(){ var st = document.getElementById('authPrehide'); if(st) st.remove(); }
+  var s = document.createElement('script');
+  s.src = 'access.js?v=' + Date.now();
+  s.onerror = unhide;
+  document.head.appendChild(s);
+  setTimeout(unhide, 2500);
+})();
+</script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;}
+  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#e0f2fe 0%,#fef9c3 100%);overflow:hidden;color:#0f172a;}
+  .top{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#0369a1;color:#fff;gap:6px;}
+  .mbtn{padding:4px 9px;border-radius:8px;border:1.5px solid #bae6fd;background:#0284c7;color:#e0f2fe;font-size:11.5px;font-weight:900;cursor:pointer;}
+  .mbtn.act{background:#fde047;color:#0f172a;border-color:#fff;}
+
+  .main{flex:1 1 auto;min-height:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:9px;}
+  .prog-wrap{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#0369a1;}
+  .pbar{flex:1;height:10px;background:#fff;border:2px solid #0284c7;border-radius:99px;overflow:hidden;}
+  .pfill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#22c55e);transition:width .3s;}
+
+  .word-card{background:#fff;border:3.5px solid #0284c7;border-radius:20px;padding:18px 12px;text-align:center;box-shadow:0 6px 0 rgba(2,132,199,0.25);}
+  .w-en{font-size:clamp(34px,10vw,46px);font-weight:900;color:#0f172a;line-height:1.1;}
+  .w-ko{font-size:16px;font-weight:800;color:#475569;margin-top:5px;}
+  .w-ex{font-size:12.5px;font-weight:700;color:#0369a1;background:#e0f2fe;display:inline-block;padding:4px 10px;border-radius:99px;margin-top:7px;}
+
+  .bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 auto;align-content:center;}
+  .bin{padding:12px 6px;border-radius:14px;border:2.5px solid #0f172a;background:#fff;color:#0f172a;font-size:15px;font-weight:900;box-shadow:0 4px 0 #0f172a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .bin small{font-size:10.5px;color:#64748b;font-weight:700;}
+  .bin:active:not(:disabled){transform:translateY(2px);}
+  .bin.ok{background:#22c55e;color:#fff;}
+  .bin.ok small{color:#dcfce7;}
+  .bin.ng{background:#ef4444;color:#fff;}
+  .bin.ng small{color:#fee2e2;}
+
+  .fb{background:#0f172a;color:#fde047;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;text-align:center;min-height:40px;display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#0369a1 0%,#0284c7 50%,#0369a1 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
+  <div class="top">
+    <div style="display:flex;gap:5px;">
+      <button class="mbtn act" data-m="4">📦 기초 4품사</button>
+      <button class="mbtn" data-m="8">🧹 전체 8품사</button>
+    </div>
+    <span style="font-size:12.5px;font-weight:900;color:#fde047;" id="sc">0 PT</span>
+  </div>
+
+  <div class="main">
+    <div class="prog-wrap">
+      <span>🧹 정리율</span>
+      <div class="pbar"><div class="pfill" id="pFill"></div></div>
+      <span id="pTxt">0/16</span>
+    </div>
+
+    <div class="word-card">
+      <div class="w-en" id="wEn">apple</div>
+      <div class="w-ko" id="wKo">사과</div>
+      <div class="w-ex" id="wEx">이 단어를 알맞은 품사 상자에 정리하세요!</div>
+    </div>
+
+    <div class="bins" id="bins"></div>
+    <div class="fb" id="fb">알맞은 품사 정리함을 터치하세요!</div>
+  </div>
+</div>
+
+<script>
+(()=>{
+  const BINS_4 = [
+    {id:'명사',em:'📦',sub:'사람·사물 이름'},
+    {id:'동사',em:'🏃',sub:'~다 (동작·상태)'},
+    {id:'형용사',em:'🎨',sub:'~ㄴ/은 (명사 꾸밈)'},
+    {id:'부사',em:'⚡',sub:'~하게 / 매우 / 빨리'}
+  ];
+  const BINS_8 = [
+    ...BINS_4,
+    {id:'대명사',em:'👤',sub:'명사 대신 (he, they)'},
+    {id:'전치사',em:'📍',sub:'명사 앞 (in, on, under)'},
+    {id:'접속사',em:'🔗',sub:'문장 연결 (and, but)'},
+    {id:'감탄사',em:'🎉',sub:'놀람·느낌 (Wow!, Oh!)'}
+  ];
+
+  const WORDS = [
+    {w:'dream',k:'꿈',p:'명사',ex:'이름을 나타내는 말 → 명사!'},
+    {w:'library',k:'도서관',p:'명사',ex:'장소의 이름 → 명사!'},
+    {w:'friendship',k:'우정',p:'명사',ex:'눈에 안 보여도 이름이면 명사!'},
+    {w:'happiness',k:'행복',p:'명사',ex:'-ness로 끝나는 추상 명사!'},
+    {w:'study',k:'공부하다',p:'동사',ex:'"~하다" 동작 → 동사!'},
+    {w:'become',k:'~이 되다',p:'동사',ex:'상태 변화 "~되다" → 동사!'},
+    {w:'believe',k:'믿다',p:'동사',ex:'"~다"로 끝나는 동작/상태 → 동사!'},
+    {w:'create',k:'창조하다',p:'동사',ex:'무언가를 만들어내는 동작 → 동사!'},
+    {w:'brave',k:'용감한',p:'형용사',ex:'"~한"으로 끝나 명사를 꾸밈 → 형용사!'},
+    {w:'delicious',k:'맛있는',p:'형용사',ex:'"~있는" 상태를 꾸밈 → 형용사!'},
+    {w:'friendly',k:'친절한',p:'형용사',ex:'함정 주의! -ly로 끝나지만 명사+ly는 형용사!'},
+    {w:'quiet',k:'조용한',p:'형용사',ex:'명사를 꾸미는 "조용한" → 형용사!'},
+    {w:'quickly',k:'빠르게',p:'부사',ex:'동사를 꾸미는 "~하게" → 부사!'},
+    {w:'always',k:'항상',p:'부사',ex:'빈도를 나타내는 말 → 빈도부사!'},
+    {w:'very',k:'매우',p:'부사',ex:'형용사/부사를 꾸며주는 정도부사!'},
+    {w:'carefully',k:'조심스럽게',p:'부사',ex:'형용사(careful)+ly → 부사!'},
+    {w:'they',k:'그들',p:'대명사',ex:'여러 사람 이름을 대신함 → 대명사!'},
+    {w:'ourselves',k:'우리 자신',p:'대명사',ex:'재귀대명사 → 대명사!'},
+    {w:'under',k:'~아래에',p:'전치사',ex:'명사 앞에서 위치 표현 → 전치사!'},
+    {w:'between',k:'~사이에',p:'전치사',ex:'명사 앞에서 위치 표현 → 전치사!'},
+    {w:'because',k:'왜냐하면 / ~때문에',p:'접속사',ex:'문장과 문장을 이어줌 → 접속사!'},
+    {w:'although',k:'비록 ~일지라도',p:'접속사',ex:'절과 절을 연결 → 접속사!'},
+    {w:'Wow!',k:'와!',p:'감탄사',ex:'놀람의 느낌을 표현 → 감탄사!'},
+    {w:'Oops!',k:'어이쿠!',p:'감탄사',ex:'실수했을 때 내는 감탄 소리 → 감탄사!'}
+  ];
+
+  let ac=null;
+  function sfx(ok){
+    if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}
+    if(!ac)return; if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(ok?620:220,t); o.frequency.setValueAtTime(ok?930:140,t+0.08);
+    g.gain.setValueAtTime(0.16,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.2);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.22);
+  }
+  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+
+  let mode='4', list=[], qi=0, score=0, okCnt=0, locked=false;
+  function start(m){
+    mode=m;
+    const bins=m==='4'?BINS_4:BINS_8;
+    const allowed=new Set(bins.map(b=>b.id));
+    list=shuf(WORDS.filter(x=>allowed.has(x.p)));
+    qi=0; score=0; okCnt=0; locked=false;
+    const bEl=document.getElementById('bins'); bEl.innerHTML='';
+    bins.forEach(b=>{
+      const btn=document.createElement('button'); btn.className='bin'; btn.dataset.p=b.id;
+      btn.innerHTML=`<span>${b.em} ${b.id}</span><small>${b.sub}</small>`;
+      btn.onclick=()=>pick(btn,b.id); bEl.appendChild(btn);
+    });
+    render();
+  }
+  function render(){
+    document.querySelectorAll('.bin').forEach(b=>{b.disabled=false;b.classList.remove('ok','ng');});
+    document.getElementById('pFill').style.width=(qi/list.length*100)+'%';
+    document.getElementById('pTxt').textContent=`${qi}/${list.length}`;
+    document.getElementById('sc').textContent=`${score} PT`;
+    if(qi>=list.length){
+      document.getElementById('wEn').textContent='✨ 반짝반짝!';
+      document.getElementById('wKo').textContent=`방 정리 완료! ${okCnt}/${list.length} 정답 (${score} PT)`;
+      document.getElementById('wEx').textContent='8품사 정리정돈 마스터!';
+      document.getElementById('fb').innerHTML='<button class="mbtn act" onclick="location.reload()">🔄 다시 정리하기</button>';
+      return;
+    }
+    const q=list[qi]; locked=false;
+    document.getElementById('wEn').textContent=q.w;
+    document.getElementById('wKo').textContent=q.k;
+    document.getElementById('wEx').textContent='어느 품사 상자에 넣을까요?';
+    document.getElementById('fb').textContent='알맞은 품사 상자를 터치해 주세요!';
+  }
+  function pick(btn,p){
+    if(locked)return; locked=true;
+    const q=list[qi], ok=(p===q.p);
+    document.querySelectorAll('.bin').forEach(x=>x.disabled=true);
+    btn.classList.add(ok?'ok':'ng');
+    if(!ok) document.querySelectorAll('.bin').forEach(x=>{if(x.dataset.p===q.p)x.classList.add('ok');});
+    if(ok){score+=10;okCnt++;}
+    sfx(ok);
+    document.getElementById('sc').textContent=`${score} PT`;
+    document.getElementById('fb').textContent=(ok?'✅ 딱 맞게 정리! ':'❌ 정답은 ['+q.p+']! ')+q.ex;
+    setTimeout(()=>{ qi++; render(); }, ok?900:1650);
+  }
+  document.querySelectorAll('.mbtn[data-m]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.mbtn[data-m]').forEach(x=>x.classList.remove('act'));
+    b.classList.add('act'); start(b.dataset.m);
+  });
+  start('4');
+})();
+</script>
+</body>
+</html>

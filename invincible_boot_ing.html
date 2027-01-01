@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - 무적 신발 -ing 점프 어드벤처</title>
+<style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
+<script>
+(function(){
+  function unhide(){ var st = document.getElementById('authPrehide'); if(st) st.remove(); }
+  var s = document.createElement('script');
+  s.src = 'access.js?v=' + Date.now();
+  s.onerror = unhide;
+  document.head.appendChild(s);
+  setTimeout(unhide, 2500);
+})();
+</script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;}
+  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:#99f6e4;position:relative;overflow:hidden;}
+  .screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden;}
+  .screen.active{display:flex;}
+
+  /* Start */
+  #startScreen{background:linear-gradient(180deg,#5eead4 0%,#99f6e4 60%,#16a34a 100%);padding:14px;justify-content:space-between;align-items:center;}
+  .hero{width:100%;background:#0f172a;color:#fff;border:3px solid #facc15;border-radius:20px;padding:16px 12px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,0.28);}
+  .hero h1{margin:4px 0;font-size:clamp(21px,6vw,26px);color:#fde047;font-weight:900;}
+  .hero p{margin:4px 0 0;font-size:13px;color:#ccfbf1;font-weight:700;}
+  .mode-box{width:100%;display:flex;flex-direction:column;gap:8px;}
+  .mbtn{width:100%;padding:14px;border-radius:14px;border:3px solid #0f172a;background:#fff;color:#0f172a;font-size:16px;font-weight:900;box-shadow:0 4px 0 #0f172a;cursor:pointer;}
+  .mbtn.pri{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;}
+  .mbtn:active{transform:translateY(2px);}
+
+  /* Game: Top HUGE Quiz + Bottom 2D Retro Boot Stage */
+  .hud{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:#0f172a;color:#fff;gap:4px;}
+  .hbtn{background:#334155;border:1px solid #64748b;color:#fff;border-radius:8px;padding:4px 7px;font-size:11px;font-weight:900;cursor:pointer;}
+  .qzone{flex:1 1 56%;min-height:0;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;background:#e0f2fe;position:relative;}
+  .qcard{background:#fff;border:3px solid #0f172a;border-radius:16px;padding:10px;text-align:center;box-shadow:0 5px 0 #0f172a;}
+  .qword{font-size:clamp(32px,9.5vw,44px);font-weight:900;color:#0f172a;line-height:1.05;}
+  .qsub{font-size:14px;font-weight:800;color:#475569;margin-top:3px;}
+  .bricks{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;justify-content:center;}
+  .brick{width:100%;padding:13px 10px;border-radius:13px;border:3px solid #0f172a;background:linear-gradient(180deg,#fed7aa 0%,#fb923c 100%);color:#0f172a;font-size:clamp(21px,6.2vw,26px);font-weight:900;box-shadow:0 4px 0 #0f172a;cursor:pointer;}
+  .brick:active:not(:disabled){transform:translateY(2px);}
+  .brick.ok{background:#22c55e;color:#fff;}
+  .brick.ng{background:#ef4444;color:#fff;}
+
+  /* Explanation Overlay on qzone */
+  .exp-box{position:absolute;inset:8px 10px;background:#fefce8;border:3.5px solid #0f172a;border-radius:18px;padding:12px;display:none;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:10;}
+  .exp-box.show{display:flex;}
+  .exp-head{font-size:19px;font-weight:900;}
+  .exp-ans{font-size:clamp(26px,8vw,34px);font-weight:900;color:#15803d;background:#dcfce7;border-radius:12px;padding:6px;}
+  .exp-txt{font-size:14.5px;font-weight:800;color:#1e293b;line-height:1.4;background:#fef08a;padding:8px;border-radius:10px;}
+  .exp-btns{display:flex;gap:6px;}
+  .exp-btns button{flex:1;padding:11px 6px;border-radius:11px;border:2.5px solid #0f172a;font-size:13.5px;font-weight:900;cursor:pointer;}
+
+  .stage{flex:0 0 36%;min-height:130px;border-top:3px solid #0f172a;position:relative;overflow:hidden;background:#99f6e4;}
+  #cv{width:100%;height:100%;display:block;}
+
+  #resScreen{background:#0f172a;color:#fff;padding:16px;justify-content:space-between;text-align:center;}
+  .modal{position:absolute;inset:0;background:rgba(15,23,42,0.8);display:none;align-items:center;justify-content:center;padding:12px;z-index:40;}
+  .modal.open{display:flex;}
+  .mcard{width:100%;max-height:80dvh;background:#fff;border:3px solid #0f172a;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+  .mbody{padding:12px;overflow-y:auto;font-size:13px;line-height:1.5;color:#1e293b;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#15803d 0%,#16a34a 50%,#15803d 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
+
+  <section id="startScreen" class="screen active">
+    <div class="hero">
+      <div style="font-size:40px;">🥾🦝</div>
+      <h1>무적 신발 -ing 점프 어드벤처</h1>
+      <p>동사+ing 5대 규칙 30문항! 벽돌 깨고 +10 PT! 음성 해설 포함!</p>
+    </div>
+    <div class="mode-box">
+      <button class="mbtn pri" data-m="15">🎯 핵심 15문제 도전 (추천)</button>
+      <button class="mbtn" data-m="30">🔥 전체 30문제 풀코스</button>
+      <button class="mbtn" data-m="trap" style="background:#fef08a;">⚡ 함정·예외 집중 12문제</button>
+    </div>
+    <div style="font-size:12px;font-weight:900;color:#0f172a;background:rgba(255,255,255,0.75);padding:6px 12px;border-radius:99px;">💡 벽돌을 누르면 무적 신발 캐릭터가 달려가 점프해 깨뜨려요!</div>
+  </section>
+
+  <section id="gameScreen" class="screen">
+    <div class="hud">
+      <div style="display:flex;gap:4px;align-items:center;">
+        <button class="hbtn" id="btnHome">🏠</button>
+        <span style="font-size:12px;font-weight:900;color:#fde047;" id="hScore">0 PT</span>
+        <span style="font-size:11px;font-weight:800;color:#99f6e4;" id="hProg">1/15</span>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <button class="hbtn" id="btnBgm">🎵 곡1</button>
+        <button class="hbtn" id="btnTts">🗣️ 음성ON</button>
+        <button class="hbtn" id="btnRule">📖 규칙</button>
+      </div>
+    </div>
+
+    <div class="qzone">
+      <div class="qcard">
+        <div class="qword" id="qWord">swim</div>
+        <div class="qsub" id="qSub">수영하다 + -ing = ?</div>
+      </div>
+      <div class="bricks" id="bricks"></div>
+
+      <div class="exp-box" id="expBox">
+        <div class="exp-head" id="expHead">🎉 1UP! 정답! +10 PT</div>
+        <div class="exp-ans" id="expAns">swim → swimming</div>
+        <div class="exp-txt" id="expTxt"></div>
+        <div class="exp-btns">
+          <button style="background:#dbeafe;color:#1d4ed8;" id="btnReplayTts">🔊 해설 듣기</button>
+          <button style="background:#22c55e;color:#fff;" id="btnNext">다음 스테이지 ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage"><canvas id="cv"></canvas></div>
+  </section>
+
+  <section id="resScreen" class="screen">
+    <div style="margin-top:14px;">
+      <div style="font-size:52px;">🚩</div>
+      <h2 style="color:#fde047;margin:6px 0;" id="rTitle">GOAL! 스테이지 클리어!</h2>
+      <p style="font-size:18px;font-weight:900;" id="rStat"></p>
+    </div>
+    <div id="rWrong" style="flex:1;overflow-y:auto;background:#1e293b;border-radius:14px;padding:10px;margin:10px 0;text-align:left;font-size:13px;"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="mbtn pri" id="btnRetry">🔄 다시 도전하기</button>
+      <button class="mbtn" id="btnResHome">🏠 모드 선택으로</button>
+    </div>
+  </section>
+
+  <div class="modal" id="ruleModal">
+    <div class="mcard">
+      <div style="background:#0f172a;color:#fde047;padding:10px 12px;display:flex;justify-content:space-between;font-weight:900;">
+        <span>📖 동사 + -ing 5대 규칙</span>
+        <button class="hbtn" style="background:#ef4444;" id="btnCloseRule">닫기 ✕</button>
+      </div>
+      <div class="mbody">
+        <b>1. 일반 동사 / -y로 끝남:</b> 그대로 -ing (play→playing, study→studying)<br><br>
+        <b>2. 묵음 -e로 끝남:</b> e 빼고 -ing (make→making, dance→dancing)<br>
+        <i>※ 예외: see→seeing, be→being (e를 빼지 않음!)</i><br><br>
+        <b>3. 단모음 + 단자음 (강세):</b> 마지막 자음 한 번 더! (swim→swimming, run→running, stop→stopping, begin→beginning)<br>
+        <i>※ 예외: 강세가 앞에 있으면 자음 중복 X! (listen→listening, visit→visiting, open→opening)</i><br><br>
+        <b>4. -ie로 끝남:</b> ie를 y로 바꾸고 -ing (lie→lying, die→dying, tie→tying)<br><br>
+        <b>5. w, x, y 끝:</b> 자음 중복 X! (snow→snowing, fix→fixing)
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+  const VERBS = [
+    {v:'swim',k:'수영하다',a:'swimming',w:['swiming','swimeing'],t:'단모음 i와 단자음 m으로 끝나서 m을 한 번 더 쓰고 ing를 붙여 swimming!',trap:false},
+    {v:'run',k:'달리다',a:'running',w:['runing','runeing'],t:'단모음 u와 단자음 n으로 끝나서 n을 한 번 더 써서 running!',trap:false},
+    {v:'sit',k:'앉다',a:'sitting',w:['siting','siteing'],t:'단모음과 단자음으로 끝나서 t를 두 번 쓰고 ing! sitting!',trap:false},
+    {v:'stop',k:'멈추다',a:'stopping',w:['stoping','stopeing'],t:'단모음 o와 단자음 p로 끝나서 p를 한 번 더 써서 stopping!',trap:false},
+    {v:'plan',k:'계획하다',a:'planning',w:['planing','planeing'],t:'단모음 a와 단자음 n으로 끝나 n을 두 번 쓰는 planning!',trap:true},
+    {v:'begin',k:'시작하다',a:'beginning',w:['begining','begineing'],t:'뒤 음절 gin에 강세가 있어서 n을 한 번 더 써서 beginning!',trap:true},
+    {v:'cut',k:'자르다',a:'cutting',w:['cuting','cuteing'],t:'단모음 u와 단자음 t로 끝나 t를 두 번 쓰는 cutting!',trap:false},
+    {v:'shop',k:'쇼핑하다',a:'shopping',w:['shoping','shopeing'],t:'단모음 o와 단자음 p로 끝나 p를 두 번 쓰는 shopping!',trap:false},
+    {v:'make',k:'만들다',a:'making',w:['makeing','makking'],t:'소리 나지 않는 e로 끝나므로 e를 빼고 ing를 붙여 making!',trap:false},
+    {v:'dance',k:'춤추다',a:'dancing',w:['danceing','danccing'],t:'묵음 e를 빼고 ing를 붙여서 dancing!',trap:false},
+    {v:'write',k:'쓰다',a:'writing',w:['writeing','writting'],t:'묵음 e를 빼고 ing! t를 두 번 쓰지 않도록 주의하는 writing!',trap:true},
+    {v:'come',k:'오다',a:'coming',w:['comeing','comming'],t:'묵음 e를 빼고 ing를 붙이는 coming! m은 하나예요!',trap:true},
+    {v:'smile',k:'미소 짓다',a:'smiling',w:['smileing','smilling'],t:'묵음 e를 빼고 ing를 붙여 smiling!',trap:false},
+    {v:'have',k:'가지다',a:'having',w:['haveing','havving'],t:'묵음 e를 빼고 ing를 붙여 having!',trap:false},
+    {v:'take',k:'가져가다',a:'taking',w:['takeing','takking'],t:'묵음 e를 빼고 ing를 붙여 taking!',trap:false},
+    {v:'lie',k:'눕다/거짓말하다',a:'lying',w:['lieing','liing'],t:'ie로 끝나는 동사는 ie를 y로 바꾸고 ing! lying!',trap:true},
+    {v:'die',k:'죽다',a:'dying',w:['dieing','diing'],t:'ie를 y로 바꾸고 ing를 붙여 dying!',trap:true},
+    {v:'tie',k:'묶다',a:'tying',w:['tieing','tiing'],t:'ie를 y로 바꾸고 ing를 붙여 tying!',trap:true},
+    {v:'see',k:'보다',a:'seeing',w:['seing','seying'],t:'함정 주의! ee로 끝나는 see는 e를 빼지 않고 그대로 seeing!',trap:true},
+    {v:'listen',k:'듣다',a:'listening',w:['listenning','listeing'],t:'함정 주의! 강세가 앞 음절에 있어서 n을 두 번 쓰지 않는 listening!',trap:true},
+    {v:'visit',k:'방문하다',a:'visiting',w:['visitting','visiteing'],t:'함정 주의! 강세가 앞에 있어서 t를 한 번만 쓰는 visiting!',trap:true},
+    {v:'open',k:'열다',a:'opening',w:['openning','opeing'],t:'함정 주의! 강세가 앞에 있어서 n을 중복하지 않는 opening!',trap:true},
+    {v:'snow',k:'눈이 오다',a:'snowing',w:['snowwing','snoing'],t:'w로 끝나는 동사는 자음을 두 번 쓰지 않고 그대로 snowing!',trap:true},
+    {v:'play',k:'놀다',a:'playing',w:['plaing','playying'],t:'y로 끝나도 그대로 ing를 붙여 playing!',trap:false},
+    {v:'study',k:'공부하다',a:'studying',w:['studeing','studiing'],t:'자음+y로 끝나도 ing를 붙일 땐 y를 바꾸지 않고 studying!',trap:false},
+    {v:'cry',k:'울다',a:'crying',w:['criing','cryingg'],t:'y를 그대로 두고 ing를 붙여서 crying!',trap:false},
+    {v:'fix',k:'고치다',a:'fixing',w:['fixxing','fixeing'],t:'x로 끝나는 동사는 그대로 ing를 붙여 fixing!',trap:false},
+    {v:'eat',k:'먹다',a:'eating',w:['eatting','eateing'],t:'모음이 두 개(ea)라서 t를 중복하지 않고 eating!',trap:false},
+    {v:'read',k:'읽다',a:'reading',w:['readding','readeing'],t:'모음이 두 개(ea)라서 d를 한 번만 쓰고 reading!',trap:false},
+    {v:'get',k:'얻다',a:'getting',w:['geting','geteing'],t:'단모음 e와 단자음 t로 끝나 t를 두 번 쓰는 getting!',trap:false}
+  ];
+
+  // 8-bit 3-track BGM + SFX + TTS with auto-ducking
+  let ac=null, bgmIdx=1, bgmTimer=null, bgmStep=0, ttsOn=true, bgmGain=null;
+  const TRACKS = [
+    null,
+    [523,659,784,659,880,784,659,587,523,659,784,1047,880,784,659,523],
+    [659,659,0,659,0,523,659,0,784,0,0,0,392,0,0,0],
+    [587,740,880,1175,880,740,659,784,988,784,659,587,659,740,880,587]
+  ];
+  function initAC(){ if(!ac){const A=window.AudioContext||window.webkitAudioContext; if(A){ac=new A(); bgmGain=ac.createGain(); bgmGain.gain.value=0.06; bgmGain.connect(ac.destination);}} if(ac&&ac.state==='suspended')ac.resume(); }
+  function startBgm(){
+    clearInterval(bgmTimer);
+    if(bgmIdx===0) return;
+    initAC();
+    bgmTimer=setInterval(()=>{
+      if(!ac||bgmIdx===0||!document.getElementById('gameScreen').classList.contains('active')) return;
+      const seq=TRACKS[bgmIdx], f=seq[bgmStep%seq.length]; bgmStep++;
+      if(!f) return;
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type='square'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.9,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+0.15);
+      o.connect(g); g.connect(bgmGain); o.start(); o.stop(ac.currentTime+0.16);
+    }, 175);
+  }
+  function playJump(ok){
+    initAC(); if(!ac)return; const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
+    o.type='square';
+    if(ok){ o.frequency.setValueAtTime(440,t); o.frequency.setValueAtTime(660,t+0.07); o.frequency.setValueAtTime(880,t+0.14); }
+    else{ o.frequency.setValueAtTime(240,t); o.frequency.linearRampToValueAtTime(120,t+0.25); }
+    g.gain.setValueAtTime(0.14,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.28);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.29);
+  }
+  function speakKo(text){
+    if(!ttsOn||!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=1.08;
+    if(bgmGain&&ac) bgmGain.gain.setTargetAtTime(0.012,ac.currentTime,0.05);
+    u.onend=u.onerror=()=>{ if(bgmGain&&ac) bgmGain.gain.setTargetAtTime(0.06,ac.currentTime,0.1); };
+    window.speechSynthesis.speak(u);
+  }
+
+  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+  let mode='15', qs=[], qi=0, score=0, combo=0, wrongs=[], locked=false, curExp='';
+
+  // 2D Canvas Stage
+  const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  let cw=400, ch=160, scrollX=0, targetScroll=0, px=90, py=0, vy=0, popups=[], shards=[];
+  function rsz(){ const r=cv.parentElement.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); cw=Math.max(200,r.width); ch=Math.max(120,r.height); cv.width=cw*d; cv.height=ch*d; ctx.setTransform(d,0,0,d,0,0); }
+  addEventListener('resize',rsz);
+
+  function triggerJump(ok, ptTxt){
+    vy=-310;
+    if(ok){
+      targetScroll+=140;
+      popups.push({x:px+10,y:ch-82,txt:ptTxt,l:1.1});
+      for(let i=0;i<10;i++) shards.push({x:px+15,y:ch-92,vx:(Math.random()-0.5)*160,vy:-120-Math.random()*90,l:0.75});
+    }else{
+      popups.push({x:px+10,y:ch-82,txt:'무적 신발이라 안 죽어요!',l:1.1});
+    }
+  }
+
+  let lt=performance.now();
+  function draw(now){
+    requestAnimationFrame(draw);
+    if(!document.getElementById('gameScreen').classList.contains('active')){lt=now;return;}
+    const dt=Math.min(0.05,(now-lt)/1000); lt=now;
+    scrollX+=(targetScroll-scrollX)*Math.min(1,dt*5);
+    vy+=980*dt; py+=vy*dt; if(py>0){py=0;vy=0;}
+
+    // Sky
+    ctx.fillStyle='#99f6e4'; ctx.fillRect(0,0,cw,ch);
+    // Clouds
+    ctx.fillStyle='#fff'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=2;
+    for(let i=0;i<4;i++){
+      const cx=((i*160 - scrollX*0.25)%(cw+160)+cw+160)%(cw+160)-60;
+      ctx.beginPath(); ctx.arc(cx,30,14,0,Math.PI*2); ctx.arc(cx+15,24,18,0,Math.PI*2); ctx.arc(cx+30,30,14,0,Math.PI*2); ctx.fill();
+    }
+    // Checkerboard Green Hills
+    for(let i=0;i<4;i++){
+      const hx=((i*190 - scrollX*0.45)%(cw+220)+cw+220)%(cw+220)-80;
+      ctx.fillStyle='#22c55e'; ctx.strokeStyle='#14532d'; ctx.lineWidth=2.5;
+      ctx.beginPath(); ctx.roundRect(hx,ch-85,68,75,30); ctx.fill(); ctx.stroke();
+    }
+    // Pipes & Munchers
+    for(let i=0;i<5;i++){
+      const ox=((i*140+150 - scrollX)%(cw+240)+cw+240)%(cw+240)-60;
+      ctx.fillStyle='#16a34a'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5;
+      ctx.fillRect(ox,ch-58,34,36); ctx.strokeRect(ox,ch-58,34,36);
+      ctx.fillRect(ox-4,ch-66,42,10); ctx.strokeRect(ox-4,ch-66,42,10);
+      // Black muncher flower
+      ctx.fillStyle='#0f172a'; ctx.beginPath(); ctx.arc(ox+55,ch-32,10,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.fillRect(ox+52,ch-36,2,6); ctx.fillRect(ox+57,ch-36,2,6);
+    }
+    // Floating [?] Block above character
+    const bx=px+4, by=ch-102;
+    ctx.fillStyle='#f59e0b'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5;
+    ctx.fillRect(bx,by,28,28); ctx.strokeRect(bx,by,28,28);
+    ctx.fillStyle='#fff'; ctx.font='900 18px sans-serif'; ctx.textAlign='center'; ctx.fillText('?',bx+14,by+21);
+
+    // Striped Ground
+    ctx.fillStyle='#fdba74'; ctx.fillRect(0,ch-24,cw,24);
+    ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(0,ch-24); ctx.lineTo(cw,ch-24); ctx.stroke();
+
+    // Invincible Green Boot + Raccoon Hero!
+    const hy=ch-42+py;
+    // Green boot
+    ctx.fillStyle='#22c55e'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.roundRect(px,hy,30,18,5); ctx.fill(); ctx.stroke();
+    ctx.fillRect(px+16,hy+8,18,10); ctx.strokeRect(px+16,hy+8,18,10);
+    // Raccoon head peeking out
+    ctx.fillStyle='#b45309'; ctx.beginPath(); ctx.arc(px+14,hy-6,11,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#fef3c7'; ctx.beginPath(); ctx.arc(px+17,hy-5,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#0f172a'; ctx.fillRect(px+18,hy-7,3,3);
+
+    // Shards & popups
+    for(let i=shards.length-1;i>=0;i--){
+      const s=shards[i]; s.l-=dt; s.vy+=420*dt; s.x+=s.vx*dt; s.y+=s.vy*dt;
+      ctx.fillStyle='#f97316'; ctx.fillRect(s.x,s.y,7,7);
+      if(s.l<=0) shards.splice(i,1);
+    }
+    for(let i=popups.length-1;i>=0;i--){
+      const p=popups[i]; p.l-=dt; p.y-=28*dt;
+      ctx.font='900 14px sans-serif'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=3.5; ctx.textAlign='center';
+      ctx.strokeText(p.txt,p.x,p.y); ctx.fillStyle='#fde047'; ctx.fillText(p.txt,p.x,p.y);
+      if(p.l<=0) popups.splice(i,1);
+    }
+  }
+  requestAnimationFrame(draw);
+
+  function showScr(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if(id!=='gameScreen'){ clearInterval(bgmTimer); if(window.speechSynthesis)speechSynthesis.cancel(); }
+  }
+  function startGame(m){
+    mode=m;
+    const pool=m==='trap'?VERBS.filter(x=>x.trap):shuf(VERBS).slice(0,Number(m));
+    qs=shuf(pool); qi=0; score=0; combo=0; wrongs=[]; locked=false;
+    showScr('gameScreen'); rsz(); startBgm(); renderQ();
+  }
+  function renderQ(){
+    document.getElementById('expBox').classList.remove('show');
+    if(qi>=qs.length){ finish(); return; }
+    const q=qs[qi]; locked=false;
+    document.getElementById('hScore').textContent=`${score} PT`;
+    document.getElementById('hProg').textContent=`${qi+1}/${qs.length}`;
+    document.getElementById('qWord').textContent=q.v;
+    document.getElementById('qSub').textContent=`${q.k} + -ing = ?`;
+    const br=document.getElementById('bricks'); br.innerHTML='';
+    shuf([q.a,...q.w]).forEach(o=>{
+      const b=document.createElement('button'); b.className='brick'; b.textContent=o;
+      b.onclick=()=>onAns(b,o,q); br.appendChild(b);
+    });
+  }
+  function onAns(b,o,q){
+    if(locked)return; locked=true;
+    const ok=o===q.a;
+    document.querySelectorAll('#bricks .brick').forEach(x=>x.disabled=true);
+    if(ok){
+      b.classList.add('ok'); combo++; const pt=combo>=3?20:10; score+=pt;
+      playJump(true); triggerJump(true,`+${pt} PT! 1UP`);
+      document.getElementById('expHead').textContent=`🎉 1UP! 정답! +${pt} PT`;
+      document.getElementById('expHead').style.color='#15803d';
+    }else{
+      b.classList.add('ng'); combo=0; wrongs.push(q);
+      playJump(false); triggerJump(false,'');
+      document.getElementById('expHead').textContent='🛡️ 어이쿠! 무적 신발이라 안 죽어요!';
+      document.getElementById('expHead').style.color='#dc2626';
+    }
+    document.getElementById('hScore').textContent=`${score} PT`;
+    document.getElementById('expAns').textContent=`${q.v} → ${q.a}`;
+    document.getElementById('expTxt').textContent=q.t;
+    curExp=q.t;
+    setTimeout(()=>{ document.getElementById('expBox').classList.add('show'); speakKo(q.t); }, 350);
+  }
+  function finish(){
+    clearInterval(bgmTimer); if(window.speechSynthesis)speechSynthesis.cancel();
+    showScr('resScreen');
+    document.getElementById('rStat').textContent=`최종 점수 ${score} PT · 정답 ${qs.length-wrongs.length}/${qs.length}`;
+    document.getElementById('rWrong').innerHTML=wrongs.length?
+      '<b style="color:#fda4af;">❌ 틀린 단어 복습</b><br><br>'+wrongs.map(x=>`• <b>${x.v} → ${x.a}</b> (${x.k}) — ${x.t}`).join('<br><br>')
+      :'<div style="text-align:center;padding:24px;color:#4ade80;font-weight:900;">👑 완벽 클리어! 모든 -ing 규칙 정복!</div>';
+  }
+
+  document.querySelectorAll('#startScreen .mbtn').forEach(b=>b.onclick=()=>startGame(b.dataset.m));
+  document.getElementById('btnNext').onclick=()=>{ if(window.speechSynthesis)speechSynthesis.cancel(); qi++; renderQ(); };
+  document.getElementById('btnReplayTts').onclick=()=>speakKo(curExp);
+  document.getElementById('btnHome').onclick=()=>showScr('startScreen');
+  document.getElementById('btnResHome').onclick=()=>showScr('startScreen');
+  document.getElementById('btnRetry').onclick=()=>startGame(mode);
+  document.getElementById('btnBgm').onclick=()=>{ bgmIdx=(bgmIdx+1)%4; document.getElementById('btnBgm').textContent=bgmIdx?`🎵 곡${bgmIdx}`:'🔇 OFF'; startBgm(); };
+  document.getElementById('btnTts').onclick=()=>{ ttsOn=!ttsOn; document.getElementById('btnTts').textContent=ttsOn?'🗣️ 음성ON':'🔇 음성OFF'; if(!ttsOn&&window.speechSynthesis)speechSynthesis.cancel(); };
+  document.getElementById('btnRule').onclick=()=>document.getElementById('ruleModal').classList.add('open');
+  document.getElementById('btnCloseRule').onclick=()=>document.getElementById('ruleModal').classList.remove('open');
+})();
+</script>
+</body>
+</html>
