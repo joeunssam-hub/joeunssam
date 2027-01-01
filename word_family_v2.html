@@ -58,14 +58,14 @@
     box-shadow: 0 0 45px rgba(250, 204, 21, 0.35);
   }
   #app.comic-shake {
-    animation: comicShake 0.42s ease;
+    animation: comicShake 0.4s ease;
   }
   @keyframes comicShake {
-    0%,100% { transform: translate(0, 0) rotate(0deg); }
-    20% { transform: translate(-7px, 3px) rotate(-1deg); }
-    40% { transform: translate(7px, -4px) rotate(1deg); }
-    60% { transform: translate(-5px, -2px) rotate(-0.5deg); }
-    80% { transform: translate(5px, 2px) rotate(0.5deg); }
+    0%,100% { transform: translate(0, 0); }
+    20% { transform: translate(-6px, 2px); }
+    40% { transform: translate(6px, -3px); }
+    60% { transform: translate(-4px, -2px); }
+    80% { transform: translate(4px, 2px); }
   }
 
   /* Brand Banner */
@@ -150,7 +150,7 @@
   }
   .hero-badge {
     display: inline-block;
-    background: linear-gradient(90deg, #e11d48, #f97316);
+    background: linear-gradient(90deg, #2563eb, #16a34a);
     color: #fff;
     font-size: 11px;
     font-weight: 900;
@@ -171,7 +171,7 @@
     font-size: 12px;
     color: #475569;
     font-weight: 800;
-    line-height: 1.35;
+    line-height: 1.38;
   }
   .comic-face-pair {
     display: flex;
@@ -181,7 +181,7 @@
     margin: 4px 0 4px;
   }
   .cf-arrow {
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 900;
     color: #e11d48;
   }
@@ -249,7 +249,7 @@
     padding: 14px 12px;
     border-radius: 16px;
     border: 3px solid var(--ink);
-    background: linear-gradient(90deg, #2563eb 0%, #e11d48 100%);
+    background: linear-gradient(90deg, #2563eb 0%, #16a34a 100%);
     color: #fff;
     font-size: 17px;
     font-weight: 900;
@@ -293,7 +293,7 @@
     white-space: nowrap;
   }
   .hpill.sc { color: #fde047; border-color: #fde047; }
-  .hpill.cb { background: #e11d48; border-color: #fde047; color: #fff; display: none; }
+  .hpill.cb { background: #16a34a; border-color: #fde047; color: #fff; display: none; }
   .hpill.cb.show { display: inline-block; }
   .hbtn {
     background: #2563eb;
@@ -308,10 +308,10 @@
   }
   .hbtn.off { background: #334155; border-color: #64748b; color: #cbd5e1; }
 
-  /* Comical Morphing Lab Canvas Stage */
+  /* Funny Morphing Stage Canvas */
   .lab-stage {
     position: relative;
-    flex: 0 0 clamp(108px, 19.5dvh, 146px);
+    flex: 0 0 clamp(122px, 22dvh, 162px);
     width: 100%;
     overflow: hidden;
     border-bottom: 3px solid var(--ink);
@@ -326,7 +326,7 @@
     position: absolute;
     top: 6px;
     left: 8px;
-    background: rgba(15, 23, 42, 0.82);
+    background: rgba(15, 23, 42, 0.84);
     border: 1.5px solid #fde047;
     color: #fde047;
     border-radius: 999px;
@@ -339,7 +339,7 @@
     position: absolute;
     top: 6px;
     right: 8px;
-    max-width: 58%;
+    max-width: 66%;
     background: #ffffff;
     border: 2px solid var(--ink);
     border-radius: 12px;
@@ -359,21 +359,23 @@
   .comic-stamp {
     position: absolute;
     left: 50%;
-    top: 52%;
-    transform: translate(-50%, -50%) scale(0.4) rotate(-8deg);
-    font-size: clamp(20px, 6.2vw, 28px);
+    bottom: 8px;
+    transform: translateX(-50%) scale(0.6);
+    background: rgba(15, 23, 42, 0.88);
+    border: 2px solid #fde047;
+    border-radius: 999px;
+    padding: 3px 13px;
+    font-size: clamp(13.5px, 4vw, 17px);
     font-weight: 900;
     color: #fde047;
-    text-shadow: 0 3px 0 #0f172a, 0 0 14px rgba(0, 0, 0, 0.6);
-    -webkit-text-stroke: 1.2px #0f172a;
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
     z-index: 9;
-    transition: all 0.2s cubic-bezier(.18,.89,.32,1.28);
+    transition: all 0.22s cubic-bezier(.18,.89,.32,1.28);
   }
-  .comic-stamp.show { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
-  .comic-stamp.bad  { color: #fda4af; }
+  .comic-stamp.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  .comic-stamp.bad  { color: #fda4af; border-color: #fb7185; }
 
   /* Main Interactive Area */
   .play-body {
@@ -583,7 +585,7 @@
   }
   .qkey:active { transform: translateY(1px); background: #dbeafe; }
 
-  /* Mode 3: Arrow Matching (Responsive Redrawing SVG) */
+  /* Mode 3: Arrow Matching */
   .match-hint {
     text-align: center;
     font-size: 11.5px;
@@ -803,32 +805,32 @@
     <div class="hero-box">
       <div class="hero-rings"><span class="hring"></span><span class="hring"></span><span class="hring"></span></div>
       <div class="comic-face-pair">
-        <!-- Fabulous Superstar Face -->
-        <svg width="56" height="56" viewBox="0 0 60 60">
-          <circle cx="30" cy="34" r="20" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
-          <polygon points="15,18 22,8 30,15 38,8 45,18" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
-          <rect x="15" y="27" width="13" height="8" rx="3" fill="#0f172a"/>
-          <rect x="32" y="27" width="13" height="8" rx="3" fill="#0f172a"/>
-          <line x1="28" y1="30" x2="32" y2="30" stroke="#0f172a" stroke-width="2.5"/>
-          <path d="M22 42 Q30 49 38 42" stroke="#e11d48" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <!-- Cute Rich Gentleman SVG -->
+        <svg width="54" height="54" viewBox="0 0 60 60">
+          <rect x="18" y="4" width="24" height="14" rx="2" fill="#0f172a"/>
+          <rect x="12" y="16" width="36" height="4" rx="2" fill="#0f172a"/>
+          <rect x="18" y="13" width="24" height="3" fill="#facc15"/>
+          <circle cx="30" cy="34" r="16" fill="#fed7aa" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="24" cy="31" r="2.5" fill="#0f172a"/>
+          <circle cx="36" cy="31" r="4.5" fill="none" stroke="#facc15" stroke-width="2"/>
+          <circle cx="36" cy="31" r="2.2" fill="#0f172a"/>
+          <path d="M23 41 Q30 47 37 41" stroke="#e11d48" stroke-width="2.4" fill="none" stroke-linecap="round"/>
         </svg>
-        <span class="cf-arrow">⚡VS💥</span>
-        <!-- Hilarious Soot Bomb Mishap Face -->
-        <svg width="56" height="56" viewBox="0 0 60 60">
-          <circle cx="30" cy="18" r="16" fill="#1e293b"/>
-          <circle cx="17" cy="24" r="11" fill="#1e293b"/>
-          <circle cx="43" cy="24" r="11" fill="#1e293b"/>
-          <circle cx="30" cy="35" r="18" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/>
-          <rect x="18" y="27" width="24" height="4" rx="2" fill="#0f172a"/>
-          <circle cx="23" cy="35" r="4" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="23" cy="35" r="1.5" fill="#0f172a"/>
-          <circle cx="37" cy="35" r="4" fill="#fff" stroke="#0f172a" stroke-width="1.8"/><circle cx="37" cy="35" r="1.5" fill="#0f172a"/>
-          <circle cx="30" cy="40" r="4" fill="#ef4444"/>
-          <path d="M24 47 Q30 43 36 47" stroke="#0f172a" stroke-width="2.2" fill="none"/>
+        <span class="cf-arrow">✨ 변신! ✨</span>
+        <!-- Funny Giant Ears + Mole Character SVG -->
+        <svg width="64" height="54" viewBox="0 0 72 60">
+          <ellipse cx="13" cy="33" rx="11" ry="15" fill="#fed7aa" stroke="#0f172a" stroke-width="2.2"/>
+          <ellipse cx="59" cy="33" rx="11" ry="15" fill="#fed7aa" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="36" cy="33" r="17" fill="#fed7aa" stroke="#0f172a" stroke-width="2.2"/>
+          <circle cx="30" cy="29" r="3" fill="#0f172a"/>
+          <circle cx="42" cy="29" r="3" fill="#0f172a"/>
+          <circle cx="45" cy="38" r="4.5" fill="#0f172a"/>
+          <ellipse cx="36" cy="42" rx="4" ry="5" fill="#0f172a"/>
         </svg>
       </div>
-      <div class="hero-badge">COMIC MORPH LAB · 중등 고난도 파생어 30선</div>
-      <h1>🤪 변화무쌍 품사 챌린지 v2!</h1>
-      <p>정답이면 초특급 미남·히어로 변신! 틀리면 폭탄머리·삐에로 변신 대참사!<br>중등 필수 파생어 30개를 웃으면서 끝장내자!</p>
+      <div class="hero-badge">웃음 가득 변신쇼 · 중등 파생어 30선</div>
+      <h1>🎭 변화무쌍 품사 챌린지 v2!</h1>
+      <p>맞히면 아기가 어른으로, 돼지가 날씬하게, 거지가 부자로!<br>틀리면 왕점·수염·왕귀·기린목·반짝 대머리 변신!</p>
     </div>
 
     <div class="pick-block">
@@ -855,14 +857,14 @@
     <div class="pick-block">
       <div class="sec-lbl">🔥 2) 문제 수 선택</div>
       <div class="count-grid" id="countGrid">
-        <button class="ccard sel" data-n="10">😂 10문제 맛보기</button>
+        <button class="ccard sel" data-n="10">😊 10문제 가볍게</button>
         <button class="ccard" data-n="15">🔥 15문제 실전</button>
         <button class="ccard" data-n="30">🚀 30문제 풀코스</button>
       </div>
     </div>
 
     <div class="start-actions">
-      <button class="btn-go" id="btnStart">⚡ 괴짜 품사 변신 기계 가동!</button>
+      <button class="btn-go" id="btnStart">🎭 신나는 품사 변신쇼 출발!</button>
       <button class="btn-dict" id="btnOpenDict">📖 중등 파생어 30선 변신 사전 보기</button>
     </div>
   </section>
@@ -881,17 +883,16 @@
       </div>
     </div>
 
-    <!-- Comical Morphing Machine 60fps Canvas -->
+    <!-- Funny Morphing Stage 60fps Canvas -->
     <div class="lab-stage">
       <canvas id="labCanvas"></canvas>
       <span class="lab-prog" id="labProg">1 / 10</span>
-      <div class="lab-mood" id="labMood">변신 준비 완료!!</div>
-      <div class="comic-stamp" id="comicStamp">변신 대성공!!</div>
+      <div class="lab-mood" id="labMood">어떤 변신이 나올까요?</div>
+      <div class="comic-stamp" id="comicStamp">변신 성공!</div>
     </div>
 
     <!-- Interactive Zone -->
     <div class="play-body">
-      <!-- Dual Ring-Binder Cards (Hidden in Match mode) -->
       <div class="dual-cards" id="dualCards">
         <div class="rcard">
           <div class="rings"><span class="ring"></span><span class="ring"></span></div>
@@ -914,7 +915,7 @@
         <div class="qgrid" id="qGrid"></div>
       </div>
 
-      <!-- Pane 2: Spelling (Trap Tiles + QWERTY) -->
+      <!-- Pane 2: Spelling -->
       <div class="pane" id="paneSpell">
         <div class="sp-tools">
           <button class="swbtn act" id="swTile">💣 함정 타일</button>
@@ -939,7 +940,7 @@
 
       <!-- Feedback & Next Bar -->
       <div class="fb-bar">
-        <span class="fb-txt" id="fbTxt">알맞은 변신 단어를 고르면 변신 기계가 작동해요!</span>
+        <span class="fb-txt" id="fbTxt">알맞은 변신 단어를 고르면 재미있는 변신이 시작돼요!</span>
         <button class="btn-next" id="btnNext">다음 변신 ▶</button>
       </div>
     </div>
@@ -949,7 +950,7 @@
   <section id="resultScreen" class="screen">
     <div class="res-card">
       <div style="font-size:46px;line-height:1;" id="resEmoji">👑</div>
-      <h2 id="resTitle">변화무쌍 품사 천재 등극!</h2>
+      <h2 id="resTitle">변화무쌍 품사 박사 등극!</h2>
       <p style="margin:2px 0 0;font-size:12.5px;color:#cbd5e1;font-weight:700;" id="resSub"></p>
       <div class="res-stats">
         <div class="rstat"><small>최종 점수</small><b id="rScore" style="color:#fde047;">0 PT</b></div>
@@ -961,8 +962,8 @@
     <div class="wrong-box" id="wrongBox"></div>
 
     <div class="res-actions">
-      <button class="rbtn" id="btnRetryWrong" style="background:linear-gradient(90deg,#f59e0b,#e11d48);display:none;">⚡ 폭발했던 단어만 다시 변신하기</button>
-      <button class="rbtn" id="btnRetrySame" style="background:linear-gradient(90deg,#2563eb,#16a34a);">🤪 같은 모드로 한 판 더!</button>
+      <button class="rbtn" id="btnRetryWrong" style="background:linear-gradient(90deg,#f59e0b,#e11d48);display:none;">⚡ 틀린 단어만 다시 변신하기</button>
+      <button class="rbtn" id="btnRetrySame" style="background:linear-gradient(90deg,#2563eb,#16a34a);">🎭 같은 모드로 한 판 더!</button>
       <button class="rbtn" id="btnResHome" style="background:#1e293b;border-color:#64748b;">🏠 모드 선택 화면으로</button>
     </div>
   </section>
@@ -981,40 +982,40 @@
 
 <script>
 (() => {
-  /* ================= 30 MIDDLE-SCHOOL WORD FAMILIES (100% DOUBLE-QUOTED SAFE STRINGS) ================= */
+  /* ================= 30 MIDDLE-SCHOOL WORD FAMILIES ================= */
   const FAM = [
     { lp:"동사", lw:"determine", lk:"결정하다", rp:"명사", rw:"determination", rk:"결심/결정",
-      w:["determinion","determinity","determinance"], tip:"determine 끝 e 빼고 -ation → determination!" },
+      w:["determinion","determinity","determinance"], tip:"determine 끝 e를 빼고 -ation → determination!" },
     { lp:"동사", lw:"apologize", lk:"사과하다", rp:"명사", rw:"apology", rk:"사과",
-      w:["apologization","apologism","apologion"], tip:"길게 늘이지 마세요! 깔끔하게 apology!" },
+      w:["apologization","apologism","apologion"], tip:"길게 늘이지 않고 깔끔하게 apology!" },
     { lp:"동사", lw:"explain", lk:"설명하다", rp:"명사", rw:"explanation", rk:"설명",
-      w:["explaination","explainion","explainment"], tip:"내신 1급 함정! explain의 i가 사라져서 explanation!" },
+      w:["explaination","explainion","explainment"], tip:"단골 함정! explain의 i가 빠져서 explanation!" },
     { lp:"동사", lw:"pronounce", lk:"발음하다", rp:"명사", rw:"pronunciation", rk:"발음",
-      w:["pronounciation","pronouncement","pronouncion"], tip:"역대급 함정! o가 사라져서 pro-NUN-ciation!" },
+      w:["pronounciation","pronouncement","pronouncion"], tip:"단골 함정! o가 빠져서 pro-NUN-ciation!" },
     { lp:"동사", lw:"decide", lk:"결정하다", rp:"명사", rw:"decision", rk:"결정",
       w:["decidion","decidement","decidation"], tip:"-de로 끝나면 -sion으로 변신! decide → decision!" },
     { lp:"동사", lw:"succeed", lk:"성공하다", rp:"명사", rw:"success", rk:"성공",
-      w:["succeedment","succeedion","succedity"], tip:"c 두 개, s 두 개! 찰떡 스펠링 success!" },
+      w:["succeedment","succeedion","succedity"], tip:"c 두 개, s 두 개! 정확하게 success!" },
     { lp:"형용사", lw:"responsible", lk:"책임감 있는", rp:"명사", rw:"responsibility", rk:"책임",
       w:["responsibleness","responsion","responsity"], tip:"-ble이 -bility로 변신! responsibility!" },
     { lp:"동사", lw:"describe", lk:"묘사하다", rp:"명사", rw:"description", rk:"묘사",
       w:["describation","describement","descripion"], tip:"b가 p로 변신! describe → description!" },
     { lp:"동사", lw:"choose", lk:"선택하다", rp:"명사", rw:"choice", rk:"선택",
-      w:["choosion","choicement","choosation"], tip:"초이스 커피의 그 단어! choose → choice!" },
+      w:["choosion","choicement","choosation"], tip:"선택을 뜻하는 명사! choose → choice!" },
     { lp:"동사", lw:"believe", lk:"믿다", rp:"명사", rw:"belief", rk:"믿음/신념",
-      w:["believement","believion","beliefty"], tip:"ve가 f로 싹 바뀌어 belief!" },
+      w:["believement","believion","beliefty"], tip:"ve가 f로 바뀌어 belief!" },
     { lp:"동사", lw:"solve", lk:"해결하다", rp:"명사", rw:"solution", rk:"해결책",
-      w:["solvation","solvement","solvion"], tip:"솔루션! solve → solution!" },
+      w:["solvation","solvement","solvion"], tip:"해결책 솔루션! solve → solution!" },
     { lp:"동사", lw:"create", lk:"창조하다", rp:"형용사", rw:"creative", rk:"창의적인",
-      w:["creatable","creatous","creatic"], tip:"크리에이티브! create → creative!" },
+      w:["creatable","creatous","creatic"], tip:"창의적인! create → creative!" },
     { lp:"동사", lw:"imagine", lk:"상상하다", rp:"명사", rw:"imagination", rk:"상상력",
-      w:["imaginion","imaginment","imaginity"], tip:"e 빼고 -ation! imagine → imagination!" },
+      w:["imaginion","imaginment","imaginity"], tip:"e를 빼고 -ation! imagine → imagination!" },
     { lp:"명사", lw:"courage", lk:"용기", rp:"형용사", rw:"courageous", rk:"용감한",
       w:["courageful","couragic","couragive"], tip:"e를 살려두고 -ous! courageous!" },
     { lp:"형용사", lw:"curious", lk:"호기심 많은", rp:"명사", rw:"curiosity", rk:"호기심",
       w:["curiousness","curion","curiosion"], tip:"u가 빠져서 curi-OS-ity!" },
     { lp:"형용사", lw:"generous", lk:"관대한", rp:"명사", rw:"generosity", rk:"관대함",
-      w:["generousity","generion","generance"], tip:"curiosity와 쌍둥이! u 빠지고 generosity!" },
+      w:["generousity","generion","generance"], tip:"curiosity와 짝꿍! u가 빠져서 generosity!" },
     { lp:"동사", lw:"appear", lk:"나타나다", rp:"명사", rw:"appearance", rk:"외모/출현",
       w:["appearion","appearment","appearity"], tip:"-ance를 붙여 appearance!" },
     { lp:"동사", lw:"perform", lk:"공연하다/수행하다", rp:"명사", rw:"performance", rk:"공연/성과",
@@ -1022,30 +1023,30 @@
     { lp:"동사", lw:"compare", lk:"비교하다", rp:"명사", rw:"comparison", rk:"비교",
       w:["comparion","comparement","comparity"], tip:"함정 주의! -ation이 아니라 comparison!" },
     { lp:"동사", lw:"destroy", lk:"파괴하다", rp:"명사", rw:"destruction", rk:"파괴",
-      w:["destroyion","destroyment","destroytion"], tip:"완전 반전 변신! destroy → destruction!" },
+      w:["destroyion","destroyment","destroytion"], tip:"모양이 크게 변신! destroy → destruction!" },
     { lp:"동사", lw:"satisfy", lk:"만족시키다", rp:"명사", rw:"satisfaction", rk:"만족",
       w:["satisfyion","satisfication","satisfyment"], tip:"y가 빠지고 -faction! satisfaction!" },
     { lp:"동사", lw:"vary", lk:"다르다/변화하다", rp:"명사", rw:"variety", rk:"다양성",
-      w:["varyness","varition","varyment"], tip:"버라이어티 쇼! vary → variety!" },
+      w:["varyness","varition","varyment"], tip:"버라이어티! vary → variety!" },
     { lp:"형용사", lw:"anxious", lk:"불안한", rp:"명사", rw:"anxiety", rk:"불안",
-      w:["anxiousity","anxion","anxience"], tip:"인사이드 아웃의 불안이! anxiety!" },
+      w:["anxiousity","anxion","anxience"], tip:"불안을 뜻하는 명사! anxious → anxiety!" },
     { lp:"동사", lw:"behave", lk:"행동하다", rp:"명사", rw:"behavior", rk:"행동",
-      w:["behavement","behavion","behavation"], tip:"e 빼고 -ior! behave → behavior!" },
+      w:["behavement","behavion","behavation"], tip:"e를 빼고 -ior! behave → behavior!" },
     { lp:"동사", lw:"grow", lk:"자라다", rp:"명사", rw:"growth", rk:"성장",
-      w:["growment","growion","growness"], tip:"-th만 딱 붙여 growth!" },
+      w:["growment","growion","growness"], tip:"-th를 붙여 growth!" },
     { lp:"형용사", lw:"deep", lk:"깊은", rp:"명사", rw:"depth", rk:"깊이",
       w:["deepth","deepity","deepion"], tip:"e가 하나 줄어들어 depth!" },
     { lp:"형용사", lw:"wide", lk:"넓은", rp:"명사", rw:"width", rk:"너비/폭",
-      w:["wideth","wideness","widion"], tip:"e 빼고 -th! wide → width!" },
+      w:["wideth","wideness","widion"], tip:"e를 빼고 -th! wide → width!" },
     { lp:"형용사", lw:"wise", lk:"지혜로운", rp:"명사", rw:"wisdom", rk:"지혜",
-      w:["wisement","wision","wisety"], tip:"e 빼고 -dom! wise → wisdom!" },
+      w:["wisement","wision","wisety"], tip:"e를 빼고 -dom! wise → wisdom!" },
     { lp:"동사", lw:"know", lk:"알다", rp:"명사", rw:"knowledge", rk:"지식",
-      w:["knowment","knowion","knowity"], tip:"know + ledge = knowledge (d 발음 안 남)!" },
+      w:["knowment","knowion","knowity"], tip:"know + ledge = knowledge (d는 묵음)!" },
     { lp:"형용사", lw:"patient", lk:"인내심 있는", rp:"명사", rw:"patience", rk:"인내심",
-      w:["patienty","pation","patientness"], tip:"-t가 -ce로 쓱! patient → patience!" }
+      w:["patienty","pation","patientness"], tip:"끝의 t가 ce로 변신! patient → patience!" }
   ];
 
-  /* ================= 4 BRAND-NEW BGM TRACKS + HILARIOUS CARTOON SFX ================= */
+  /* ================= 4 CHEERFUL BGM TRACKS + FUN CARTOON SFX ================= */
   let ac = null, bgmGain = null, bgmIdx = 1, bgmTimer = null, bgmStep = 0;
   const BGM_NAMES = ["🔇 OFF", "🌴 마림바", "🌃 시티팝", "🎺 스윙재즈", "🎸 어쿠스틱"];
   const BGM_TRACKS = [
@@ -1097,52 +1098,48 @@
     }, tr.bpm);
   }
 
-  // Comical Victory Fanfare + Pop!
-  function playComicWinSfx(combo) {
+  function playWinSfx(combo) {
     initAC(); if (!ac) return;
     const t = ac.currentTime;
-    // Cartoon spring up "보잉~!"
+    // Cheerful spring boing up!
     const sp = ac.createOscillator(), sg = ac.createGain();
     sp.type = "sine";
-    sp.frequency.setValueAtTime(320, t);
-    sp.frequency.exponentialRampToValueAtTime(1040, t + 0.12);
-    sg.gain.setValueAtTime(0.18, t);
+    sp.frequency.setValueAtTime(340, t);
+    sp.frequency.exponentialRampToValueAtTime(1020, t + 0.13);
+    sg.gain.setValueAtTime(0.16, t);
     sg.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
     sp.connect(sg); sg.connect(ac.destination); sp.start(t); sp.stop(t + 0.16);
 
-    // Bright celebratory fanfare
     const fs = combo >= 3 ? [523, 659, 784, 1047, 1319] : [523, 659, 784, 1047];
     fs.forEach((f, i) => {
       const o = ac.createOscillator(), g = ac.createGain();
       o.type = "triangle"; o.frequency.setValueAtTime(f, t + 0.08 + i * 0.055);
-      g.gain.setValueAtTime(0.18, t + 0.08 + i * 0.055);
+      g.gain.setValueAtTime(0.17, t + 0.08 + i * 0.055);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.08 + i * 0.055 + 0.24);
       o.connect(g); g.connect(ac.destination); o.start(t + 0.08 + i * 0.055); o.stop(t + 0.08 + i * 0.055 + 0.26);
     });
   }
 
-  // Hilarious Cartoon Fail: "뿌우욱~!" Clown Honk + Slide Whistle Down + Mini Poof!
-  function playComicFailSfx() {
+  function playFunnyBoingSfx() {
     initAC(); if (!ac) return;
     const t = ac.currentTime;
-    // 1. Clown horn "빠앙-뿌우!"
-    [290, 215].forEach((f, i) => {
+    // Silly cartoon spring + slide whistle!
+    [300, 220].forEach((f, i) => {
       const o = ac.createOscillator(), g = ac.createGain();
       o.type = "sawtooth";
-      o.frequency.setValueAtTime(f, t + i * 0.15);
-      o.frequency.linearRampToValueAtTime(f * 0.86, t + i * 0.15 + 0.13);
-      g.gain.setValueAtTime(0.16, t + i * 0.15);
-      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.15 + 0.14);
-      o.connect(g); g.connect(ac.destination); o.start(t + i * 0.15); o.stop(t + i * 0.15 + 0.15);
+      o.frequency.setValueAtTime(f, t + i * 0.14);
+      o.frequency.linearRampToValueAtTime(f * 0.85, t + i * 0.14 + 0.12);
+      g.gain.setValueAtTime(0.14, t + i * 0.14);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.14 + 0.13);
+      o.connect(g); g.connect(ac.destination); o.start(t + i * 0.14); o.stop(t + i * 0.14 + 0.14);
     });
-    // 2. Slide whistle down "휘이이익~"
     const wh = ac.createOscillator(), wg = ac.createGain();
     wh.type = "sine";
-    wh.frequency.setValueAtTime(920, t + 0.16);
-    wh.frequency.exponentialRampToValueAtTime(210, t + 0.62);
-    wg.gain.setValueAtTime(0.14, t + 0.16);
-    wg.gain.exponentialRampToValueAtTime(0.001, t + 0.64);
-    wh.connect(wg); wg.connect(ac.destination); wh.start(t + 0.16); wh.stop(t + 0.66);
+    wh.frequency.setValueAtTime(860, t + 0.16);
+    wh.frequency.exponentialRampToValueAtTime(220, t + 0.58);
+    wg.gain.setValueAtTime(0.13, t + 0.16);
+    wg.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+    wh.connect(wg); wg.connect(ac.destination); wh.start(t + 0.16); wh.stop(t + 0.62);
   }
 
   function playPopClick() {
@@ -1169,81 +1166,93 @@
     window.speechSynthesis.speak(u);
   }
 
-  /* ================= HILARIOUS MORPHING LAB 60FPS CANVAS ================= */
+  /* ================= 8 WHOLESOME & HILARIOUS LIVE ANIMATED TRANSFORMATIONS ================= */
   const cv = document.getElementById("labCanvas");
   const ctx = cv.getContext("2d");
-  let cw = 400, ch = 125, dpr = 1;
+  let cw = 400, ch = 140, dpr = 1;
 
   function resizeLab() {
     const r = cv.parentElement.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cw = Math.max(200, r.width);
-    ch = Math.max(96, r.height);
+    ch = Math.max(106, r.height);
     cv.width = Math.floor(cw * dpr);
     cv.height = Math.floor(ch * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener("resize", resizeLab);
 
-  // Character comical morph states:
-  // 'normal' | 'good0'..'good4' | 'bad0'..'bad4'
+  // States:
+  // 'normal'
+  // GOOD (3 wholesome transformations from user):
+  //   'good_baby_adult'  : 아기가 어른이 된다!
+  //   'good_pig_slim'    : 돼지가 날씬해진다!
+  //   'good_beggar_rich' : 거지가 부자가 된다!
+  // BAD (5 hilarious transformations from user):
+  //   'bad_mole'   : 얼굴에 왕점이 생긴다!
+  //   'bad_beard'  : 얼굴에 수염이 생긴다!
+  //   'bad_ears'   : 귀가 갑자기 커진다!
+  //   'bad_neck'   : 목이 갑자기 늘어난다!
+  //   'bad_bald'   : 남자가 대머리가 된다!
+  const GOOD_MORPHS = [
+    { st: "good_baby_adult",  mood: "👶 → 👔 아기가 멋진 어른이 됐어요!", stamp: "✨ 아기가 어른으로 쑥쑥 변신!" },
+    { st: "good_pig_slim",    mood: "🐷 → ✨ 통통 돼지가 날씬해졌어요!", stamp: "✨ 돼지가 쏙 날씬해졌어요!" },
+    { st: "good_beggar_rich", mood: "🪙 → 🎩 거지가 억만장자 부자가 됐어요!", stamp: "✨ 거지가 황금 부자로 변신!" }
+  ];
+  const BAD_MORPHS = [
+    { st: "bad_mole",  mood: "⚫ 어이쿠! 얼굴에 왕점이 생겼어요!", stamp: "뿅! 얼굴에 왕점이 생겼어요!" },
+    { st: "bad_beard", mood: "🧔 어이쿠! 얼굴에 수염이 자랐어요!", stamp: "쑥쑥! 얼굴에 수염이 생겼어요!" },
+    { st: "bad_ears",  mood: "👂 띠용! 귀가 갑자기 커졌어요!", stamp: "펄럭! 귀가 갑자기 커졌어요!" },
+    { st: "bad_neck",  mood: "🦒 우와! 목이 기린처럼 늘어났어요!", stamp: "쭈욱! 목이 갑자기 늘어났어요!" },
+    { st: "bad_bald",  mood: "👨‍🦲 반짝! 남자가 대머리가 됐어요!", stamp: "휘익! 반짝 대머리가 됐어요!" }
+  ];
+
   let charState = "normal";
-  let morphFlash = 0;
-  let smokePuffs = [];
+  let morphT = 0; // 0 -> 1 animated progress so kids WATCH the transformation happen!
   let confetti = [];
+  let goldCoins = [];
+  let goodCounter = 0;
+  let badCounter = 0;
 
-  const GOOD_MOODS = [
-    { st: "good0", say: "👑 황금 왕관 슈퍼스타 변신!!", stamp: "폼 미쳤다!!" },
-    { st: "good1", say: "😎 힙합 선글라스 킹 등극!!", stamp: "스펠링 찢었다!!" },
-    { st: "good2", say: "🦸 무적 망토 영단어 히어로!!", stamp: "천재 등장!!" },
-    { st: "good3", say: "🕺 7080 반짝 디스코 킹!!", stamp: "변신 대성공!!" },
-    { st: "good4", say: "🧙 전설의 영단어 대마법사!!", stamp: "완벽 변신!!" }
-  ];
-  const BAD_MOODS = [
-    { st: "bad0", say: "💥 으악!! 폭탄 아프로 머리 대참사!!", stamp: "머리 뻥!!" },
-    { st: "bad1", say: "🥸 일자눈썹 + 왕점 + 콧물 발사!!", stamp: "내 얼굴 돌려줘!!" },
-    { st: "bad2", say: "🤡 빨간 삐에로 코 + 왕혹 3단!!", stamp: "변신 대실패!!" },
-    { st: "bad3", say: "🐔 꼬끼오!! 닭벼슬 변신 오류!!", stamp: "꼬끼오?!!" },
-    { st: "bad4", say: "👽 띠용!! 외계인 더듬이 빙글눈!!", stamp: "기계 과부하!!" }
-  ];
-
-  function triggerMorphFX(ok, idxSeed) {
-    morphFlash = 1.0;
-    const cx = cw * 0.5, cy = ch * 0.56;
+  function triggerMorphFX(ok) {
+    morphT = 0;
+    const cx = cw * 0.5, cy = ch * 0.55;
     if (ok) {
-      const m = GOOD_MOODS[idxSeed % GOOD_MOODS.length];
+      const m = GOOD_MORPHS[goodCounter % GOOD_MORPHS.length];
+      goodCounter++;
       charState = m.st;
-      setMoodUI(m.say, "good");
+      setMoodUI(m.mood, "good");
       showStamp(m.stamp, false);
-      const cols = ["#fde047", "#38bdf8", "#4ade80", "#f472b6", "#fb923c", "#fff"];
-      for (let i = 0; i < 36; i++) {
+      const cols = ["#fde047", "#38bdf8", "#4ade80", "#f472b6", "#fb923c", "#ffffff"];
+      for (let i = 0; i < 32; i++) {
         const a = Math.random() * Math.PI * 2;
-        const sp = 55 + Math.random() * 140;
+        const sp = 50 + Math.random() * 130;
         confetti.push({
           x: cx, y: cy,
-          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
-          life: 1.0 + Math.random() * 0.4,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 35,
+          life: 1.1 + Math.random() * 0.35,
           col: cols[i % cols.length],
           rot: Math.random() * 6,
           sz: 4 + Math.random() * 4
         });
       }
-    } else {
-      const m = BAD_MOODS[idxSeed % BAD_MOODS.length];
-      charState = m.st;
-      setMoodUI(m.say, "bad");
-      showStamp(m.stamp, true);
-      for (let i = 0; i < 20; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const sp = 35 + Math.random() * 100;
-        smokePuffs.push({
-          x: cx, y: cy,
-          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 25,
-          life: 1.0 + Math.random() * 0.35,
-          r: 8 + Math.random() * 12,
-          col: i % 3 === 0 ? "#475569" : "#94a3b8"
-        });
+      if (m.st === "good_beggar_rich") {
+        for (let i = 0; i < 16; i++) {
+          goldCoins.push({
+            x: 35 + Math.random() * (cw - 70),
+            y: -10 - Math.random() * 60,
+            vy: 65 + Math.random() * 75,
+            life: 2.0,
+            spin: Math.random() * 6
+          });
+        }
       }
+    } else {
+      const m = BAD_MORPHS[badCounter % BAD_MORPHS.length];
+      badCounter++;
+      charState = m.st;
+      setMoodUI(m.mood, "bad");
+      showStamp(m.stamp, true);
       const app = document.getElementById("app");
       app.classList.remove("comic-shake"); void app.offsetWidth; app.classList.add("comic-shake");
     }
@@ -1261,7 +1270,15 @@
     el.textContent = txt;
     el.classList.toggle("bad", !!isBad);
     el.classList.add("show");
-    setTimeout(() => el.classList.remove("show"), 950);
+  }
+  function hideStamp() {
+    document.getElementById("comicStamp").classList.remove("show");
+  }
+
+  // Smooth easing helper
+  function easeOutBack(x) {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
   }
 
   let labLast = performance.now();
@@ -1273,232 +1290,393 @@
     }
     const dt = Math.min(0.05, (now - labLast) / 1000);
     labLast = now;
-    if (morphFlash > 0) morphFlash = Math.max(0, morphFlash - dt * 2.5);
 
-    const cx = cw * 0.5, cy = ch * 0.60;
+    if (charState !== "normal" && morphT < 1) {
+      morphT = Math.min(1, morphT + dt * 1.45);
+    }
 
-    // 1. Wacky Comic Laboratory Background
     const isGood = charState.startsWith("good");
     const isBad  = charState.startsWith("bad");
+    const cx = cw * 0.5;
+    const baseY = ch - 18;
+
+    // 1. Bright Fun Stage Background
     const bg = ctx.createLinearGradient(0, 0, 0, ch);
     if (isGood) {
-      bg.addColorStop(0, "#1e3a8a"); bg.addColorStop(1, "#7c3aed");
+      bg.addColorStop(0, "#1d4ed8"); bg.addColorStop(1, "#0ea5e9");
     } else if (isBad) {
-      bg.addColorStop(0, "#450a0a"); bg.addColorStop(1, "#1e293b");
+      bg.addColorStop(0, "#4c1d95"); bg.addColorStop(1, "#1e1b4b");
     } else {
-      bg.addColorStop(0, "#0f172a"); bg.addColorStop(1, "#1e293b");
+      bg.addColorStop(0, "#0f172a"); bg.addColorStop(1, "#1e3a8a");
     }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, cw, ch);
 
-    // Comic Burst Rays behind character when good!
+    // Sunburst rays on good morph!
     if (isGood) {
       ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(now * 0.0012);
-      ctx.fillStyle = "rgba(253, 224, 71, 0.14)";
+      ctx.translate(cx, ch * 0.52);
+      ctx.rotate(now * 0.001);
+      ctx.fillStyle = "rgba(253, 224, 71, 0.16)";
       for (let i = 0; i < 12; i++) {
         ctx.rotate(Math.PI / 6);
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-16, -240); ctx.lineTo(16, -240); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-14, -220); ctx.lineTo(14, -220); ctx.closePath(); ctx.fill();
       }
       ctx.restore();
     }
 
-    // Lab Warning Stripes at bottom floor
-    ctx.fillStyle = "#334155";
-    ctx.fillRect(0, ch - 18, cw, 18);
-    ctx.fillStyle = "#facc15";
-    for (let x = -20; x < cw + 20; x += 26) {
-      ctx.beginPath(); ctx.moveTo(x, ch - 18); ctx.lineTo(x + 12, ch - 18); ctx.lineTo(x + 4, ch); ctx.lineTo(x - 8, ch); ctx.closePath(); ctx.fill();
+    // Stage floor
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(0, baseY, cw, ch - baseY);
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(0, baseY, cw, 3);
+
+    // 2. Draw Active Transformation Scene!
+    const p = easeOutBack(Math.min(1, morphT));
+    if (charState === "good_baby_adult") {
+      drawBabyToAdult(cx, baseY, morphT, now);
+    } else if (charState === "good_pig_slim") {
+      drawPigToSlim(cx, baseY, morphT, now);
+    } else if (charState === "good_beggar_rich") {
+      drawBeggarToRich(cx, baseY, morphT, now);
+    } else {
+      drawManWithFunnyMorph(cx, baseY, charState, Math.min(1, morphT), p, now);
     }
 
-    // Side Lab Tesla Coils shooting cute zaps!
-    [cw * 0.15, cw * 0.85].forEach((tx, idx) => {
-      ctx.fillStyle = "#475569"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-      ctx.fillRect(tx - 6, ch - 56, 12, 38); ctx.strokeRect(tx - 6, ch - 56, 12, 38);
-      ctx.fillStyle = isBad ? "#f43f5e" : "#38bdf8";
-      ctx.beginPath(); ctx.arc(tx, ch - 60, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      if (morphFlash > 0.15) {
-        ctx.strokeStyle = isBad ? "#fb7185" : "#fde047";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(tx, ch - 60);
-        ctx.lineTo((tx + cx) / 2, ch - 72 + (Math.random() - 0.5) * 18);
-        ctx.lineTo(cx, cy - 10);
-        ctx.stroke();
-      }
-    });
-
-    // Morphing Glass Capsule Dome
-    ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
-    ctx.strokeStyle = isGood ? "#fde047" : (isBad ? "#fb7185" : "#38bdf8");
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.roundRect(cx - 56, 10, 112, ch - 26, [44, 44, 8, 8]);
-    ctx.fill(); ctx.stroke();
-
-    // 2. Draw Expressive Comical Morph Character!
-    const bob = isGood ? Math.abs(Math.sin(now * 0.01)) * -8 : (isBad ? Math.sin(now * 0.03) * 3 : Math.sin(now * 0.005) * 3);
-    drawComicChar(cx, cy + bob, charState, now);
-
-    // 3. White/Gold Morph Flash
-    if (morphFlash > 0) {
-      ctx.fillStyle = isBad ? `rgba(244, 63, 94, ${morphFlash * 0.45})` : `rgba(254, 240, 138, ${morphFlash * 0.55})`;
-      ctx.fillRect(0, 0, cw, ch);
-    }
-
-    // 4. Confetti & Smoke Particles
+    // 3. Confetti & Gold Coins
     for (let i = confetti.length - 1; i >= 0; i--) {
       const c = confetti[i];
-      c.life -= dt; c.vy += 190 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += dt * 7;
+      c.life -= dt; c.vy += 170 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += dt * 7;
       ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot);
       ctx.globalAlpha = Math.max(0, c.life);
       ctx.fillStyle = c.col; ctx.fillRect(-c.sz / 2, -c.sz / 2, c.sz, c.sz * 0.65);
       ctx.restore();
       if (c.life <= 0) confetti.splice(i, 1);
     }
-    for (let i = smokePuffs.length - 1; i >= 0; i--) {
-      const s = smokePuffs[i];
-      s.life -= dt; s.x += s.vx * dt; s.y += s.vy * dt; s.r += dt * 8;
-      ctx.globalAlpha = Math.max(0, s.life * 0.78);
-      ctx.fillStyle = s.col;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-      if (s.life <= 0) smokePuffs.splice(i, 1);
+    for (let i = goldCoins.length - 1; i >= 0; i--) {
+      const g = goldCoins[i];
+      g.life -= dt; g.y += g.vy * dt; g.spin += dt * 10;
+      const rx = Math.max(2, Math.abs(Math.cos(g.spin)) * 7);
+      ctx.globalAlpha = Math.min(1, g.life);
+      ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(g.x, g.y, rx, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if (g.life <= 0 || g.y > ch + 10) goldCoins.splice(i, 1);
     }
     ctx.globalAlpha = 1;
   }
 
-  function drawComicChar(x, y, st, t) {
+  /* ---- GOOD MORPH 1: 아기가 어른이 된다! (Before on Left -> Arrow -> After Grown-up on Right) ---- */
+  function drawBabyToAdult(cx, baseY, t, now) {
+    const lx = cx - 86, rx = cx + 68;
+    // Left: Cute Baby with pacifier & bib
+    ctx.save();
+    ctx.translate(lx, baseY);
+    // Baby body (light blue onesie + white bib)
+    ctx.fillStyle = "#7dd3fc"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-14, -22, 28, 22, 9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(0, -18, 8, 0, Math.PI); ctx.fill(); ctx.stroke();
+    // Baby head & curly single hair
+    ctx.fillStyle = "#fed7aa";
+    ctx.beginPath(); ctx.arc(0, -34, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "#78350f"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(0, -51, 4, 0.3, Math.PI * 1.6); ctx.stroke();
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath(); ctx.arc(-5, -36, 2.2, 0, Math.PI * 2); ctx.arc(5, -36, 2.2, 0, Math.PI * 2); ctx.fill();
+    // Pacifier
+    ctx.fillStyle = "#f472b6"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(0, -28, 6, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(0, -28, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Animated Golden Arrow in middle
+    drawMorphArrow(cx - 14, baseY - 40, t);
+
+    // Right: Tall Handsome Adult growing up smoothly!
+    const grow = Math.min(1, t * 1.35);
+    const scaleY = 0.45 + 0.55 * easeOutBack(grow);
+    ctx.save();
+    ctx.translate(rx, baseY);
+    ctx.scale(0.65 + 0.35 * grow, scaleY);
+    // Legs
+    ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.fillRect(-12, -26, 9, 26); ctx.strokeRect(-12, -26, 9, 26);
+    ctx.fillRect(3, -26, 9, 26); ctx.strokeRect(3, -26, 9, 26);
+    // Neat Navy Business Suit + Red Tie
+    ctx.fillStyle = "#1e3a8a";
+    ctx.beginPath(); ctx.roundRect(-18, -62, 36, 38, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.moveTo(-7, -62); ctx.lineTo(7, -62); ctx.lineTo(0, -42); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#e11d48";
+    ctx.beginPath(); ctx.moveTo(-2.5, -58); ctx.lineTo(2.5, -58); ctx.lineTo(3.5, -42); ctx.lineTo(0, -37); ctx.lineTo(-3.5, -42); ctx.closePath(); ctx.fill();
+    // Adult Head & Neat Hair
+    ctx.fillStyle = "#fed7aa";
+    ctx.beginPath(); ctx.arc(0, -78, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath(); ctx.arc(0, -84, 16, Math.PI, 0); ctx.fill();
+    // Smart Glasses
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.strokeRect(-11, -82, 9, 6); ctx.strokeRect(2, -82, 9, 6); ctx.beginPath(); ctx.moveTo(-2, -79); ctx.lineTo(2, -79); ctx.stroke();
+    ctx.fillStyle = "#0f172a"; ctx.fillRect(-7, -80, 2, 2); ctx.fillRect(6, -80, 2, 2);
+    // Confident Smile
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, -73, 5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---- GOOD MORPH 2: 돼지가 날씬해진다! (Chubby Pink Pig -> Slim Sparkling Model Pig!) ---- */
+  function drawPigToSlim(cx, baseY, t, now) {
+    const lx = cx - 82, rx = cx + 68;
+    // Left: Super Chubby Round Piggy
+    ctx.save();
+    ctx.translate(lx, baseY);
+    ctx.fillStyle = "#f9a8d4"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+    // Stubby legs
+    ctx.fillRect(-16, -10, 8, 10); ctx.strokeRect(-16, -10, 8, 10);
+    ctx.fillRect(8, -10, 8, 10); ctx.strokeRect(8, -10, 8, 10);
+    // Giant round chubby body!
+    ctx.beginPath(); ctx.ellipse(0, -34, 30, 27, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Ears
+    ctx.beginPath(); ctx.moveTo(-18, -54); ctx.lineTo(-24, -66); ctx.lineTo(-8, -58); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(18, -54); ctx.lineTo(24, -66); ctx.lineTo(8, -58); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Eyes & Snout
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-9, -40, 2.5, 0, Math.PI * 2); ctx.arc(9, -40, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f472b6"; ctx.beginPath(); ctx.ellipse(0, -31, 10, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#831843"; ctx.beginPath(); ctx.arc(-3.5, -31, 2, 0, Math.PI * 2); ctx.arc(3.5, -31, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    drawMorphArrow(cx - 10, baseY - 40, t);
+
+    // Right: Piggy dynamically shrinking super slim & sparkling!
+    const slimP = Math.min(1, t * 1.25);
+    const bodyW = 28 - 17 * easeOutBack(slimP); // shrinks from 28px wide down to 11px slim!
+    const bounce = Math.sin(now * 0.01) * 3;
+    ctx.save();
+    ctx.translate(rx, baseY + bounce);
+    // Long slim runway legs!
+    ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-5, -24); ctx.lineTo(-8, 0); ctx.moveTo(5, -24); ctx.lineTo(8, 0); ctx.stroke();
+    // Slim Body
+    ctx.fillStyle = "#fbcfe8"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(0, -42, Math.max(9, bodyW), 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Cute Gold Ribbon Belt!
+    ctx.fillStyle = "#facc15"; ctx.fillRect(-Math.max(9, bodyW), -44, Math.max(9, bodyW) * 2, 5);
+    // Head
+    ctx.fillStyle = "#f9a8d4";
+    ctx.beginPath(); ctx.arc(0, -72, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-11, -82); ctx.lineTo(-15, -93); ctx.lineTo(-4, -85); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(11, -82); ctx.lineTo(15, -93); ctx.lineTo(4, -85); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Sparkle Eyes + Snout
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-5, -75, 2.2, 0, Math.PI * 2); ctx.arc(5, -75, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.fillRect(-6, -76.5, 1.5, 1.5); ctx.fillRect(4, -76.5, 1.5, 1.5);
+    ctx.fillStyle = "#f472b6"; ctx.beginPath(); ctx.ellipse(0, -68, 7, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#831843"; ctx.beginPath(); ctx.arc(-2.5, -68, 1.5, 0, Math.PI * 2); ctx.arc(2.5, -68, 1.5, 0, Math.PI * 2); ctx.fill();
+    // Sparkle stars around slim pig
+    ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif";
+    ctx.fillText("✨", -30, -56); ctx.fillText("✨", 18, -74);
+    ctx.restore();
+  }
+
+  /* ---- GOOD MORPH 3: 거지가 부자가 된다! (Patched Beggar -> Top-hat Billionaire with Gold!) ---- */
+  function drawBeggarToRich(cx, baseY, t, now) {
+    const lx = cx - 84, rx = cx + 68;
+    // Left: Beggar in patched ragged clothes + tin bowl
+    ctx.save();
+    ctx.translate(lx, baseY);
+    ctx.fillStyle = "#78716c"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-16, -38, 32, 38, 6); ctx.fill(); ctx.stroke();
+    // Cloth patch
+    ctx.fillStyle = "#a8a29e"; ctx.fillRect(-10, -24, 11, 10); ctx.strokeRect(-10, -24, 11, 10);
+    // Head & messy hair
+    ctx.fillStyle = "#fed7aa";
+    ctx.beginPath(); ctx.arc(0, -52, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#57534e";
+    ctx.beginPath(); ctx.arc(-8, -64, 7, 0, Math.PI * 2); ctx.arc(0, -67, 8, 0, Math.PI * 2); ctx.arc(9, -63, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-5, -53, 2, 0, Math.PI * 2); ctx.arc(5, -53, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(0, -43, 5, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    // Empty tin bowl
+    ctx.fillStyle = "#cbd5e1"; ctx.beginPath(); ctx.arc(22, -8, 9, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+
+    drawMorphArrow(cx - 10, baseY - 40, t);
+
+    // Right: Sparkling Billionaire in Tuxedo + Top Hat + Gold Coins!
+    const sc = 0.7 + 0.3 * easeOutBack(Math.min(1, t * 1.25));
+    ctx.save();
+    ctx.translate(rx, baseY);
+    ctx.scale(sc, sc);
+    // Pile of gold behind
+    ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.6;
+    [[-24,-6],[-16,-11],[22,-6],[28,-12]].forEach(([gx,gy]) => {
+      ctx.beginPath(); ctx.arc(gx, gy, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+    // Fancy Purple/Black Tuxedo + Gold Bowtie
+    ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-19, -46, 38, 46, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.moveTo(-8, -46); ctx.lineTo(8, -46); ctx.lineTo(0, -24); ctx.closePath(); ctx.fill();
+    // Gold Bowtie
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath(); ctx.moveTo(-8, -44); ctx.lineTo(0, -40); ctx.lineTo(-8, -36); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(8, -44); ctx.lineTo(0, -40); ctx.lineTo(8, -36); ctx.closePath(); ctx.fill();
+    // Head
+    ctx.fillStyle = "#fed7aa"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, -60, 15.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // Golden Monocle & Happy Grin
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-5, -62, 2.2, 0, Math.PI * 2); ctx.arc(6, -62, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(6, -62, 5.2, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(0, -54, 6, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+    // Tall Gentleman Top Hat!
+    ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#fde047"; ctx.lineWidth = 1.8;
+    ctx.fillRect(-13, -95, 26, 22); ctx.strokeRect(-13, -95, 26, 22);
+    ctx.fillRect(-20, -75, 40, 5); ctx.strokeRect(-20, -75, 40, 5);
+    ctx.fillStyle = "#facc15"; ctx.fillRect(-13, -80, 26, 5);
+    ctx.restore();
+  }
+
+  function drawMorphArrow(x, y, t) {
     ctx.save();
     ctx.translate(x, y);
+    ctx.fillStyle = "#fde047"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    const pulse = 1 + Math.sin(t * Math.PI) * 0.22;
+    ctx.scale(pulse, pulse);
+    ctx.beginPath();
+    ctx.moveTo(-14, -7); ctx.lineTo(2, -7); ctx.lineTo(2, -14);
+    ctx.lineTo(18, 0); ctx.lineTo(2, 14); ctx.lineTo(2, 7); ctx.lineTo(-14, 7);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
 
-    // Superhero Cape (good2)
-    if (st === "good2") {
-      ctx.fillStyle = "#e11d48"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(-18, 6); ctx.lineTo(-42, 26); ctx.lineTo(42, 26); ctx.lineTo(18, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+  /* ---- NORMAL & 5 HILARIOUS BAD MORPHS (왕점 · 수염 · 왕귀 · 기린목 · 반짝 대머리) ---- */
+  function drawManWithFunnyMorph(cx, baseY, st, t, easeP, now) {
+    ctx.save();
+    ctx.translate(cx, baseY);
+
+    // 1. Dynamic Neck Stretch (bad_neck)!
+    const neckH = st === "bad_neck" ? 10 + 48 * easeP : 10;
+    const bodyTop = -30;
+    const headY = bodyTop - neckH - 22;
+
+    // Shoulders / Shirt
+    ctx.fillStyle = "#38bdf8"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect(-24, bodyTop, 48, 30, [14, 14, 0, 0]); ctx.fill(); ctx.stroke();
+    // Shirt collar
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.moveTo(-10, bodyTop); ctx.lineTo(0, bodyTop + 12); ctx.lineTo(10, bodyTop); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Neck (stretches hilariously tall in bad_neck!)
+    ctx.fillStyle = "#fed7aa"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+    ctx.fillRect(-7, bodyTop - neckH - 4, 14, neckH + 8);
+    ctx.strokeRect(-7, bodyTop - neckH - 4, 14, neckH + 8);
+
+    // 2. Dynamic Ears (balloon HUGE & flap in bad_ears!)
+    const earScale = st === "bad_ears" ? 1 + 2.6 * easeP : 1;
+    const earFlap = st === "bad_ears" ? Math.sin(now * 0.015) * 0.16 : 0;
+    // Left Ear
+    ctx.save();
+    ctx.translate(-22, headY);
+    ctx.rotate(-earFlap);
+    ctx.fillStyle = "#fed7aa"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.ellipse(-4 * earScale, 0, 6 * earScale, 9 * earScale, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fda4af";
+    ctx.beginPath(); ctx.ellipse(-3 * earScale, 0, 3 * earScale, 5.5 * earScale, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // Right Ear
+    ctx.save();
+    ctx.translate(22, headY);
+    ctx.rotate(earFlap);
+    ctx.fillStyle = "#fed7aa"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.ellipse(4 * earScale, 0, 6 * earScale, 9 * earScale, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fda4af";
+    ctx.beginPath(); ctx.ellipse(3 * earScale, 0, 3 * earScale, 5.5 * earScale, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 3. Head Circle
+    ctx.fillStyle = "#fed7aa"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(0, headY, 23, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // 4. Hair OR Flying Wig -> Shiny Bald Head (bad_bald)!
+    if (st === "bad_bald") {
+      // Shiny gleam reflection on bald dome!
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath(); ctx.ellipse(-7, headY - 14, 7, 3.5, -0.45, 0, Math.PI * 2); ctx.fill();
+      // Twinkling sparkle stars on bald head!
+      const spSize = 11 + Math.sin(now * 0.015) * 3;
+      ctx.fillStyle = "#fde047"; ctx.font = `900 ${spSize}px sans-serif`; ctx.textAlign = "center";
+      ctx.fillText("✦", -10, headY - 18); ctx.fillText("✦", 12, headY - 22);
+      // Hair piece flying off to the upper right!
+      const flyX = 12 + t * 76;
+      const flyY = headY - 18 - Math.sin(t * Math.PI) * 28 - t * 10;
+      ctx.save();
+      ctx.translate(flyX, flyY);
+      ctx.rotate(t * 2.2);
+      ctx.fillStyle = "#451a03"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 17, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    } else {
+      // Neat normal brown hair
+      ctx.fillStyle = "#451a03"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, headY - 6, 22, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
 
-    // Body / Shoulders
-    ctx.fillStyle = st.startsWith("good") ? "#2563eb" : (st.startsWith("bad") ? "#475569" : "#38bdf8");
-    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.roundRect(-20, 8, 40, 22, 10); ctx.fill(); ctx.stroke();
-
-    // Explosion Afro Hair behind head (bad0) OR Disco Rainbow Afro (good3)
-    if (st === "bad0") {
-      ctx.fillStyle = "#1e293b";
-      [[-18,-22,14],[0,-28,16],[18,-22,14],[-24,-8,11],[24,-8,11]].forEach(([hx,hy,hr]) => {
-        ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
-      });
-    } else if (st === "good3") {
-      ctx.fillStyle = "#ec4899";
-      [[-18,-22,13],[0,-28,15],[18,-22,13],[-22,-8,11],[22,-8,11]].forEach(([hx,hy,hr]) => {
-        ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
-      });
-    }
-
-    // Head Base (soot gray for bad0, pale green for bad4, warm peach otherwise!)
-    ctx.fillStyle = st === "bad0" ? "#cbd5e1" : (st === "bad4" ? "#86efac" : "#fed7aa");
-    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.arc(0, -10, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-    // Rosy Cheeks
-    ctx.fillStyle = st.startsWith("bad") ? "rgba(100,116,139,0.45)" : "rgba(244,114,182,0.5)";
-    ctx.beginPath(); ctx.arc(-13, -4, 4, 0, Math.PI * 2); ctx.arc(13, -4, 4, 0, Math.PI * 2); ctx.fill();
-
-    // === HEAD ACCESSORIES & HILARIOUS FEATURES ===
+    // 5. Eyes & Mouth (Cheerful normal vs Funny surprised O-mouth)
     if (st === "normal") {
-      // Cute normal hair tuft
-      ctx.fillStyle = "#78350f";
-      ctx.beginPath(); ctx.arc(0, -24, 15, Math.PI, 0); ctx.fill();
-      // Eyes
       ctx.fillStyle = "#0f172a";
-      ctx.beginPath(); ctx.arc(-8, -12, 3, 0, Math.PI * 2); ctx.arc(8, -12, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#fff"; ctx.fillRect(-9, -13.5, 1.5, 1.5); ctx.fillRect(7, -13.5, 1.5, 1.5);
-      // Smile
+      ctx.beginPath(); ctx.arc(-8, headY - 2, 3, 0, Math.PI * 2); ctx.arc(8, headY - 2, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillRect(-9, -3.5 + headY, 1.5, 1.5); ctx.fillRect(7, -3.5 + headY, 1.5, 1.5);
       ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.arc(0, -6, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-    } else if (st === "good0") {
-      // Golden Crown Superstar!
-      ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(-16, -27); ctx.lineTo(-12, -44); ctx.lineTo(-4, -33); ctx.lineTo(0, -47); ctx.lineTo(4, -33); ctx.lineTo(12, -44); ctx.lineTo(16, -27); ctx.closePath(); ctx.fill(); ctx.stroke();
-      // Star Eyes!
-      ctx.fillStyle = "#f59e0b"; ctx.font = "900 13px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("★", -8, -8); ctx.fillText("★", 8, -8);
-      // Huge grin
-      ctx.fillStyle = "#e11d48"; ctx.beginPath(); ctx.arc(0, -3, 8, 0, Math.PI); ctx.fill();
-    } else if (st === "good1" || st === "good3") {
-      // Cool Hip-Hop / Disco Sunglasses!
+      ctx.beginPath(); ctx.arc(0, headY + 5, 6, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+    } else {
+      // Hilarious wide surprised eyes
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(-8, headY - 2, 5, 0, Math.PI * 2); ctx.arc(8, headY - 2, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#0f172a";
-      ctx.beginPath(); ctx.roundRect(-18, -18, 15, 9, 3); ctx.roundRect(3, -18, 15, 9, 3); ctx.fill();
-      ctx.fillRect(-3, -15, 6, 2.5);
-      ctx.fillStyle = "#38bdf8"; ctx.fillRect(-15, -16, 4, 2); ctx.fillRect(6, -16, 4, 2);
-      ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.arc(0, -4, 7, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-    } else if (st === "good2") {
-      // Superhero Mask!
-      ctx.fillStyle = "#e11d48";
-      ctx.beginPath(); ctx.roundRect(-19, -18, 38, 10, 5); ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.beginPath(); ctx.ellipse(-8, -13, 4.5, 2.8, 0, 0, Math.PI * 2); ctx.ellipse(8, -13, 4.5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.arc(0, -3, 7, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-    } else if (st === "good4") {
-      // Genius Wizard Hat!
-      ctx.fillStyle = "#6d28d9"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(0, -27, 25, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-14, -27); ctx.lineTo(2, -54); ctx.lineTo(14, -27); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#fde047"; ctx.font = "900 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("★", 0, -35);
-      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-8, -12, 3, 0, Math.PI * 2); ctx.arc(8, -12, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, -4, 6, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-    } else if (st === "bad0") {
-      // Soot-stained shocked bomb face!
-      ctx.fillStyle = "#fff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(-8, -12, 5.5, 0, Math.PI * 2); ctx.arc(8, -12, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-8, -12, 1.8, 0, Math.PI * 2); ctx.arc(8, -12, 1.8, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(0, -1, 5, 6, 0, 0, Math.PI * 2); ctx.fill();
-    } else if (st === "bad1") {
-      // Giant Unibrow + Big Mole + Snot Bubble!
+      ctx.beginPath(); ctx.arc(-8, headY - 2, 1.9, 0, Math.PI * 2); ctx.arc(8, headY - 2, 1.9, 0, Math.PI * 2); ctx.fill();
+      // Surprised O mouth
+      ctx.fillStyle = "#be123c";
+      ctx.beginPath(); ctx.ellipse(0, headY + 9, 4.5, 5.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    // 6. Giant Comical Mole with 2 Curly Hairs (bad_mole)!
+    if (st === "bad_mole") {
+      const mr = 7.2 * Math.max(0.1, easeP);
+      const mx = 11, my = headY + 7;
       ctx.fillStyle = "#0f172a";
-      ctx.fillRect(-16, -20, 32, 5.5); // MEGA UNIBROW!
-      ctx.fillStyle = "#fff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.arc(-8, -11, 4.5, 0, Math.PI * 2); ctx.arc(8, -11, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-7, -11, 1.8, 0, Math.PI * 2); ctx.arc(7, -11, 1.8, 0, Math.PI * 2); ctx.fill();
-      // Giant Mole on cheek!
-      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(12, 0, 3.8, 0, Math.PI * 2); ctx.fill();
-      // Snot drop!
-      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.ellipse(3, -3, 3.2, 5.5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-7, 4); ctx.lineTo(7, 2); ctx.stroke();
-    } else if (st === "bad2") {
-      // Clown Red Nose + 3-tier Cartoon Head Bump!
-      ctx.fillStyle = "#fca5a5"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(0, -33, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, -42, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(0, -7, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(-11, -16); ctx.lineTo(-5, -12); ctx.lineTo(-11, -10); ctx.moveTo(11, -16); ctx.lineTo(5, -12); ctx.lineTo(11, -10); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, 5, 6, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
-    } else if (st === "bad3") {
-      // Red Chicken Comb on Head + Yellow Beak!
-      ctx.fillStyle = "#ef4444"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(-7, -32, 6, 0, Math.PI * 2); ctx.arc(0, -36, 7, 0, Math.PI * 2); ctx.arc(7, -32, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-8, -13, 3, 0, Math.PI * 2); ctx.arc(8, -13, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.moveTo(-7, -6); ctx.lineTo(7, -6); ctx.lineTo(0, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (st === "bad4") {
-      // Alien Antennae + Spinning Dizzy Eyes!
-      ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(-10, -29); ctx.lineTo(-18, -44); ctx.moveTo(10, -29); ctx.lineTo(18, -44); ctx.stroke();
-      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(-18, -45, 4.5, 0, Math.PI * 2); ctx.arc(18, -45, 4.5, 0, Math.PI * 2); ctx.fill();
-      // Spinning X eyes
-      ctx.save(); ctx.translate(-8, -12); ctx.rotate(t * 0.01);
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(-4, -4); ctx.lineTo(4, 4); ctx.moveTo(4, -4); ctx.lineTo(-4, 4); ctx.stroke();
+      ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.beginPath(); ctx.arc(mx - 2, my - 2, mr * 0.28, 0, Math.PI * 2); ctx.fill();
+      // 2 silly bouncy hairs sticking out of the giant mole!
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(mx + mr * 0.4, my - mr * 0.4);
+      ctx.quadraticCurveTo(mx + 14, my - 12, mx + 20, my - 4);
+      ctx.moveTo(mx + mr * 0.5, my + mr * 0.2);
+      ctx.quadraticCurveTo(mx + 16, my + 4, mx + 19, my + 12);
+      ctx.stroke();
+    }
+
+    // 7. Giant Bushy Mustache & Beard Sprouting (bad_beard)!
+    if (st === "bad_beard") {
+      const bs = Math.max(0.1, easeP);
+      ctx.save();
+      ctx.translate(0, headY + 10);
+      ctx.scale(bs, bs);
+      // Full fluffy chin beard!
+      ctx.fillStyle = "#451a03"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(-13, 4, 9, 0, Math.PI * 2);
+      ctx.arc(13, 4, 9, 0, Math.PI * 2);
+      ctx.arc(-7, 13, 10, 0, Math.PI * 2);
+      ctx.arc(7, 13, 10, 0, Math.PI * 2);
+      ctx.arc(0, 19, 11, 0, Math.PI * 2);
+      ctx.fill();
+      // Giant curly handlebar mustache!
+      ctx.fillStyle = "#290f02";
+      ctx.beginPath(); ctx.ellipse(-12, -3, 13, 5.5, -0.18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(12, -3, 13, 5.5, 0.18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.restore();
-      ctx.save(); ctx.translate(8, -12); ctx.rotate(-t * 0.01);
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(-4, -4); ctx.lineTo(4, 4); ctx.moveTo(4, -4); ctx.lineTo(-4, 4); ctx.stroke();
-      ctx.restore();
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(-8, 2); ctx.quadraticCurveTo(-4, -3, 0, 2); ctx.quadraticCurveTo(4, 7, 8, 2); ctx.stroke();
     }
 
     ctx.restore();
@@ -1506,7 +1684,7 @@
 
   requestAnimationFrame(renderLab);
 
-  /* ================= GAMEPLAY LOGIC (3 MODES + PROPER COMPLETION + RESIZE-SAFE ARROWS) ================= */
+  /* ================= GAMEPLAY LOGIC ================= */
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -1516,7 +1694,7 @@
     return a;
   }
 
-  let selectedMode = "quiz"; // quiz | spell | match
+  let selectedMode = "quiz";
   let selectedCount = 10;
   let deck = [];
   let qi = 0;
@@ -1527,20 +1705,17 @@
   let wrongs = [];
   let locked = false;
 
-  // Spelling state
-  let spMode = "tile"; // tile | key
+  let spMode = "tile";
   let spTyped = [];
   let spUsedTiles = [];
   let spTriedWrong = false;
 
-  // Match state (4 pairs per round!)
   let matchRounds = [];
   let matchRoundIdx = 0;
   let mSelLeft = null;
   let mPairsDone = 0;
-  let matchedConnections = []; // [{ lEl, rEl }] for resize-safe arrow redrawing
+  let matchedConnections = [];
 
-  // Build built-in QWERTY keyboard once
   (function buildQwerty() {
     const rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
     const box = document.getElementById("spQwerty");
@@ -1558,7 +1733,6 @@
     });
   })();
 
-  // Build 30-word dictionary once
   (function buildDict() {
     const body = document.getElementById("dictBody");
     FAM.forEach((f, i) => {
@@ -1586,10 +1760,10 @@
   function startGame(mode, count, customDeck) {
     selectedMode = mode;
     selectedCount = count;
-    const pool = customDeck && customDeck.length ? shuffle(customDeck) : shuffle(FAM).slice(0, count);
-    deck = pool;
+    deck = customDeck && customDeck.length ? shuffle(customDeck) : shuffle(FAM).slice(0, count);
     qi = 0; score = 0; combo = 0; maxCombo = 0; okCnt = 0; wrongs = []; locked = false;
-    charState = "normal"; smokePuffs = []; confetti = [];
+    charState = "normal"; morphT = 0; confetti = []; goldCoins = [];
+    hideStamp();
 
     document.getElementById("dualCards").style.display = mode === "match" ? "none" : "grid";
     document.getElementById("paneQuiz").classList.toggle("act", mode === "quiz");
@@ -1639,7 +1813,9 @@
     locked = false;
     spTriedWrong = false;
     charState = "normal";
-    setMoodUI("두근두근! 어떻게 변신할까?", null);
+    morphT = 0;
+    hideStamp();
+    setMoodUI("두근두근! 어떻게 변신할까요?", null);
     updateHud();
 
     document.getElementById("btnNext").style.display = "none";
@@ -1653,9 +1829,9 @@
     rwEl.textContent = "?";
     rwEl.classList.remove("solved");
     document.getElementById("rKor").textContent = cur.rk;
-    document.getElementById("rPron").textContent = "정답을 맞춰 변신!";
+    document.getElementById("rPron").textContent = "정답을 맞혀 변신!";
     document.getElementById("rPron").onclick = null;
-    document.getElementById("fbTxt").textContent = `💡 "${cur.lw}"의 ${cur.rp}형으로 변신시켜 주세요!`;
+    document.getElementById("fbTxt").textContent = `💡 "${cur.lw}"의 ${cur.rp}형으로 변신시켜 보세요!`;
 
     if (selectedMode === "quiz") {
       const g = document.getElementById("qGrid");
@@ -1698,15 +1874,15 @@
       if (!spTriedWrong) okCnt++;
       const pt = 100 + Math.min(150, (combo - 1) * 25);
       score += pt;
-      playComicWinSfx(combo);
-      triggerMorphFX(true, qi + okCnt);
+      playWinSfx(combo);
+      triggerMorphFX(true);
       document.getElementById("fbTxt").textContent = `🎉 변신 성공! (+${pt} PT) · ${cur.tip}`;
     } else {
       combo = 0;
       if (!wrongs.includes(cur)) wrongs.push(cur);
-      playComicFailSfx();
-      triggerMorphFX(false, qi + wrongs.length);
-      document.getElementById("fbTxt").textContent = `💥 변신 실패! 정답: [${cur.rw}] · ${cur.tip}`;
+      playFunnyBoingSfx();
+      triggerMorphFX(false);
+      document.getElementById("fbTxt").textContent = `😆 아쉽네요! 정답은 [${cur.rw}] · ${cur.tip}`;
     }
     updateHud();
     speakEn(cur.rw);
@@ -1717,7 +1893,7 @@
 
   /* ================= MODE 2: SPELLING ================= */
   function setupSpelling(cur) {
-    spTyped = [cur.rw[0]]; // Starter first letter
+    spTyped = [cur.rw[0]];
     spUsedTiles = [];
     renderSpellSlots(cur.rw);
 
@@ -1770,10 +1946,10 @@
         spTriedWrong = true;
         combo = 0;
         if (!wrongs.includes(cur)) wrongs.push(cur);
-        playComicFailSfx();
-        triggerMorphFX(false, qi + spTyped.length);
+        playFunnyBoingSfx();
+        triggerMorphFX(false);
         updateHud();
-        document.getElementById("fbTxt").textContent = `💥 펑!! "${guess}"은(는) 틀렸어요! ⌫ 지우고 다시 조립하거나 💡힌트를 쓰세요!`;
+        document.getElementById("fbTxt").textContent = `😆 "${guess}"은(는) 틀렸어요! ⌫ 지우고 다시 시도하거나 💡힌트를 눌러 보세요!`;
       }
     }
   }
@@ -1790,7 +1966,6 @@
   document.getElementById("swHint").addEventListener("click", () => {
     if (locked || selectedMode !== "spell") return;
     const cur = deck[qi];
-    // Trim any wrong suffix first so hint always guides accurately!
     while (spTyped.length > 1 && !cur.rw.startsWith(spTyped.join(""))) {
       spTyped.pop();
       const old = spUsedTiles.pop();
@@ -1820,7 +1995,7 @@
     if (selectedMode === "spell" && !locked) setupSpelling(deck[qi]);
   });
 
-  /* ================= MODE 3: ARROW MATCHING (RESIZE-SAFE!) ================= */
+  /* ================= MODE 3: ARROW MATCHING ================= */
   function loadMatchRound() {
     if (matchRoundIdx >= matchRounds.length) {
       showResult();
@@ -1831,12 +2006,14 @@
     mPairsDone = 0;
     matchedConnections = [];
     charState = "normal";
-    setMoodUI("화살표로 짝을 맞춰 변신시켜줘!", null);
+    morphT = 0;
+    hideStamp();
+    setMoodUI("화살표로 짝을 연결해 변신시켜요!", null);
     updateHud();
 
     document.getElementById("mSvg").innerHTML = "";
     document.getElementById("btnNext").style.display = "none";
-    document.getElementById("fbTxt").textContent = `🏹 라운드 ${matchRoundIdx + 1}: 짝이 맞는 단어 ${batch.length}쌍을 화살표로 연결!`;
+    document.getElementById("fbTxt").textContent = `🏹 라운드 ${matchRoundIdx + 1}: 짝이 맞는 단어 ${batch.length}쌍을 화살표로 연결하세요!`;
 
     const ml = document.getElementById("mLeft");
     const mr = document.getElementById("mRight");
@@ -1877,11 +2054,11 @@
           okCnt++;
           const pt = 100 + Math.min(100, (combo - 1) * 20);
           score += pt;
-          playComicWinSfx(combo);
-          triggerMorphFX(true, okCnt);
+          playWinSfx(combo);
+          triggerMorphFX(true);
           speakEn(item.rw);
           updateHud();
-          document.getElementById("fbTxt").textContent = `🎉 찰떡 연결! ${item.lw} → ${item.rw} (+${pt} PT)`;
+          document.getElementById("fbTxt").textContent = `🎉 정확히 연결! ${item.lw} → ${item.rw} (+${pt} PT)`;
           if (mPairsDone >= batch.length) {
             const nb = document.getElementById("btnNext");
             nb.textContent = (matchRoundIdx + 1 >= matchRounds.length) ? "🏆 결과 보기 ▶" : "다음 라운드 ▶";
@@ -1892,10 +2069,10 @@
           if (!wrongs.includes(mSelLeft.item)) wrongs.push(mSelLeft.item);
           d.classList.add("err");
           setTimeout(() => d.classList.remove("err"), 450);
-          playComicFailSfx();
-          triggerMorphFX(false, wrongs.length);
+          playFunnyBoingSfx();
+          triggerMorphFX(false);
           updateHud();
-          document.getElementById("fbTxt").textContent = `💥 삐익! "${mSelLeft.item.lw}"의 짝이 아니에요! 다시 연결!`;
+          document.getElementById("fbTxt").textContent = `😆 "${mSelLeft.item.lw}"의 짝이 아니에요! 다시 연결해 보세요!`;
         }
       });
       mr.appendChild(d);
@@ -1942,16 +2119,16 @@
 
     if (wrongs.length === 0) {
       document.getElementById("resEmoji").textContent = "👑";
-      document.getElementById("resTitle").textContent = "PERFECT! 품사 변신 슈퍼스타!";
-      document.getElementById("resSub").textContent = "폭탄머리 한 번 없이 100% 완벽하게 변신 성공!";
+      document.getElementById("resTitle").textContent = "PERFECT! 품사 변신 박사!";
+      document.getElementById("resSub").textContent = "단 한 번의 실수도 없이 모든 단어를 멋지게 변신시켰어요!";
     } else if (pct >= 75) {
-      document.getElementById("resEmoji").textContent = "😎";
-      document.getElementById("resTitle").textContent = "변신 실험 대성공!";
-      document.getElementById("resSub").textContent = "멋지게 완주했어요! 폭발했던 단어만 한 번 더 챙겨봐요!";
+      document.getElementById("resEmoji").textContent = "🎉";
+      document.getElementById("resTitle").textContent = "변신 챌린지 대성공!";
+      document.getElementById("resSub").textContent = "아주 잘했어요! 틀렸던 단어만 한 번 더 복습해 볼까요?";
     } else {
-      document.getElementById("resEmoji").textContent = "🤪";
-      document.getElementById("resTitle").textContent = "웃음 폭발 변신 완료!";
-      document.getElementById("resSub").textContent = "기계가 조금 과열됐네요! 오답 복습하고 완벽 변신 도전!";
+      document.getElementById("resEmoji").textContent = "😄";
+      document.getElementById("resTitle").textContent = "재미있는 변신쇼 완료!";
+      document.getElementById("resSub").textContent = "웃긴 변신이 많았네요! 오답 복습 후 다시 도전해 보세요!";
     }
 
     document.getElementById("rScore").textContent = `${score.toLocaleString()} PT`;
@@ -1961,10 +2138,10 @@
     const wb = document.getElementById("wrongBox");
     const rwBtn = document.getElementById("btnRetryWrong");
     if (wrongs.length === 0) {
-      wb.innerHTML = "<div style=\"text-align:center;padding:28px 10px;color:#4ade80;font-size:15px;font-weight:900;\">✨ 폭발 0회! 중등 고난도 파생어 완벽 마스터!</div>";
+      wb.innerHTML = "<div style=\"text-align:center;padding:28px 10px;color:#4ade80;font-size:15px;font-weight:900;\">✨ 오답 0개! 중등 고난도 파생어를 완벽하게 마스터했어요!</div>";
       rwBtn.style.display = "none";
     } else {
-      wb.innerHTML = `<div style="color:#fda4af;font-weight:900;font-size:13px;margin-bottom:7px;">💥 폭발했던 파생어 복습 (${wrongs.length}개)</div>` +
+      wb.innerHTML = `<div style="color:#fda4af;font-weight:900;font-size:13px;margin-bottom:7px;">📝 틀렸던 파생어 복습 (${wrongs.length}개)</div>` +
         wrongs.map(f => `<div class="w-item"><div><b>${f.lw} (${f.lk}) → ${f.rw} (${f.rk})</b></div><div style="color:#cbd5e1;font-size:11.5px;margin-top:2px;">💡 ${f.tip}</div></div>`).join("");
       rwBtn.style.display = "block";
     }
