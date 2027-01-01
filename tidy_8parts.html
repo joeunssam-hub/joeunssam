@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="8품사 정리정돈" />
 <title>이제, 영어교육전문가에게! 조은쌤클래스 - 8품사 단어 정리정돈</title>
 <style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
 <script>
@@ -16,168 +19,1606 @@
 })();
 </script>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
-  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;}
-  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#e0f2fe 0%,#fef9c3 100%);overflow:hidden;color:#0f172a;}
-  .top{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#0369a1;color:#fff;gap:6px;}
-  .mbtn{padding:4px 9px;border-radius:8px;border:1.5px solid #bae6fd;background:#0284c7;color:#e0f2fe;font-size:11.5px;font-weight:900;cursor:pointer;}
-  .mbtn.act{background:#fde047;color:#0f172a;border-color:#fff;}
+  :root {
+    --sky: #e0f2fe;
+    --cream: #fffbeb;
+    --blue: #0284c7;
+    --blue-dark: #0369a1;
+    --gold: #facc15;
+    --green: #16a34a;
+    --red: #e11d48;
+    --ink: #0f172a;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+  }
+  #app {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%);
+    box-shadow: 0 0 42px rgba(2, 132, 199, 0.4);
+  }
+  #app.room-shake {
+    animation: roomShake 0.36s ease;
+  }
+  @keyframes roomShake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+  }
 
-  .main{flex:1 1 auto;min-height:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:9px;}
-  .prog-wrap{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#0369a1;}
-  .pbar{flex:1;height:10px;background:#fff;border:2px solid #0284c7;border-radius:99px;overflow:hidden;}
-  .pfill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#22c55e);transition:width .3s;}
+  /* Brand Banner */
+  .brand-bar {
+    flex: 0 0 auto;
+    background: linear-gradient(90deg, #075985 0%, #0284c7 50%, #0369a1 100%);
+    color: #fff;
+    padding: max(6px, env(safe-area-inset-top)) 8px 6px;
+    font-size: clamp(11px, 3.1vw, 13.5px);
+    font-weight: 900;
+    border-bottom: 2.5px solid #fde047;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+    white-space: nowrap;
+  }
+  .brand-back {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1.5px solid rgba(253, 224, 71, 0.85);
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+  }
+  .brand-title span { color: #fde047; }
+  .brand-spacer { width: 54px; flex-shrink: 0; }
 
-  .word-card{background:#fff;border:3.5px solid #0284c7;border-radius:20px;padding:18px 12px;text-align:center;box-shadow:0 6px 0 rgba(2,132,199,0.25);}
-  .w-en{font-size:clamp(34px,10vw,46px);font-weight:900;color:#0f172a;line-height:1.1;}
-  .w-ko{font-size:16px;font-weight:800;color:#475569;margin-top:5px;}
-  .w-ex{font-size:12.5px;font-weight:700;color:#0369a1;background:#e0f2fe;display:inline-block;padding:4px 10px;border-radius:99px;margin-top:7px;}
+  .screen {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .screen.active { display: flex; }
 
-  .bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 auto;align-content:center;}
-  .bin{padding:12px 6px;border-radius:14px;border:2.5px solid #0f172a;background:#fff;color:#0f172a;font-size:15px;font-weight:900;box-shadow:0 4px 0 #0f172a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;}
-  .bin small{font-size:10.5px;color:#64748b;font-weight:700;}
-  .bin:active:not(:disabled){transform:translateY(2px);}
-  .bin.ok{background:#22c55e;color:#fff;}
-  .bin.ok small{color:#dcfce7;}
-  .bin.ng{background:#ef4444;color:#fff;}
-  .bin.ng small{color:#fee2e2;}
+  /* ================= START SCREEN ================= */
+  #startScreen {
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #fef3c7 100%);
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-card {
+    background: #ffffff;
+    border: 3.5px solid #0284c7;
+    border-radius: 22px;
+    padding: 13px 12px;
+    text-align: center;
+    box-shadow: 0 6px 0 rgba(3, 105, 161, 0.25);
+  }
+  .hero-art {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #0284c7, #16a34a);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .hero-card h1 {
+    margin: 2px 0 4px;
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 900;
+    color: #0c4a6e;
+    line-height: 1.18;
+  }
+  .hero-card p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #475569;
+    font-weight: 700;
+    line-height: 1.38;
+  }
+  .hero-chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .hchip {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    border: 1.5px solid #7dd3fc;
+    color: #0369a1;
+  }
 
-  .fb{background:#0f172a;color:#fde047;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;text-align:center;min-height:40px;display:flex;align-items:center;justify-content:center;}
+  .mode-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sec-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: #0369a1;
+    padding-left: 4px;
+  }
+  .mode-btn {
+    width: 100%;
+    background: #ffffff;
+    border: 2.5px solid #94a3b8;
+    border-radius: 15px;
+    padding: 10px 12px;
+    color: var(--ink);
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(15, 23, 42, 0.14);
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .mode-btn:active { transform: scale(0.98); }
+  .mode-btn.sel {
+    background: #fefce8;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25), 0 4px 0 #0284c7;
+  }
+  .mode-btn b { display: block; font-size: 14px; font-weight: 900; color: #0f172a; }
+  .mode-btn.sel b { color: #0369a1; }
+  .mode-btn small { display: block; font-size: 11px; color: #64748b; margin-top: 2px; font-weight: 700; }
+  .mpill {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .mode-btn.sel .mpill { background: #0284c7; color: #fff; }
+
+  .start-actions { display: flex; flex-direction: column; gap: 7px; }
+  .btn-clean-go {
+    width: 100%;
+    padding: 15px 12px;
+    border-radius: 16px;
+    border: 3px solid #0f172a;
+    background: linear-gradient(90deg, #0284c7 0%, #16a34a 100%);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #0f172a;
+    cursor: pointer;
+  }
+  .btn-clean-go:active { transform: translateY(2px); box-shadow: 0 2px 0 #0f172a; }
+  .btn-guide {
+    width: 100%;
+    padding: 10px;
+    border-radius: 13px;
+    border: 2px solid #0284c7;
+    background: #fff;
+    color: #0369a1;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* ================= GAME SCREEN ================= */
+  .hud {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: #0f172a;
+    color: #fff;
+    gap: 4px;
+    z-index: 20;
+  }
+  .hud-g { display: flex; align-items: center; gap: 4px; }
+  .hpill {
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    border-radius: 9px;
+    padding: 3px 7px;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .hpill.sc { color: #fde047; border-color: rgba(253, 224, 71, 0.55); }
+  .hpill.cb { background: linear-gradient(90deg, #f59e0b, #16a34a); border-color: #fde047; color: #fff; display: none; }
+  .hpill.cb.show { display: inline-block; }
+  .hbtn {
+    background: #334155;
+    border: 1.5px solid #64748b;
+    color: #fff;
+    border-radius: 9px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hbtn.off { background: #1e293b; color: #94a3b8; border-color: #334155; }
+
+  /* Animated Messy-to-Sparkling Room Canvas */
+  .room-stage {
+    position: relative;
+    flex: 0 0 clamp(128px, 24dvh, 174px);
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 3px solid #0284c7;
+    background: #fef3c7;
+  }
+  #roomCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .room-overlay-top {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .clean-meter {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1.5px solid #fde047;
+    border-radius: 999px;
+    padding: 3px 9px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cm-bar {
+    width: 58px;
+    height: 7px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .cm-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #4ade80, #fde047);
+    transition: width 0.35s ease;
+  }
+  .room-grade {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1.5px solid #7dd3fc;
+    color: #7dd3fc;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 900;
+  }
+  .room-shout {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%) scale(0.5);
+    font-size: clamp(20px, 6.2vw, 28px);
+    font-weight: 900;
+    color: #fde047;
+    text-shadow: 0 3px 0 #075985, 0 0 14px rgba(15, 23, 42, 0.65);
+    -webkit-text-stroke: 1px #0f172a;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 8;
+    transition: all 0.2s cubic-bezier(.18,.89,.32,1.28);
+  }
+  .room-shout.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .room-shout.bad { color: #fda4af; text-shadow: 0 3px 0 #881337; }
+
+  /* Auto-advance Feedback Toast on bottom of Room Canvas */
+  .fb-toast {
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    bottom: 6px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 2px solid #4ade80;
+    border-radius: 12px;
+    padding: 6px 9px;
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+    z-index: 15;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  .fb-toast.show { display: flex; }
+  .fb-toast.bad { border-color: #fb7185; }
+  .ft-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .ft-title { font-size: 12.5px; font-weight: 900; color: #4ade80; }
+  .fb-toast.bad .ft-title { color: #fda4af; }
+  .ft-tip { font-size: 11.5px; font-weight: 700; color: #e2e8f0; line-height: 1.28; }
+  .ft-bar { height: 3.5px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; }
+  .ft-fill { height: 100%; width: 100%; background: #fde047; transform-origin: left; }
+
+  /* Word Card + Colorful Storage Drawers Area */
+  .work-zone {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 7px 10px max(9px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 7px;
+  }
+
+  .item-card {
+    flex: 0 0 auto;
+    background: #ffffff;
+    border: 3px solid #0284c7;
+    border-radius: 17px;
+    padding: 8px 11px 9px;
+    text-align: center;
+    box-shadow: 0 4px 0 rgba(2, 132, 199, 0.28);
+    position: relative;
+  }
+  .ic-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1px;
+  }
+  .ic-num {
+    background: #0f172a;
+    color: #fde047;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .ic-pron {
+    background: #e0f2fe;
+    border: 1.5px solid #0284c7;
+    color: #0369a1;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .ic-word-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ic-word {
+    font-size: clamp(27px, 8.2vw, 37px);
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .ic-ko {
+    font-size: clamp(14px, 4vw, 16.5px);
+    font-weight: 800;
+    color: #475569;
+  }
+  .ic-ctx {
+    margin-top: 4px;
+    font-size: clamp(12.5px, 3.6vw, 14.5px);
+    font-weight: 800;
+    color: #0369a1;
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    border-radius: 9px;
+    padding: 4px 9px;
+    display: inline-block;
+    line-height: 1.25;
+  }
+  .ic-ctx u {
+    text-decoration: none;
+    background: #fef08a;
+    color: #0f172a;
+    padding: 0 4px;
+    border-radius: 4px;
+    border-bottom: 2.5px solid #ea580c;
+  }
+
+  /* Storage Cabinet Drawers Grid */
+  .cabinet {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    align-content: center;
+  }
+  .cabinet.mode-8 {
+    gap: 5.5px;
+    align-content: stretch;
+  }
+  .drawer {
+    position: relative;
+    border-radius: 14px;
+    border: 2.5px solid #0f172a;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 10px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0f172a;
+    transition: transform 0.08s, background 0.15s;
+    overflow: hidden;
+  }
+  .cabinet.mode-8 .drawer {
+    padding: 6px 4px 5px;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 #0f172a;
+  }
+  .drawer::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    width: 28px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(15, 23, 42, 0.22);
+  }
+  .cabinet.mode-8 .drawer::before { top: 3px; width: 22px; height: 3px; }
+  .drawer:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0f172a; }
+  .drawer:disabled { cursor: default; }
+
+  .d-title {
+    font-size: clamp(14.5px, 4.3vw, 17.5px);
+    font-weight: 900;
+    margin-top: 3px;
+  }
+  .cabinet.mode-8 .d-title { font-size: clamp(13px, 3.8vw, 15.5px); margin-top: 2px; }
+  .d-sub {
+    font-size: clamp(10.5px, 3vw, 12px);
+    font-weight: 700;
+    color: #475569;
+    line-height: 1.15;
+  }
+  .cabinet.mode-8 .d-sub { font-size: clamp(9.5px, 2.7vw, 11px); }
+
+  .drawer[data-p="명사"]   { background: linear-gradient(180deg, #eff6ff, #dbeafe); border-color: #1d4ed8; }
+  .drawer[data-p="동사"]   { background: linear-gradient(180deg, #fef2f2, #fee2e2); border-color: #dc2626; }
+  .drawer[data-p="형용사"] { background: linear-gradient(180deg, #f0fdf4, #dcfce7); border-color: #16a34a; }
+  .drawer[data-p="부사"]   { background: linear-gradient(180deg, #fffbeb, #fef3c7); border-color: #d97706; }
+  .drawer[data-p="대명사"] { background: linear-gradient(180deg, #faf5ff, #f3e8ff); border-color: #7c3aed; }
+  .drawer[data-p="전치사"] { background: linear-gradient(180deg, #ecfeff, #cffafe); border-color: #0891b2; }
+  .drawer[data-p="접속사"] { background: linear-gradient(180deg, #fdf2f8, #fce7f3); border-color: #db2777; }
+  .drawer[data-p="감탄사"] { background: linear-gradient(180deg, #fff7ed, #ffedd5); border-color: #ea580c; }
+
+  .drawer.ok {
+    background: linear-gradient(180deg, #4ade80, #16a34a) !important;
+    border-color: #14532d !important;
+    color: #fff !important;
+  }
+  .drawer.ok .d-sub { color: #dcfce7 !important; }
+  .drawer.ng {
+    background: linear-gradient(180deg, #fb7185, #e11d48) !important;
+    border-color: #881337 !important;
+    color: #fff !important;
+  }
+  .drawer.ng .d-sub { color: #ffe4e6 !important; }
+
+  /* ================= RESULT SCREEN ================= */
+  #resultScreen {
+    background: linear-gradient(180deg, #0c4a6e 0%, #0f172a 100%);
+    color: #fff;
+    padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-card {
+    background: rgba(15, 23, 42, 0.8);
+    border: 2.5px solid #fde047;
+    border-radius: 20px;
+    padding: 15px 12px;
+    text-align: center;
+  }
+  .res-card h2 { margin: 4px 0; font-size: 21px; font-weight: 900; color: #fde047; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .rstat {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    padding: 8px 4px;
+  }
+  .rstat small { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
+  .rstat b { font-size: 17px; color: #fff; }
+  .wrong-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(15, 23, 42, 0.68);
+    border: 1.5px solid rgba(125, 211, 252, 0.35);
+    border-radius: 15px;
+    padding: 10px;
+  }
+  .w-item {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .w-item b { color: #fde047; }
+  .res-actions { display: flex; flex-direction: column; gap: 7px; }
+  .rbtn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2px solid #fde047;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  /* ================= 8-PARTS GUIDE MODAL ================= */
+  .modal-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.84);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-height: 84dvh;
+    background: #fff;
+    color: var(--ink);
+    border: 3.5px solid #0284c7;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-head {
+    background: #075985;
+    color: #fde047;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .modal-body {
+    padding: 10px 12px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 1.38;
+  }
+  .g-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 8px;
+  }
+  .g-card b { display: block; font-size: 13px; color: #0369a1; margin-bottom: 2px; }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#0369a1 0%,#0284c7 50%,#0369a1 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
-  <div class="top">
-    <div style="display:flex;gap:5px;">
-      <button class="mbtn act" data-m="4">📦 기초 4품사</button>
-      <button class="mbtn" data-m="8">🧹 전체 8품사</button>
-    </div>
-    <span style="font-size:12.5px;font-weight:900;color:#fde047;" id="sc">0 PT</span>
+  <div class="brand-bar">
+    <a class="brand-back" href="index.html">◀ 메뉴판</a>
+    <div class="brand-title">이제, 영어교육전문가에게! <span>조은쌤클래스</span></div>
+    <span class="brand-spacer"></span>
   </div>
 
-  <div class="main">
-    <div class="prog-wrap">
-      <span>🧹 정리율</span>
-      <div class="pbar"><div class="pfill" id="pFill"></div></div>
-      <span id="pTxt">0/16</span>
+  <!-- ================= START SCREEN ================= -->
+  <section id="startScreen" class="screen active">
+    <div class="hero-card">
+      <div class="hero-art">
+        <svg width="96" height="62" viewBox="0 0 110 70" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="14" width="38" height="44" rx="4" fill="#fde68a" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="6" y1="28" x2="44" y2="28" stroke="#0f172a" stroke-width="2"/>
+          <line x1="6" y1="43" x2="44" y2="43" stroke="#0f172a" stroke-width="2"/>
+          <rect x="12" y="17" width="8" height="10" rx="2" fill="#3b82f6"/>
+          <rect x="22" y="17" width="8" height="10" rx="2" fill="#ef4444"/>
+          <rect x="32" y="17" width="8" height="10" rx="2" fill="#22c55e"/>
+          <rect x="12" y="31" width="12" height="11" rx="2" fill="#f59e0b"/>
+          <rect x="27" y="31" width="11" height="11" rx="2" fill="#a855f7"/>
+          <polygon points="64,34 68,24 74,32" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="94,34 90,24 84,32" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+          <ellipse cx="79" cy="46" rx="24" ry="13" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+          <ellipse cx="79" cy="43" rx="19" ry="9" fill="#38bdf8"/>
+          <circle cx="72" cy="42" r="2.2" fill="#0f172a"/><circle cx="86" cy="42" r="2.2" fill="#0f172a"/>
+          <path d="M75 46 Q79 49 83 46" stroke="#0f172a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <text x="50" y="22" font-size="16">✨</text>
+          <text x="94" y="22" font-size="14">⭐</text>
+        </svg>
+      </div>
+      <div class="hero-badge">TIDY WORDS · 8품사 방 대청소!</div>
+      <h1>🧹 8품사 단어 정리정돈!</h1>
+      <p>어질러진 영어 방의 단어를 알맞은 품사 정리함에 쏙!<br>정답을 맞힐수록 난장판 방이 반짝반짝 깨끗해져요!</p>
+      <div class="hero-chips">
+        <span class="hchip">🏠 실시간 방 변신</span>
+        <span class="hchip">🤖 로봇청소기 출동</span>
+        <span class="hchip">💬 예문 속 품사 판별</span>
+      </div>
     </div>
 
-    <div class="word-card">
-      <div class="w-en" id="wEn">apple</div>
-      <div class="w-ko" id="wKo">사과</div>
-      <div class="w-ex" id="wEx">이 단어를 알맞은 품사 상자에 정리하세요!</div>
+    <div class="mode-list" id="modeList">
+      <div class="sec-label">🗂️ 청소할 방을 선택하세요 (총 40개 예문 완비)</div>
+      <button class="mode-btn sel" data-m="basic4">
+        <div>
+          <b>📦 기초 4품사 방 청소 (16단어)</b>
+          <small>명사 · 동사 · 형용사 · 부사 4대 핵심 품사 정복!</small>
+        </div>
+        <span class="mpill">추천 · 4품사</span>
+      </button>
+      <button class="mode-btn" data-m="all8">
+        <div>
+          <b>🏠 전체 8품사 대청소 (27단어)</b>
+          <small>명·동·형·부 + 대명사·전치사·접속사·감탄사 8개 서랍장!</small>
+        </div>
+        <span class="mpill">전체 · 8품사</span>
+      </button>
+      <button class="mode-btn" data-m="trap">
+        <div>
+          <b>⚡ 내신 반전·함정 품사 청소 (18단어)</b>
+          <small>friendly(-ly 형용사), fast(부사), during vs while 등!</small>
+        </div>
+        <span class="mpill">심화 · 함정</span>
+      </button>
     </div>
 
-    <div class="bins" id="bins"></div>
-    <div class="fb" id="fb">알맞은 품사 정리함을 터치하세요!</div>
+    <div class="start-actions">
+      <button class="btn-clean-go" id="btnStart">🧹 로봇청소기 켜고 대청소 시작!</button>
+      <button class="btn-guide" id="btnStartGuide">📖 시작 전 8품사 핵심 정리표 보기</button>
+    </div>
+  </section>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <section id="gameScreen" class="screen">
+    <div class="hud">
+      <div class="hud-g">
+        <button class="hbtn" id="btnHome">🏠</button>
+        <div class="hpill sc" id="hudScore">0 PT</div>
+        <div class="hpill cb" id="hudCombo">✨ 3연속 피버</div>
+      </div>
+      <div class="hud-g">
+        <button class="hbtn" id="btnBgm">🎵 청소팝</button>
+        <button class="hbtn" id="btnGuide">📖 8품사표</button>
+      </div>
+    </div>
+
+    <!-- Animated Room Transformation Stage -->
+    <div class="room-stage">
+      <canvas id="roomCanvas"></canvas>
+      <div class="room-overlay-top">
+        <div class="clean-meter">
+          <span>🧹 청결도</span>
+          <div class="cm-bar"><div class="cm-fill" id="cleanFill"></div></div>
+          <span id="cleanPct" style="color:#fde047;">0%</span>
+        </div>
+        <span class="room-grade" id="roomGrade">🌪️ 대폭발 난장판</span>
+      </div>
+      <div class="room-shout" id="roomShout">SPARKLE CLEAN!!</div>
+
+      <div class="fb-toast" id="fbToast">
+        <div class="ft-top">
+          <span class="ft-title" id="ftTitle">✅ 명사 정리함에 쏙!</span>
+          <button class="hbtn" id="btnToastPause" style="padding:2px 7px;font-size:10.5px;">⏸ 멈춤</button>
+        </div>
+        <div class="ft-tip" id="ftTip"></div>
+        <div class="ft-bar"><div class="ft-fill" id="ftFill"></div></div>
+      </div>
+    </div>
+
+    <!-- Word Card & Drawers -->
+    <div class="work-zone">
+      <div class="item-card">
+        <div class="ic-top">
+          <span class="ic-num" id="icNum">ITEM 1 / 16</span>
+          <button class="ic-pron" id="btnSpeak">🔊 발음 듣기</button>
+        </div>
+        <div class="ic-word-line">
+          <span class="ic-word" id="icWord">dream</span>
+          <span class="ic-ko" id="icKo">꿈</span>
+        </div>
+        <div class="ic-ctx" id="icCtx">My <u>dream</u> is to travel the world.</div>
+      </div>
+
+      <div class="cabinet" id="cabinet"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT SCREEN ================= -->
+  <section id="resultScreen" class="screen">
+    <div class="res-card">
+      <div style="font-size:46px;line-height:1;" id="resEmoji">✨</div>
+      <h2 id="resTitle">반짝반짝 모델하우스 완성!</h2>
+      <p style="margin:2px 0 0;font-size:12.5px;color:#bae6fd;font-weight:700;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="rstat"><small>최종 점수</small><b id="rScore" style="color:#fde047;">0 PT</b></div>
+        <div class="rstat"><small>최종 청결도</small><b id="rClean" style="color:#4ade80;">100%</b></div>
+        <div class="rstat"><small>최대 콤보</small><b id="rCombo" style="color:#67e8f9;">0연속</b></div>
+      </div>
+    </div>
+
+    <div class="wrong-box" id="wrongBox"></div>
+
+    <div class="res-actions">
+      <button class="rbtn" id="btnRetryWrong" style="background:linear-gradient(90deg,#f59e0b,#e11d48);display:none;">⚡ 못 치운 단어만 다시 정리하기</button>
+      <button class="rbtn" id="btnRetrySame" style="background:linear-gradient(90deg,#0284c7,#16a34a);">🧹 같은 방 다시 청소하기</button>
+      <button class="rbtn" id="btnResHome" style="background:#1e293b;border-color:#64748b;">🏠 방 선택 화면으로</button>
+    </div>
+  </section>
+
+  <!-- ================= 8-PARTS GUIDE MODAL ================= -->
+  <div class="modal-bg" id="guideModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>📖 영어 8품사 한눈에 정리표</span>
+        <button class="hbtn" style="background:#e11d48;border-color:#fff;" id="btnCloseGuide">닫기 ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="g-card"><b>📦 명사 (Noun)</b>사람·사물·장소·감정의 이름<br><i>apple, dream, happiness</i></div>
+        <div class="g-card"><b>🏃 동사 (Verb)</b>"~다"로 끝나는 동작·상태<br><i>study, become, believe</i></div>
+        <div class="g-card"><b>🎨 형용사 (Adj.)</b>"~ㄴ/은/의" 명사를 꾸밈<br><i>brave, friendly, delicious</i></div>
+        <div class="g-card"><b>⚡ 부사 (Adv.)</b>"~하게" 동사·형용사·부사 꾸밈<br><i>quickly, very, always, well</i></div>
+        <div class="g-card"><b>👤 대명사 (Pron.)</b>명사를 대신 부르는 말<br><i>they, myself, someone</i></div>
+        <div class="g-card"><b>📍 전치사 (Prep.)</b>명사 앞에서 시간·장소 표현<br><i>in, under, between, during</i></div>
+        <div class="g-card"><b>🔗 접속사 (Conj.)</b>단어·문장을 이어주는 풀<br><i>and, but, because, although</i></div>
+        <div class="g-card"><b>🎉 감탄사 (Interj.)</b>놀람·기쁨·아쉬움의 느낌!<br><i>Wow!, Oops!, Hurray!</i></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-(()=>{
-  const BINS_4 = [
-    {id:'명사',em:'📦',sub:'사람·사물 이름'},
-    {id:'동사',em:'🏃',sub:'~다 (동작·상태)'},
-    {id:'형용사',em:'🎨',sub:'~ㄴ/은 (명사 꾸밈)'},
-    {id:'부사',em:'⚡',sub:'~하게 / 매우 / 빨리'}
+(() => {
+  /* ================= 8 STORAGE DRAWERS DEFINITION ================= */
+  const DRAWERS_4 = [
+    { id: "명사", em: "📦", sub: "사람·사물·감정 이름" },
+    { id: "동사", em: "🏃", sub: "~다 (동작·상태)" },
+    { id: "형용사", em: "🎨", sub: "~ㄴ/은 (명사 꾸밈)" },
+    { id: "부사", em: "⚡", sub: "~하게 / 매우 / 항상" }
   ];
-  const BINS_8 = [
-    ...BINS_4,
-    {id:'대명사',em:'👤',sub:'명사 대신 (he, they)'},
-    {id:'전치사',em:'📍',sub:'명사 앞 (in, on, under)'},
-    {id:'접속사',em:'🔗',sub:'문장 연결 (and, but)'},
-    {id:'감탄사',em:'🎉',sub:'놀람·느낌 (Wow!, Oh!)'}
+  const DRAWERS_8 = [
+    ...DRAWERS_4,
+    { id: "대명사", em: "👤", sub: "명사 대신 (they, myself)" },
+    { id: "전치사", em: "📍", sub: "명사 앞 (under, during)" },
+    { id: "접속사", em: "🔗", sub: "문장 연결 (because, while)" },
+    { id: "감탄사", em: "🎉", sub: "느낌 표현 (Wow!, Oops!)" }
   ];
 
+  /* ================= 40 CONTEXTUAL WORDS (UNAMBIGUOUS + DOUBLE-QUOTED SAFE) ================= */
   const WORDS = [
-    {w:'dream',k:'꿈',p:'명사',ex:'이름을 나타내는 말 → 명사!'},
-    {w:'library',k:'도서관',p:'명사',ex:'장소의 이름 → 명사!'},
-    {w:'friendship',k:'우정',p:'명사',ex:'눈에 안 보여도 이름이면 명사!'},
-    {w:'happiness',k:'행복',p:'명사',ex:'-ness로 끝나는 추상 명사!'},
-    {w:'study',k:'공부하다',p:'동사',ex:'"~하다" 동작 → 동사!'},
-    {w:'become',k:'~이 되다',p:'동사',ex:'상태 변화 "~되다" → 동사!'},
-    {w:'believe',k:'믿다',p:'동사',ex:'"~다"로 끝나는 동작/상태 → 동사!'},
-    {w:'create',k:'창조하다',p:'동사',ex:'무언가를 만들어내는 동작 → 동사!'},
-    {w:'brave',k:'용감한',p:'형용사',ex:'"~한"으로 끝나 명사를 꾸밈 → 형용사!'},
-    {w:'delicious',k:'맛있는',p:'형용사',ex:'"~있는" 상태를 꾸밈 → 형용사!'},
-    {w:'friendly',k:'친절한',p:'형용사',ex:'함정 주의! -ly로 끝나지만 명사+ly는 형용사!'},
-    {w:'quiet',k:'조용한',p:'형용사',ex:'명사를 꾸미는 "조용한" → 형용사!'},
-    {w:'quickly',k:'빠르게',p:'부사',ex:'동사를 꾸미는 "~하게" → 부사!'},
-    {w:'always',k:'항상',p:'부사',ex:'빈도를 나타내는 말 → 빈도부사!'},
-    {w:'very',k:'매우',p:'부사',ex:'형용사/부사를 꾸며주는 정도부사!'},
-    {w:'carefully',k:'조심스럽게',p:'부사',ex:'형용사(careful)+ly → 부사!'},
-    {w:'they',k:'그들',p:'대명사',ex:'여러 사람 이름을 대신함 → 대명사!'},
-    {w:'ourselves',k:'우리 자신',p:'대명사',ex:'재귀대명사 → 대명사!'},
-    {w:'under',k:'~아래에',p:'전치사',ex:'명사 앞에서 위치 표현 → 전치사!'},
-    {w:'between',k:'~사이에',p:'전치사',ex:'명사 앞에서 위치 표현 → 전치사!'},
-    {w:'because',k:'왜냐하면 / ~때문에',p:'접속사',ex:'문장과 문장을 이어줌 → 접속사!'},
-    {w:'although',k:'비록 ~일지라도',p:'접속사',ex:'절과 절을 연결 → 접속사!'},
-    {w:'Wow!',k:'와!',p:'감탄사',ex:'놀람의 느낌을 표현 → 감탄사!'},
-    {w:'Oops!',k:'어이쿠!',p:'감탄사',ex:'실수했을 때 내는 감탄 소리 → 감탄사!'}
+    // --- 명사 (6) ---
+    { m4: true, m8: true, trap: false, w: "dream", k: "꿈", p: "명사",
+      ctx: "My <u>dream</u> is to travel the world.",
+      tip: "눈에 안 보여도 '꿈'이라는 이름! 소유격 My 뒤에 오는 명사!" },
+    { m4: true, m8: true, trap: false, w: "library", k: "도서관", p: "명사",
+      ctx: "We study at the <u>library</u>.",
+      tip: "장소의 이름을 나타내는 말 → 명사!" },
+    { m4: true, m8: true, trap: false, w: "happiness", k: "행복", p: "명사",
+      ctx: "Money cannot buy <u>happiness</u>.",
+      tip: "-ness로 끝나는 추상적인 감정 이름 → 명사!" },
+    { m4: true, m8: false, trap: true, w: "information", k: "정보", p: "명사",
+      ctx: "Thank you for the useful <u>information</u>.",
+      tip: "-tion으로 끝나면 대부분 명사! (셀 수 없는 명사!)" },
+    { m4: false, m8: false, trap: true, w: "decision", k: "결정", p: "명사",
+      ctx: "That was a wise <u>decision</u>.",
+      tip: "decide(동사)에서 변신한 -sion 명사! 관사 a와 형용사 wise 뒤 → 명사!" },
+    { m4: false, m8: true, trap: false, w: "friendship", k: "우정", p: "명사",
+      ctx: "True <u>friendship</u> lasts forever.",
+      tip: "-ship으로 끝나는 추상 명사! 문장의 주어 자리 → 명사!" },
+
+    // --- 동사 (6) ---
+    { m4: true, m8: true, trap: false, w: "believe", k: "믿다", p: "동사",
+      ctx: "I <u>believe</u> your story.",
+      tip: "'믿다'처럼 '~다'로 끝나며 주어의 동작·마음을 나타냄 → 동사!" },
+    { m4: true, m8: true, trap: false, w: "become", k: "~이 되다", p: "동사",
+      ctx: "She wants to <u>become</u> a chef.",
+      tip: "'~이 되다'라는 상태 변화를 나타내는 말 → 동사!" },
+    { m4: true, m8: true, trap: false, w: "create", k: "창조하다", p: "동사",
+      ctx: "Artists <u>create</u> wonderful paintings.",
+      tip: "'만들어내다' 동작을 나타내는 주어 뒤 서술어 → 동사!" },
+    { m4: true, m8: false, trap: true, w: "answer", k: "대답하다", p: "동사",
+      ctx: "Please <u>answer</u> my phone call.",
+      tip: "문맥 주목! Please 뒤 명령문 자리에서 '대답하다'로 쓰였으므로 동사!" },
+    { m4: false, m8: false, trap: true, w: "smell", k: "~한 냄새가 나다", p: "동사",
+      ctx: "These cookies <u>smell</u> really sweet.",
+      tip: "주어(These cookies) 뒤에서 '~한 냄새가 나다' 감각동사!" },
+    { m4: false, m8: true, trap: false, w: "protect", k: "보호하다", p: "동사",
+      ctx: "We must <u>protect</u> our Earth.",
+      tip: "조동사 must 뒤에는 반드시 동사원형! '보호하다' → 동사!" },
+
+    // --- 형용사 (7) ---
+    { m4: true, m8: true, trap: false, w: "brave", k: "용감한", p: "형용사",
+      ctx: "He is a very <u>brave</u> firefighter.",
+      tip: "뒤의 명사(firefighter)를 꾸며주는 '용감한' → 형용사!" },
+    { m4: true, m8: true, trap: false, w: "delicious", k: "맛있는", p: "형용사",
+      ctx: "Mom made <u>delicious</u> pancakes.",
+      tip: "-ous로 끝나며 명사(pancakes)를 꾸밈 → 형용사!" },
+    { m4: true, m8: true, trap: true, w: "friendly", k: "친절한", p: "형용사",
+      ctx: "Our new neighbor is very <u>friendly</u>.",
+      tip: "초특급 함정! -ly로 끝나지만 명사(friend)+ly = 형용사('친절한')!" },
+    { m4: true, m8: false, trap: true, w: "lovely", k: "사랑스러운", p: "형용사",
+      ctx: "What a <u>lovely</u> puppy!",
+      tip: "함정 주의! 명사(love)+ly는 부사가 아니라 형용사('사랑스러운')!" },
+    { m4: false, m8: false, trap: true, w: "lonely", k: "외로운", p: "형용사",
+      ctx: "The little bear felt <u>lonely</u>.",
+      tip: "감각동사 felt 뒤 보어! -ly로 끝나도 '외로운' 형용사예요!" },
+    { m4: false, m8: true, trap: false, w: "quiet", k: "조용한", p: "형용사",
+      ctx: "Keep <u>quiet</u> in the museum.",
+      tip: "'조용한' 상태를 나타내는 말 → 형용사! (quite는 '꽤' 부사!)" },
+    { m4: false, m8: false, trap: true, w: "asleep", k: "잠든", p: "형용사",
+      ctx: "The baby is <u>asleep</u> on the sofa.",
+      tip: "be동사(is) 뒤에서 주어가 '잠든' 상태를 설명 → 형용사!" },
+
+    // --- 부사 (7) ---
+    { m4: true, m8: true, trap: false, w: "quickly", k: "빠르게", p: "부사",
+      ctx: "The rabbit ran away <u>quickly</u>.",
+      tip: "형용사(quick)+ly! 동사(ran)를 꾸며주는 '빠르게' → 부사!" },
+    { m4: true, m8: true, trap: false, w: "always", k: "항상", p: "부사",
+      ctx: "She <u>always</u> brushes her teeth.",
+      tip: "동사의 횟수(빈도)를 꾸며주는 빈도부사 → 부사!" },
+    { m4: true, m8: true, trap: false, w: "very", k: "매우", p: "부사",
+      ctx: "This ice cream is <u>very</u> cold.",
+      tip: "형용사(cold) 앞에서 정도를 꾸며주는 '매우' → 부사!" },
+    { m4: true, m8: false, trap: true, w: "fast", k: "빠르게", p: "부사",
+      ctx: "My dog runs really <u>fast</u>.",
+      tip: "문맥 주목! 동사 runs를 꾸미는 '빠르게' → 부사! (fastly는 없는 단어!)" },
+    { m4: false, m8: false, trap: true, w: "well", k: "잘", p: "부사",
+      ctx: "Minji plays the violin very <u>well</u>.",
+      tip: "good(좋은)은 형용사, 동사 plays를 꾸미는 '잘'은 부사 well!" },
+    { m4: false, m8: false, trap: true, w: "hard", k: "열심히", p: "부사",
+      ctx: "They studied <u>hard</u> for the test.",
+      tip: "동사 studied를 꾸미는 '열심히' → 부사! (hardly는 '거의 ~않는'!)" },
+    { m4: false, m8: true, trap: false, w: "carefully", k: "조심스럽게", p: "부사",
+      ctx: "Please carry the glass <u>carefully</u>.",
+      tip: "동사 carry를 꾸며주는 '~하게' → 부사!" },
+
+    // --- 대명사 (4) ---
+    { m4: false, m8: true, trap: false, w: "they", k: "그들", p: "대명사",
+      ctx: "<u>They</u> are my best classmates.",
+      tip: "여러 사람의 이름을 대신 부르는 인칭대명사 → 대명사!" },
+    { m4: false, m8: true, trap: true, w: "myself", k: "나 자신", p: "대명사",
+      ctx: "I made this robot by <u>myself</u>.",
+      tip: "-self로 끝나는 재귀대명사! 명사 대신 쓰임 → 대명사!" },
+    { m4: false, m8: true, trap: true, w: "someone", k: "누군가", p: "대명사",
+      ctx: "<u>Someone</u> knocked on the door.",
+      tip: "정해지지 않은 사람을 대신 부르는 부정대명사 → 대명사!" },
+    { m4: false, m8: false, trap: true, w: "ours", k: "우리의 것", p: "대명사",
+      ctx: "This umbrella is <u>ours</u>.",
+      tip: "'우리의 것'을 뜻하는 소유대명사 → 대명사!" },
+
+    // --- 전치사 (4) ---
+    { m4: false, m8: true, trap: false, w: "under", k: "~아래에", p: "전치사",
+      ctx: "The cat is sleeping <u>under</u> the bed.",
+      tip: "명사(the bed) 앞에서 위치를 나타내는 말 → 전치사!" },
+    { m4: false, m8: true, trap: false, w: "between", k: "~사이에", p: "전치사",
+      ctx: "The cafe is <u>between</u> the bank and the park.",
+      tip: "명사 앞에서 두 대상 사이를 나타내는 말 → 전치사!" },
+    { m4: false, m8: true, trap: true, w: "during", k: "~동안", p: "전치사",
+      ctx: "Don't talk <u>during</u> the movie.",
+      tip: "내신 단골! 뒤에 명사(the movie)가 오므로 접속사가 아니라 전치사!" },
+    { m4: false, m8: false, trap: true, w: "without", k: "~없이", p: "전치사",
+      ctx: "We cannot live <u>without</u> water.",
+      tip: "명사(water) 앞에 놓여 '~없이'를 뜻함 → 전치사!" },
+
+    // --- 접속사 (4) ---
+    { m4: false, m8: true, trap: false, w: "because", k: "~때문에", p: "접속사",
+      ctx: "I stayed home <u>because</u> it rained.",
+      tip: "뒤에 주어+동사(it rained) 문장을 이어주므로 접속사!" },
+    { m4: false, m8: true, trap: true, w: "although", k: "비록 ~일지라도", p: "접속사",
+      ctx: "<u>Although</u> he was tired, he smiled.",
+      tip: "주어+동사(he was tired) 절을 이끄는 양보 접속사!" },
+    { m4: false, m8: true, trap: true, w: "while", k: "~하는 동안", p: "접속사",
+      ctx: "Mom cooked <u>while</u> I cleaned my desk.",
+      tip: "during과 구별! 뒤에 주어+동사(I cleaned)가 오면 접속사 while!" },
+    { m4: false, m8: false, trap: false, w: "and", k: "그리고", p: "접속사",
+      ctx: "I like apples <u>and</u> bananas.",
+      tip: "단어와 단어, 문장과 문장을 이어주는 등위접속사!" },
+
+    // --- 감탄사 (2) ---
+    { m4: false, m8: true, trap: false, w: "Wow!", k: "와!", p: "감탄사",
+      ctx: "<u>Wow!</u> Your room is super clean!",
+      tip: "놀람과 감탄의 느낌을 그대로 외치는 말 → 감탄사!" },
+    { m4: false, m8: true, trap: false, w: "Oops!", k: "어이쿠!", p: "감탄사",
+      ctx: "<u>Oops!</u> I dropped my pencil.",
+      tip: "실수했을 때 무심코 내는 느낌의 소리 → 감탄사!" }
   ];
 
-  let ac=null;
-  function sfx(ok){
-    if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}
-    if(!ac)return; if(ac.state==='suspended')ac.resume();
-    const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
-    o.type='triangle'; o.frequency.setValueAtTime(ok?620:220,t); o.frequency.setValueAtTime(ok?930:140,t+0.08);
-    g.gain.setValueAtTime(0.16,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.2);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.22);
-  }
-  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+  /* ================= AUDIO ENGINE (3 CHEERFUL BGM + CLEANING SFX + DUCKING TTS) ================= */
+  let ac = null, bgmGain = null, bgmIdx = 1, bgmTimer = null, bgmStep = 0;
+  const BGM_LABELS = ["🔇 OFF", "🎵 청소팝", "🎷 재즈", "⭐ 8비트"];
+  const BGM_TRACKS = [
+    null,
+    { bpm: 175, wave: "triangle", mel: [523,659,784,1047,880,784,659,587,523,659,784,880,784,659,523,0], bass: [262,330,349,392,262,330,294,392] },
+    { bpm: 210, wave: "sine",     mel: [440,523,659,784,698,659,523,494,440,523,587,659,587,523,440,0], bass: [220,262,294,330,220,247,262,330] },
+    { bpm: 155, wave: "square",   mel: [587,740,880,1175,988,880,740,659,587,740,880,988,880,740,587,0], bass: [294,220,247,294,294,220,247,294] }
+  ];
 
-  let mode='4', list=[], qi=0, score=0, okCnt=0, locked=false;
-  function start(m){
-    mode=m;
-    const bins=m==='4'?BINS_4:BINS_8;
-    const allowed=new Set(bins.map(b=>b.id));
-    list=shuf(WORDS.filter(x=>allowed.has(x.p)));
-    qi=0; score=0; okCnt=0; locked=false;
-    const bEl=document.getElementById('bins'); bEl.innerHTML='';
-    bins.forEach(b=>{
-      const btn=document.createElement('button'); btn.className='bin'; btn.dataset.p=b.id;
-      btn.innerHTML=`<span>${b.em} ${b.id}</span><small>${b.sub}</small>`;
-      btn.onclick=()=>pick(btn,b.id); bEl.appendChild(btn);
-    });
-    render();
+  function initAC() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        ac = new AC();
+        bgmGain = ac.createGain();
+        bgmGain.gain.value = 0.04;
+        bgmGain.connect(ac.destination);
+      }
+    }
+    if (ac && ac.state === "suspended") ac.resume();
   }
-  function render(){
-    document.querySelectorAll('.bin').forEach(b=>{b.disabled=false;b.classList.remove('ok','ng');});
-    document.getElementById('pFill').style.width=(qi/list.length*100)+'%';
-    document.getElementById('pTxt').textContent=`${qi}/${list.length}`;
-    document.getElementById('sc').textContent=`${score} PT`;
-    if(qi>=list.length){
-      document.getElementById('wEn').textContent='✨ 반짝반짝!';
-      document.getElementById('wKo').textContent=`방 정리 완료! ${okCnt}/${list.length} 정답 (${score} PT)`;
-      document.getElementById('wEx').textContent='8품사 정리정돈 마스터!';
-      document.getElementById('fb').innerHTML='<button class="mbtn act" onclick="location.reload()">🔄 다시 정리하기</button>';
+
+  function startBgm() {
+    clearInterval(bgmTimer);
+    if (bgmIdx === 0) return;
+    initAC();
+    const tr = BGM_TRACKS[bgmIdx];
+    bgmTimer = setInterval(() => {
+      if (!ac || bgmIdx === 0 || !document.getElementById("gameScreen").classList.contains("active")) return;
+      const t = ac.currentTime;
+      const mf = tr.mel[bgmStep % tr.mel.length];
+      const bf = tr.bass[Math.floor(bgmStep / 2) % tr.bass.length];
+      bgmStep++;
+      if (mf) {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = tr.wave; o.frequency.value = mf;
+        g.gain.setValueAtTime(0.65, t);
+        g.gain.exponentialRampToValueAtTime(0.01, t + 0.14);
+        o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + 0.15);
+      }
+      if (bgmStep % 2 === 1 && bf) {
+        const bo = ac.createOscillator(), bg = ac.createGain();
+        bo.type = "sine"; bo.frequency.value = bf;
+        bg.gain.setValueAtTime(0.85, t);
+        bg.gain.exponentialRampToValueAtTime(0.01, t + 0.16);
+        bo.connect(bg); bg.connect(bgmGain); bo.start(t); bo.stop(t + 0.17);
+      }
+    }, tr.bpm);
+  }
+
+  function playSparkleSfx(fever) {
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    const notes = fever ? [659, 784, 1047, 1319, 1568] : [587, 880, 1175];
+    notes.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(f, t + i * 0.05);
+      g.gain.setValueAtTime(0.16, t + i * 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.05 + 0.24);
+      o.connect(g); g.connect(ac.destination); o.start(t + i * 0.05); o.stop(t + i * 0.05 + 0.26);
+    });
+  }
+
+  function playDustPuffSfx() {
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(240, t);
+    o.frequency.exponentialRampToValueAtTime(110, t + 0.28);
+    g.gain.setValueAtTime(0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.32);
+  }
+
+  function duckBgm(duck) {
+    if (!bgmGain || !ac) return;
+    bgmGain.gain.setTargetAtTime(duck ? 0.008 : 0.04, ac.currentTime, 0.05);
+  }
+
+  function speakEn(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    duckBgm(true);
+    u.onend = u.onerror = () => duckBgm(false);
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ================= REAL-TIME MESSY-TO-SPARKLING ROOM CANVAS ================= */
+  const cv = document.getElementById("roomCanvas");
+  const ctx = cv.getContext("2d");
+  let cw = 400, ch = 155, dpr = 1;
+
+  function resizeRoom() {
+    const r = cv.parentElement.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(200, r.width);
+    ch = Math.max(115, r.height);
+    cv.width = Math.floor(cw * dpr);
+    cv.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeRoom);
+
+  const MESS_ITEMS = [
+    { type: "sock",  rx: 0.22, ry: 0.86, col: "#f43f5e", th: 0.06 },
+    { type: "paper", rx: 0.38, ry: 0.84, col: "#ffffff", th: 0.14 },
+    { type: "dust",  rx: 0.62, ry: 0.88, col: "#94a3b8", th: 0.22 },
+    { type: "book",  rx: 0.78, ry: 0.85, col: "#3b82f6", th: 0.30 },
+    { type: "sock",  rx: 0.50, ry: 0.90, col: "#facc15", th: 0.38 },
+    { type: "dust",  rx: 0.14, ry: 0.89, col: "#64748b", th: 0.46 },
+    { type: "paper", rx: 0.86, ry: 0.89, col: "#fef08a", th: 0.54 },
+    { type: "book",  rx: 0.31, ry: 0.91, col: "#a855f7", th: 0.62 },
+    { type: "dust",  rx: 0.71, ry: 0.82, col: "#94a3b8", th: 0.72 },
+    { type: "paper", rx: 0.45, ry: 0.81, col: "#ffffff", th: 0.82 },
+    { type: "dust",  rx: 0.26, ry: 0.82, col: "#64748b", th: 0.90 },
+    { type: "sock",  rx: 0.66, ry: 0.91, col: "#fb923c", th: 0.97 }
+  ];
+
+  let cleanRatio = 0;
+  let smoothClean = 0;
+  let roboX = 60, roboDir = 1, roboBoost = 0;
+  let sparkles = [];
+  let flyingBoxes = [];
+  let angryDust = [];
+
+  function triggerCleanBurst(ok, fever) {
+    if (ok) {
+      roboBoost = fever ? 1.2 : 0.75;
+      flyingBoxes.push({
+        x: cw * 0.5, y: ch * 0.95,
+        tx: cw * 0.14, ty: ch * 0.48,
+        t: 0,
+        col: fever ? "#fde047" : "#38bdf8"
+      });
+      const cols = fever ? ["#fde047", "#38bdf8", "#4ade80", "#f472b6", "#fff"] : ["#fde047", "#38bdf8", "#fff"];
+      for (let i = 0; i < (fever ? 32 : 20); i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 40 + Math.random() * 110;
+        sparkles.push({
+          x: roboX, y: ch * 0.76,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 35,
+          life: 0.85, sz: 2.5 + Math.random() * 3.5, col: cols[i % cols.length]
+        });
+      }
+    } else {
+      for (let i = 0; i < 14; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 35 + Math.random() * 85;
+        angryDust.push({
+          x: cw * 0.5, y: ch * 0.72,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 25,
+          life: 0.95, sz: 5 + Math.random() * 6
+        });
+      }
+    }
+  }
+
+  let roomLast = performance.now();
+  function renderRoom(now) {
+    requestAnimationFrame(renderRoom);
+    if (!document.getElementById("gameScreen").classList.contains("active")) {
+      roomLast = now;
       return;
     }
-    const q=list[qi]; locked=false;
-    document.getElementById('wEn').textContent=q.w;
-    document.getElementById('wKo').textContent=q.k;
-    document.getElementById('wEx').textContent='어느 품사 상자에 넣을까요?';
-    document.getElementById('fb').textContent='알맞은 품사 상자를 터치해 주세요!';
+    const dt = Math.min(0.05, (now - roomLast) / 1000);
+    roomLast = now;
+
+    smoothClean += (cleanRatio - smoothClean) * Math.min(1, dt * 4.5);
+    if (roboBoost > 0) roboBoost = Math.max(0, roboBoost - dt);
+
+    const floorY = ch * 0.72;
+
+    const wallGrad = ctx.createLinearGradient(0, 0, 0, floorY);
+    wallGrad.addColorStop(0, smoothClean > 0.65 ? "#fef9c3" : "#e2e8f0");
+    wallGrad.addColorStop(1, smoothClean > 0.65 ? "#fffbeb" : "#f1f5f9");
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(0, 0, cw, floorY);
+
+    ctx.fillStyle = smoothClean > 0.65 ? "rgba(250, 204, 21, 0.14)" : "rgba(148, 163, 184, 0.12)";
+    for (let x = 0; x < cw; x += 28) ctx.fillRect(x, 0, 12, floorY);
+
+    ctx.fillStyle = "#d97706";
+    ctx.fillRect(0, floorY, cw, ch - floorY);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, floorY + 3, cw, ch - floorY);
+    ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, floorY); ctx.lineTo(cw, floorY); ctx.stroke();
+
+    ctx.fillStyle = "#38bdf8"; ctx.strokeStyle = "#0369a1"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cw * 0.52, floorY + (ch - floorY) * 0.52, cw * 0.28, (ch - floorY) * 0.34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    const wx = cw * 0.42, wy = 24, ww = cw * 0.24, wh = floorY - 38;
+    ctx.fillStyle = smoothClean > 0.5 ? "#38bdf8" : "#94a3b8";
+    ctx.strokeStyle = "#78350f"; ctx.lineWidth = 3;
+    ctx.fillRect(wx, wy, ww, wh); ctx.strokeRect(wx, wy, ww, wh);
+    if (smoothClean > 0.35) {
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath(); ctx.arc(wx + ww * 0.72, wy + wh * 0.3, 9, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh);
+    ctx.moveTo(wx, wy + wh / 2); ctx.lineTo(wx + ww, wy + wh / 2);
+    ctx.stroke();
+
+    const sx = 12, sy = 30, sw = Math.min(76, cw * 0.21), sh = floorY - 30;
+    ctx.fillStyle = "#b45309"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.fillRect(sx, sy, sw, sh); ctx.strokeRect(sx, sy, sw, sh);
+    ctx.fillStyle = "#78350f";
+    ctx.fillRect(sx + 4, sy + 4, sw - 8, sh - 8);
+    const shelves = 3;
+    const bookColors = ["#3b82f6","#ef4444","#22c55e","#facc15","#a855f7","#06b6d4","#ec4899","#f97316"];
+    const filledBooks = Math.round(smoothClean * 15);
+    let bCount = 0;
+    for (let r = 0; r < shelves; r++) {
+      const rowY = sy + 4 + ((sh - 8) / shelves) * (r + 1);
+      ctx.fillStyle = "#d97706";
+      ctx.fillRect(sx + 3, rowY - 3, sw - 6, 4);
+      for (let c = 0; c < 5; c++) {
+        if (bCount < filledBooks) {
+          const bw = (sw - 14) / 5;
+          ctx.fillStyle = bookColors[(r * 5 + c) % bookColors.length];
+          ctx.fillRect(sx + 6 + c * bw, rowY - 17, bw - 2, 14);
+        }
+        bCount++;
+      }
+    }
+
+    const dx = cw - Math.min(96, cw * 0.26), dy = floorY - 32, dw = Math.min(84, cw * 0.23);
+    ctx.fillStyle = "#fde68a"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.fillRect(dx, dy, dw, 8); ctx.strokeRect(dx, dy, dw, 8);
+    ctx.fillRect(dx + 4, dy + 8, 6, 24); ctx.strokeRect(dx + 4, dy + 8, 6, 24);
+    ctx.fillRect(dx + dw - 10, dy + 8, 6, 24); ctx.strokeRect(dx + dw - 10, dy + 8, 6, 24);
+    ctx.fillStyle = "#22c55e";
+    ctx.beginPath(); ctx.moveTo(dx + dw - 24, dy - 16); ctx.lineTo(dx + dw - 8, dy - 16); ctx.lineTo(dx + dw - 4, dy - 6); ctx.lineTo(dx + dw - 28, dy - 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#0f172a"; ctx.fillRect(dx + dw - 18, dy - 6, 4, 6);
+
+    if (smoothClean < 0.75) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - smoothClean / 0.75) * 0.65;
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cw, 0); ctx.lineTo(cw - 40, 20);
+      ctx.moveTo(cw, 0); ctx.lineTo(cw - 24, 38);
+      ctx.arc(cw, 0, 26, Math.PI * 0.5, Math.PI);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    MESS_ITEMS.forEach(item => {
+      if (smoothClean >= item.th) return;
+      const mx = cw * item.rx;
+      const my = ch * item.ry;
+      ctx.save();
+      ctx.translate(mx, my);
+      if (item.type === "dust") {
+        ctx.fillStyle = item.col;
+        ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.arc(-5, 2, 5, 0, Math.PI * 2); ctx.arc(5, 2, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-2.5, -1, 2.2, 0, Math.PI * 2); ctx.arc(2.5, -1, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(-3, -1.5, 1.5, 1.5); ctx.fillRect(2, -1.5, 1.5, 1.5);
+      } else if (item.type === "paper") {
+        ctx.fillStyle = item.col; ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(-6, -3); ctx.lineTo(2, -7); ctx.lineTo(7, 1); ctx.lineTo(-1, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (item.type === "sock") {
+        ctx.fillStyle = item.col; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(-7, -4, 10, 6, 3); ctx.roundRect(-1, -1, 9, 5, 2.5); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.fillStyle = item.col; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4;
+        ctx.rotate(-0.2); ctx.fillRect(-9, -4, 18, 8); ctx.strokeRect(-9, -4, 18, 8);
+      }
+      ctx.restore();
+    });
+
+    const roboSpd = 58 + roboBoost * 155;
+    roboX += roboDir * roboSpd * dt;
+    if (roboX > cw - 34) { roboX = cw - 34; roboDir = -1; }
+    if (roboX < 34) { roboX = 34; roboDir = 1; }
+    drawRoboCat(roboX, floorY + (ch - floorY) * 0.45, roboDir, roboBoost > 0, now);
+
+    if (smoothClean > 0.65 && Math.random() < 0.08) {
+      sparkles.push({
+        x: 20 + Math.random() * (cw - 40),
+        y: 25 + Math.random() * (ch - 45),
+        vx: 0, vy: -14, life: 0.75, sz: 3, col: "#fde047"
+      });
+    }
+
+    for (let i = flyingBoxes.length - 1; i >= 0; i--) {
+      const fb = flyingBoxes[i];
+      fb.t += dt * 2.8;
+      const u = Math.min(1, fb.t);
+      const bx = fb.x + (fb.tx - fb.x) * u;
+      const by = fb.y + (fb.ty - fb.y) * u - Math.sin(u * Math.PI) * 58;
+      ctx.fillStyle = fb.col; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+      ctx.fillRect(bx - 8, by - 8, 16, 16); ctx.strokeRect(bx - 8, by - 8, 16, 16);
+      if (fb.t >= 1) flyingBoxes.splice(i, 1);
+    }
+
+    for (let i = sparkles.length - 1; i >= 0; i--) {
+      const sp = sparkles[i];
+      sp.life -= dt; sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+      ctx.globalAlpha = Math.max(0, sp.life);
+      ctx.fillStyle = sp.col;
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.sz, 0, Math.PI * 2); ctx.fill();
+      if (sp.life <= 0) sparkles.splice(i, 1);
+    }
+    for (let i = angryDust.length - 1; i >= 0; i--) {
+      const ad = angryDust[i];
+      ad.life -= dt; ad.x += ad.vx * dt; ad.y += ad.vy * dt;
+      ctx.globalAlpha = Math.max(0, ad.life * 0.85);
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath(); ctx.arc(ad.x, ad.y, ad.sz, 0, Math.PI * 2); ctx.fill();
+      if (ad.life <= 0) angryDust.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
   }
-  function pick(btn,p){
-    if(locked)return; locked=true;
-    const q=list[qi], ok=(p===q.p);
-    document.querySelectorAll('.bin').forEach(x=>x.disabled=true);
-    btn.classList.add(ok?'ok':'ng');
-    if(!ok) document.querySelectorAll('.bin').forEach(x=>{if(x.dataset.p===q.p)x.classList.add('ok');});
-    if(ok){score+=10;okCnt++;}
-    sfx(ok);
-    document.getElementById('sc').textContent=`${score} PT`;
-    document.getElementById('fb').textContent=(ok?'✅ 딱 맞게 정리! ':'❌ 정답은 ['+q.p+']! ')+q.ex;
-    setTimeout(()=>{ qi++; render(); }, ok?900:1650);
+
+  function drawRoboCat(x, y, dir, fever, t) {
+    ctx.save();
+    ctx.translate(x, y + Math.sin(t * 0.015) * 1.5);
+    ctx.scale(dir, 1);
+    if (fever) { ctx.shadowColor = "#fde047"; ctx.shadowBlur = 12; }
+    ctx.fillStyle = fever ? "#facc15" : "#38bdf8"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(-10, -8); ctx.lineTo(-7, -16); ctx.lineTo(-2, -9); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(10, -8); ctx.lineTo(7, -16); ctx.lineTo(2, -9); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = fever ? "#f59e0b" : "#0284c7";
+    ctx.beginPath(); ctx.ellipse(0, 0, 18, 9.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = fever ? "#fef08a" : "#7dd3fc";
+    ctx.beginPath(); ctx.ellipse(0, -2, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(3, -4, 2.5, 3);
+    ctx.fillRect(9, -4, 2.5, 3);
+    ctx.restore();
   }
-  document.querySelectorAll('.mbtn[data-m]').forEach(b=>b.onclick=()=>{
-    document.querySelectorAll('.mbtn[data-m]').forEach(x=>x.classList.remove('act'));
-    b.classList.add('act'); start(b.dataset.m);
+
+  requestAnimationFrame(renderRoom);
+
+  /* ================= GAMEPLAY LOGIC ================= */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let selectedMode = "basic4";
+  let activeDrawers = DRAWERS_4;
+  let deck = [];
+  let qi = 0;
+  let score = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let okCnt = 0;
+  let wrongs = [];
+  let locked = false;
+  let curQ = null;
+
+  let toastTimer = null, toastPaused = false, toastDur = 1200, toastRem = 1200, toastStart = 0;
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (id !== "gameScreen") {
+      clearInterval(bgmTimer); bgmTimer = null;
+      clearTimeout(toastTimer);
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+  }
+
+  function showShout(text, isBad) {
+    const el = document.getElementById("roomShout");
+    el.textContent = text;
+    el.classList.toggle("bad", !!isBad);
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 900);
+  }
+
+  function startGame(mode, customDeck) {
+    selectedMode = mode;
+    if (mode === "basic4") {
+      activeDrawers = DRAWERS_4;
+      deck = customDeck ? shuffle(customDeck) : shuffle(WORDS.filter(x => x.m4));
+    } else if (mode === "all8") {
+      activeDrawers = DRAWERS_8;
+      deck = customDeck ? shuffle(customDeck) : shuffle(WORDS.filter(x => x.m8));
+    } else {
+      activeDrawers = DRAWERS_8;
+      deck = customDeck ? shuffle(customDeck) : shuffle(WORDS.filter(x => x.trap));
+    }
+
+    qi = 0; score = 0; combo = 0; maxCombo = 0; okCnt = 0; wrongs = []; locked = false;
+    cleanRatio = 0; smoothClean = 0; sparkles = []; flyingBoxes = []; angryDust = [];
+
+    const cab = document.getElementById("cabinet");
+    cab.classList.toggle("mode-8", activeDrawers.length === 8);
+    cab.innerHTML = "";
+    activeDrawers.forEach(dr => {
+      const b = document.createElement("button");
+      b.className = "drawer";
+      b.dataset.p = dr.id;
+      b.innerHTML = `<span class="d-title">${dr.em} ${dr.id}</span><span class="d-sub">${dr.sub}</span>`;
+      b.addEventListener("click", () => onPickDrawer(b, dr.id));
+      cab.appendChild(b);
+    });
+
+    showScreen("gameScreen");
+    resizeRoom();
+    startBgm();
+    updateHud();
+    renderQuestion();
+  }
+
+  function updateHud() {
+    document.getElementById("hudScore").textContent = `${score.toLocaleString()} PT`;
+    const cb = document.getElementById("hudCombo");
+    if (combo >= 2) {
+      cb.textContent = combo >= 3 ? `✨ ${combo}연속 피버!` : `🔥 ${combo}연속`;
+      cb.classList.add("show");
+    } else {
+      cb.classList.remove("show");
+    }
+    cleanRatio = deck.length > 0 ? Math.min(1, okCnt / deck.length) : 0;
+    const pct = Math.round(cleanRatio * 100);
+    document.getElementById("cleanFill").style.width = pct + "%";
+    document.getElementById("cleanPct").textContent = pct + "%";
+
+    const gradeEl = document.getElementById("roomGrade");
+    if (pct >= 90) gradeEl.textContent = "✨ 반짝 모델하우스!";
+    else if (pct >= 65) gradeEl.textContent = "🌿 산뜻한 공부방";
+    else if (pct >= 35) gradeEl.textContent = "🧹 열심히 청소 중";
+    else gradeEl.textContent = "🌪️ 대폭발 난장판";
+  }
+
+  function renderQuestion() {
+    clearTimeout(toastTimer);
+    document.getElementById("fbToast").classList.remove("show", "bad");
+    document.querySelectorAll("#cabinet .drawer").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("ok", "ng");
+    });
+
+    if (qi >= deck.length) {
+      showResult();
+      return;
+    }
+
+    curQ = deck[qi];
+    locked = false;
+    updateHud();
+
+    document.getElementById("icNum").textContent = `ITEM ${qi + 1} / ${deck.length}`;
+    document.getElementById("icWord").textContent = curQ.w;
+    document.getElementById("icKo").textContent = curQ.k;
+    document.getElementById("icCtx").innerHTML = curQ.ctx;
+  }
+
+  function onPickDrawer(btn, pos) {
+    if (locked) return;
+    locked = true;
+    initAC();
+    if (!bgmTimer && bgmIdx > 0) startBgm();
+
+    const ok = pos === curQ.p;
+    document.querySelectorAll("#cabinet .drawer").forEach(b => b.disabled = true);
+    btn.classList.add(ok ? "ok" : "ng");
+    if (!ok) {
+      document.querySelectorAll("#cabinet .drawer").forEach(b => {
+        if (b.dataset.p === curQ.p) b.classList.add("ok");
+      });
+    }
+
+    if (ok) {
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+      okCnt++;
+      const fever = combo >= 3;
+      const pt = fever ? 150 : 100;
+      score += pt;
+      playSparkleSfx(fever);
+      triggerCleanBurst(true, fever);
+      showShout(fever ? `✨ FEVER CLEAN! +${pt}` : `🧹 SO TIDY! +${pt}`, false);
+      updateHud();
+      showAutoToast(true, `✅ [${curQ.p}] 서랍에 딱 맞게 정리! (+${pt} PT)`, curQ.tip, 1250);
+    } else {
+      combo = 0;
+      if (!wrongs.includes(curQ)) wrongs.push(curQ);
+      playDustPuffSfx();
+      triggerCleanBurst(false, false);
+      const app = document.getElementById("app");
+      app.classList.remove("room-shake"); void app.offsetWidth; app.classList.add("room-shake");
+      showShout("💨 DUST PUFF!!", true);
+      updateHud();
+      showAutoToast(false, `❌ 정답은 [${curQ.p}] 서랍이에요!`, curQ.tip, 2200);
+    }
+  }
+
+  function showAutoToast(ok, title, tip, ms) {
+    clearTimeout(toastTimer);
+    toastPaused = false;
+    toastDur = ms;
+    toastRem = ms;
+    const t = document.getElementById("fbToast");
+    t.classList.toggle("bad", !ok);
+    t.classList.add("show");
+    document.getElementById("ftTitle").textContent = title;
+    document.getElementById("ftTip").textContent = "💡 " + tip;
+    document.getElementById("btnToastPause").textContent = "⏸ 멈춤";
+    runToastBar(ms);
+  }
+
+  function runToastBar(ms) {
+    clearTimeout(toastTimer);
+    toastStart = performance.now();
+    const f = document.getElementById("ftFill");
+    f.style.transition = "none";
+    f.style.transform = `scaleX(${ms / toastDur})`;
+    void f.offsetWidth;
+    f.style.transition = `transform ${ms}ms linear`;
+    f.style.transform = "scaleX(0)";
+    toastTimer = setTimeout(() => {
+      qi++;
+      renderQuestion();
+    }, ms);
+  }
+
+  function showResult() {
+    clearInterval(bgmTimer); bgmTimer = null;
+    clearTimeout(toastTimer);
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+    const pct = Math.round((okCnt / Math.max(1, deck.length)) * 100);
+    if (wrongs.length === 0) {
+      document.getElementById("resEmoji").textContent = "👑";
+      document.getElementById("resTitle").textContent = "PERFECT! 반짝반짝 모델하우스!";
+      document.getElementById("resSub").textContent = "먼지 한 톨 없이 100% 완벽하게 품사를 정리했습니다!";
+    } else if (pct >= 75) {
+      document.getElementById("resEmoji").textContent = "✨";
+      document.getElementById("resTitle").textContent = "방 대청소 대성공!";
+      document.getElementById("resSub").textContent = "아주 깨끗해졌어요! 남은 단어 몇 개만 더 정리해 볼까요?";
+    } else {
+      document.getElementById("resEmoji").textContent = "🧹";
+      document.getElementById("resTitle").textContent = "청소 완료! 한 번 더 도전!";
+      document.getElementById("resSub").textContent = "틀린 품사 단어를 복습하고 100% 청결도에 도전해 보세요!";
+    }
+
+    document.getElementById("rScore").textContent = `${score.toLocaleString()} PT`;
+    document.getElementById("rClean").textContent = `${pct}% (${okCnt}/${deck.length})`;
+    document.getElementById("rCombo").textContent = `${maxCombo}연속`;
+
+    const wb = document.getElementById("wrongBox");
+    const rwBtn = document.getElementById("btnRetryWrong");
+    if (wrongs.length === 0) {
+      wb.innerHTML = "<div style=\"text-align:center;padding:28px 10px;color:#4ade80;font-size:15px;font-weight:900;\">🎉 오답 0개! 영어 8품사 정리의 달인이에요!</div>";
+      rwBtn.style.display = "none";
+    } else {
+      wb.innerHTML = `<div style="color:#fda4af;font-weight:900;font-size:13px;margin-bottom:7px;">🧹 못 치운 품사 단어 복습 (${wrongs.length}개)</div>` +
+        wrongs.map(q => `<div class="w-item"><div><b>${q.w} (${q.k}) → [${q.p}]</b></div><div style="color:#7dd3fc;font-size:11.5px;">${q.ctx.replace(/<[^>]+>/g, "")}</div><div style="color:#cbd5e1;font-size:11.5px;margin-top:2px;">💡 ${q.tip}</div></div>`).join("");
+      rwBtn.style.display = "block";
+    }
+    showScreen("resultScreen");
+  }
+
+  /* ================= EVENTS ================= */
+  document.getElementById("modeList").addEventListener("click", (e) => {
+    const b = e.target.closest(".mode-btn");
+    if (!b) return;
+    document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel");
+    selectedMode = b.dataset.m;
   });
-  start('4');
+
+  document.getElementById("btnStart").addEventListener("click", () => startGame(selectedMode, null));
+  document.getElementById("btnRetrySame").addEventListener("click", () => startGame(selectedMode, null));
+  document.getElementById("btnRetryWrong").addEventListener("click", () => startGame(selectedMode, wrongs));
+  document.getElementById("btnHome").addEventListener("click", () => showScreen("startScreen"));
+  document.getElementById("btnResHome").addEventListener("click", () => showScreen("startScreen"));
+
+  document.getElementById("btnSpeak").addEventListener("click", () => {
+    if (curQ) speakEn(curQ.w + ". " + curQ.ctx.replace(/<[^>]+>/g, ""));
+  });
+
+  document.getElementById("btnToastPause").addEventListener("click", () => {
+    if (!toastPaused) {
+      toastPaused = true;
+      clearTimeout(toastTimer);
+      toastRem = Math.max(250, toastRem - (performance.now() - toastStart));
+      const f = document.getElementById("ftFill");
+      f.style.transition = "none";
+      f.style.transform = `scaleX(${toastRem / toastDur})`;
+      document.getElementById("btnToastPause").textContent = "▶ 계속";
+    } else {
+      toastPaused = false;
+      document.getElementById("btnToastPause").textContent = "⏸ 멈춤";
+      runToastBar(Math.min(toastRem, 650));
+    }
+  });
+
+  document.getElementById("btnBgm").addEventListener("click", () => {
+    bgmIdx = (bgmIdx + 1) % 4;
+    const b = document.getElementById("btnBgm");
+    b.textContent = BGM_LABELS[bgmIdx];
+    b.classList.toggle("off", bgmIdx === 0);
+    startBgm();
+  });
+
+  document.getElementById("btnStartGuide").addEventListener("click", () => document.getElementById("guideModal").classList.add("open"));
+  document.getElementById("btnGuide").addEventListener("click", () => {
+    if (document.getElementById("fbToast").classList.contains("show") && !toastPaused) {
+      document.getElementById("btnToastPause").click();
+    }
+    document.getElementById("guideModal").classList.add("open");
+  });
+  document.getElementById("btnCloseGuide").addEventListener("click", () => document.getElementById("guideModal").classList.remove("open"));
 })();
 </script>
 </body>
