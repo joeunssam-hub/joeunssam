@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>이제, 영어교육전문가에게! 조은쌤클래스 - 레드 포스 불규칙 과거동사</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="레드포스 과거동사" />
+<title>이제, 영어교육전문가에게! 조은쌤클래스 - 레드 포스 불규칙 과거동사 질주</title>
 <style id="authPrehide">body{visibility:hidden;background:#0f172a;}</style>
 <script>
 (function(){
@@ -16,451 +19,1909 @@
 })();
 </script>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
-  html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:#fff;}
-  #app{width:100%;max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:#0f172a;position:relative;}
-  .screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden;}
-  .screen.active{display:flex;}
+  :root {
+    --red: #dc2626;
+    --red-dark: #991b1b;
+    --gold: #facc15;
+    --sky: #1e4e8c;
+    --ink: #0f172a;
+    --green: #16a34a;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #020617;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    color: #fff;
+  }
+  #app {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #0f172a;
+    box-shadow: 0 0 48px rgba(220, 38, 38, 0.4);
+  }
+  #app.brake-shake {
+    animation: brakeShake 0.4s ease;
+  }
+  @keyframes brakeShake {
+    0%,100% { transform: translate(0, 0); }
+    20% { transform: translate(-7px, 2px); }
+    40% { transform: translate(7px, -3px); }
+    60% { transform: translate(-5px, 2px); }
+    80% { transform: translate(4px, -2px); }
+  }
 
-  /* Start */
-  #startScreen{background:linear-gradient(180deg,#0284c7 0%,#38bdf8 48%,#0f172a 100%);padding:14px;justify-content:space-between;gap:10px;}
-  .hero{background:rgba(15,23,42,0.72);border:2.5px solid #facc15;border-radius:20px;padding:16px 12px;text-align:center;backdrop-filter:blur(6px);}
-  .badge{display:inline-block;background:#dc2626;color:#fff;font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;margin-bottom:6px;}
-  .hero h1{margin:0;font-size:clamp(21px,6.2vw,27px);font-weight:900;color:#fde047;text-shadow:0 3px 0 #7f1d1d;line-height:1.2;}
-  .hero p{margin:6px 0 0;font-size:13px;color:#e0f2fe;font-weight:700;}
-  .course-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .c-btn{background:rgba(15,23,42,0.78);border:2px solid rgba(148,163,184,0.45);border-radius:14px;padding:10px 9px;color:#fff;text-align:left;cursor:pointer;}
-  .c-btn.sel{background:rgba(220,38,38,0.38);border-color:#facc15;}
-  .c-btn b{display:block;font-size:13.5px;color:#fde047;}
-  .c-btn small{display:block;font-size:11px;color:#cbd5e1;margin-top:2px;font-weight:600;}
-  .go-btn{width:100%;padding:16px;border-radius:16px;border:2px solid #fde047;background:linear-gradient(180deg,#ef4444 0%,#b91c1c 100%);color:#fff;font-size:18px;font-weight:900;box-shadow:0 5px 0 #7f1d1d;cursor:pointer;}
-  .go-btn:active{transform:translateY(2px);}
+  /* Brand Bar */
+  .brand-bar {
+    flex: 0 0 auto;
+    background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 50%, #991b1b 100%);
+    color: #fff;
+    padding: max(6px, env(safe-area-inset-top)) 8px 6px;
+    font-size: clamp(11px, 3.1vw, 13.5px);
+    font-weight: 900;
+    border-bottom: 2.5px solid #fde047;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+    white-space: nowrap;
+  }
+  .brand-back {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(15, 23, 42, 0.52);
+    border: 1.5px solid rgba(253, 224, 71, 0.88);
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+  }
+  .brand-title span { color: #fde047; }
+  .brand-spacer { width: 54px; flex-shrink: 0; }
 
-  /* Game */
-  .hud{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#0f172a;border-bottom:1px solid rgba(255,255,255,0.12);}
-  .hud-g{display:flex;align-items:center;gap:5px;}
-  .pill{background:#1e293b;border:1px solid #334155;border-radius:9px;padding:4px 8px;font-size:12px;font-weight:900;}
-  .pill.sc{color:#fde047;}
-  .hbtn{background:#334155;border:1px solid #475569;color:#fff;border-radius:9px;padding:4px 8px;font-size:11.5px;font-weight:800;cursor:pointer;}
-  .stage{position:relative;flex:1 1 48%;min-height:0;overflow:hidden;background:#38bdf8;}
-  #cv{width:100%;height:100%;display:block;}
-  .tele{position:absolute;top:7px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;}
-  .tbox{background:rgba(15,23,42,0.75);border:1.5px solid rgba(255,255,255,0.3);border-radius:10px;padding:4px 8px;font-size:11px;font-weight:900;}
-  .tspeed{color:#fde047;font-size:13.5px;}
-  .cbadge{background:linear-gradient(135deg,#f59e0b,#dc2626);border:2px solid #fde047;border-radius:12px;padding:4px 10px;font-size:12.5px;font-weight:900;opacity:0;transform:scale(0.8);transition:.2s;}
-  .cbadge.show{opacity:1;transform:scale(1);}
-  .shout{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) scale(0.5);font-size:clamp(26px,8vw,38px);font-weight:900;font-style:italic;color:#fde047;-webkit-text-stroke:1.5px #0f172a;text-shadow:0 4px 0 #991b1b;white-space:nowrap;pointer-events:none;opacity:0;transition:.18s;}
-  .shout.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
-  .shout.bad{color:#fda4af;}
-  .toast{position:absolute;left:8px;right:8px;bottom:7px;background:rgba(15,23,42,0.92);border:2px solid #facc15;border-radius:12px;padding:7px 10px;display:none;flex-direction:column;gap:4px;}
-  .toast.show{display:flex;}
-  .toast.bad{border-color:#fb7185;}
-  .t-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
-  .t-forms{font-size:14px;font-weight:900;color:#fde047;}
-  .toast.bad .t-forms{color:#fda4af;}
-  .t-tip{font-size:12px;color:#e2e8f0;font-weight:700;}
-  .t-bar{height:4px;background:rgba(255,255,255,0.2);border-radius:99px;overflow:hidden;}
-  .t-fill{height:100%;width:100%;background:#facc15;transform-origin:left;}
+  .screen {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .screen.active { display: flex; }
 
-  .qpanel{flex:0 0 auto;background:#0f172a;padding:8px 10px max(10px,env(safe-area-inset-bottom));border-top:3px solid #dc2626;display:flex;flex-direction:column;gap:7px;}
-  .qcard{background:#fff;color:#0f172a;border-radius:14px;padding:9px 10px;text-align:center;border:2.5px solid #facc15;}
-  .qtop{display:flex;justify-content:space-between;font-size:11px;font-weight:900;margin-bottom:2px;}
-  .qnum{background:#0f172a;color:#fde047;padding:2px 8px;border-radius:99px;}
-  .qline{display:flex;align-items:baseline;justify-content:center;gap:8px;}
-  .qword{font-size:clamp(26px,7.5vw,34px);font-weight:900;}
-  .qblank{padding:1px 12px;border-radius:9px;background:#fee2e2;border:2px dashed #dc2626;color:#dc2626;font-size:clamp(22px,6.5vw,28px);font-weight:900;}
-  .qkor{font-size:13.5px;font-weight:800;color:#475569;margin-top:2px;}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-  .ch{padding:13px 6px;border-radius:13px;border:2.5px solid #38bdf8;background:#fff;color:#0f172a;font-size:clamp(18px,5.2vw,22px);font-weight:900;box-shadow:0 4px 0 #0284c7;cursor:pointer;}
-  .ch:active:not(:disabled){transform:translateY(2px);}
-  .ch.ok{background:#16a34a;border-color:#bbf7d0;color:#fff;box-shadow:0 4px 0 #14532d;}
-  .ch.ng{background:#e11d48;border-color:#fecdd3;color:#fff;box-shadow:0 4px 0 #881337;}
+  /* ================= START SCREEN ================= */
+  #startScreen {
+    background: linear-gradient(180deg, #1d4e89 0%, #4b8bbe 40%, #9ecae8 64%, #0f172a 100%);
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-card {
+    background: rgba(15, 23, 42, 0.82);
+    border: 3px solid #facc15;
+    border-radius: 22px;
+    padding: 13px 12px 11px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+  }
+  .hero-art {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #dc2626, #ea580c);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 11px;
+    border-radius: 999px;
+    border: 1.5px solid #fde047;
+    margin-bottom: 4px;
+  }
+  .hero-card h1 {
+    margin: 2px 0 4px;
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 900;
+    color: #fde047;
+    line-height: 1.18;
+    text-shadow: 0 3px 0 #7f1d1d;
+  }
+  .hero-card p {
+    margin: 0;
+    font-size: 12.2px;
+    color: #e2e8f0;
+    font-weight: 700;
+    line-height: 1.38;
+  }
+  .hero-chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .hchip {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.16);
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    color: #fef08a;
+  }
 
-  /* Result & Modal */
-  #resScreen{background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);padding:14px;justify-content:space-between;gap:10px;}
-  .rcard{background:rgba(15,23,42,0.8);border:2.5px solid #facc15;border-radius:20px;padding:16px;text-align:center;}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
-  .sbox{background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;}
-  .sbox small{display:block;font-size:11px;color:#94a3b8;font-weight:800;}
-  .sbox b{font-size:19px;color:#fde047;}
-  .wlist{flex:1 1 auto;min-height:0;overflow-y:auto;background:rgba(15,23,42,0.55);border-radius:14px;padding:10px;border:1px solid rgba(255,255,255,0.18);}
-  .witem{display:flex;justify-content:space-between;padding:6px 8px;background:rgba(255,255,255,0.07);border-radius:8px;margin-bottom:5px;font-size:13px;font-weight:800;}
-  .modal{position:absolute;inset:0;background:rgba(15,23,42,0.8);display:none;align-items:center;justify-content:center;padding:14px;z-index:50;}
-  .modal.open{display:flex;}
-  .mcard{width:100%;max-height:82dvh;background:#fff;color:#0f172a;border-radius:16px;border:3px solid #dc2626;display:flex;flex-direction:column;overflow:hidden;}
-  .mhead{background:#0f172a;color:#fde047;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:900;}
-  .mbody{overflow-y:auto;}
-  table{width:100%;border-collapse:collapse;font-size:13px;}
-  th{position:sticky;top:0;background:#1e293b;color:#fff;padding:7px;}
-  td{padding:7px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:700;}
+  .course-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sec-lbl {
+    font-size: 12px;
+    font-weight: 900;
+    color: #fef08a;
+    text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.6);
+    padding-left: 4px;
+  }
+  .course-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .cbtn-start {
+    background: rgba(15, 23, 42, 0.86);
+    border: 2.5px solid rgba(148, 163, 184, 0.45);
+    border-radius: 15px;
+    padding: 10px 9px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .cbtn-start:active { transform: scale(0.97); }
+  .cbtn-start.sel {
+    background: rgba(220, 38, 38, 0.36);
+    border-color: #fde047;
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.28);
+  }
+  .cbtn-start b { display: block; font-size: 13.5px; font-weight: 900; }
+  .cbtn-start.sel b { color: #fde047; }
+  .cbtn-start small { display: block; font-size: 10.5px; color: #cbd5e1; margin-top: 2px; font-weight: 600; }
+
+  .start-actions { display: flex; flex-direction: column; gap: 7px; }
+  .btn-launch {
+    width: 100%;
+    padding: 15px 12px;
+    border-radius: 16px;
+    border: 2.5px solid #fde047;
+    background: linear-gradient(90deg, #dc2626 0%, #ea580c 55%, #f59e0b 100%);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #7f1d1d;
+    cursor: pointer;
+  }
+  .btn-launch:active { transform: translateY(2px); box-shadow: 0 2px 0 #7f1d1d; }
+  .btn-dict {
+    width: 100%;
+    padding: 10px;
+    border-radius: 13px;
+    border: 2px solid #93c5fd;
+    background: rgba(15, 23, 42, 0.84);
+    color: #e0f2fe;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* ================= GAME SCREEN ================= */
+  .hud {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: #0f172a;
+    border-bottom: 1.5px solid rgba(248, 113, 113, 0.35);
+    gap: 4px;
+    z-index: 20;
+  }
+  .hud-g { display: flex; align-items: center; gap: 4px; }
+  .hpill {
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .hpill.sc { color: #fde047; border-color: rgba(253, 224, 71, 0.55); }
+  .hpill.rd { color: #4ade80; border-color: rgba(74, 222, 128, 0.55); }
+  .hpill.rd.warn { color: #fb923c; border-color: #fb923c; }
+  .hpill.rd.danger { background: #9f1239; color: #fff; border-color: #fda4af; }
+  .hbtn {
+    background: #334155;
+    border: 1.5px solid #64748b;
+    color: #fff;
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hbtn.off { background: #1e293b; color: #94a3b8; border-color: #334155; }
+
+  /* REALISTIC ROLLERCOASTER + PARACHUTE STAGE */
+  .coaster-stage {
+    position: relative;
+    flex: 0 0 clamp(164px, 31dvh, 228px);
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 3px solid #fde047;
+    background: #1e4e8c;
+  }
+  #coasterCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .speed-overlay {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .speed-pill {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(253, 224, 71, 0.75);
+    color: #fde047;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11.5px;
+    font-weight: 900;
+    backdrop-filter: blur(4px);
+  }
+  .combo-pill {
+    background: linear-gradient(90deg, #dc2626, #f59e0b);
+    border: 1.5px solid #fff;
+    color: #fff;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 900;
+    display: none;
+  }
+  .combo-pill.show { display: inline-block; }
+
+  .stage-shout {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    transform: translate(-50%, -50%) scale(0.45);
+    font-size: clamp(22px, 6.8vw, 31px);
+    font-weight: 900;
+    font-style: italic;
+    color: #fde047;
+    text-shadow: 0 3.5px 0 #7f1d1d, 0 0 18px rgba(15, 23, 42, 0.75);
+    -webkit-text-stroke: 1.2px #0f172a;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9;
+    transition: all 0.2s cubic-bezier(.18,.89,.32,1.28);
+  }
+  .stage-shout.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .stage-shout.bad  { color: #fecdd3; text-shadow: 0 3.5px 0 #881337; }
+
+  /* Quiz Panel Below Stage (Explanation card stays inside here so Parachuting Rider stays 100% VISIBLE above!) */
+  .quiz-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    padding: 8px 11px max(10px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+  }
+
+  .verb-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #ffffff;
+    color: var(--ink);
+    border: 3.5px solid #dc2626;
+    border-radius: 18px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+  }
+  .vc-top {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .vc-num {
+    background: #0f172a;
+    color: #fde047;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .vc-speak {
+    background: #dbeafe;
+    border: 1.5px solid #2563eb;
+    color: #1d4ed8;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .vc-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .vc-base {
+    font-size: clamp(32px, 9.8vw, 44px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.05;
+  }
+  .vc-arrow {
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 900;
+    color: #dc2626;
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    border-radius: 10px;
+    padding: 1px 9px;
+  }
+  .vc-kor {
+    margin-top: 5px;
+    font-size: clamp(14px, 4.1vw, 17px);
+    font-weight: 800;
+    color: #475569;
+  }
+
+  /* 2x2 Speed Choices */
+  .choices {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .cbtn {
+    padding: 13px 6px;
+    border-radius: 14px;
+    border: 2.5px solid #f87171;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    color: #fff;
+    font-size: clamp(19px, 5.6vw, 24px);
+    font-weight: 900;
+    box-shadow: 0 4px 0 #020617;
+    cursor: pointer;
+    transition: transform 0.08s;
+  }
+  .cbtn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #020617; }
+  .cbtn:disabled { cursor: default; }
+  .cbtn.ok {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    border-color: #bbf7d0;
+    box-shadow: 0 4px 0 #14532d;
+  }
+  .cbtn.ng {
+    background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+    border-color: #fecdd3;
+    box-shadow: 0 4px 0 #881337;
+  }
+
+  /* Explanation Overlay (Inside quiz-panel so the realistic sky & parachute stay visible!) */
+  .exp-box {
+    position: absolute;
+    inset: 8px 11px max(10px, env(safe-area-inset-bottom));
+    background: #fefce8;
+    color: var(--ink);
+    border: 4px solid #dc2626;
+    border-radius: 18px;
+    padding: 10px 12px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    z-index: 20;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    animation: popExp .2s ease;
+  }
+  .exp-box.show { display: flex; }
+  @keyframes popExp {
+    from { opacity: 0; transform: scale(0.93); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .exp-head { font-size: clamp(16px, 4.7vw, 19.5px); font-weight: 900; }
+  .exp-pair {
+    background: #dcfce7;
+    border: 2.5px solid #16a34a;
+    border-radius: 13px;
+    padding: 7px 10px;
+    font-size: clamp(22px, 6.8vw, 30px);
+    font-weight: 900;
+    color: #14532d;
+  }
+  .exp-tip {
+    background: #fef08a;
+    border: 2px solid #ca8a04;
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-size: clamp(13.5px, 4vw, 16px);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .exp-btns {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+  }
+  .ebtn {
+    padding: 11px 8px;
+    border-radius: 12px;
+    border: 2.5px solid var(--ink);
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .ebtn:active { transform: translateY(2px); }
+  .ebtn.sp { background: #dbeafe; color: #1e3a8a; }
+  .ebtn.nx { background: #dc2626; color: #fff; }
+
+  /* ================= RESULT SCREEN ================= */
+  #resultScreen {
+    background: linear-gradient(180deg, #1d4e89 0%, #0f172a 75%);
+    color: #fff;
+    padding: 14px 14px max(14px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .res-card {
+    background: rgba(15, 23, 42, 0.84);
+    border: 3px solid #fde047;
+    border-radius: 20px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .res-card h2 { margin: 4px 0; font-size: 21px; font-weight: 900; color: #fde047; }
+  .res-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .rstat {
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 11px;
+    padding: 8px 4px;
+  }
+  .rstat small { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
+  .rstat b { font-size: 16.5px; color: #fff; }
+  .wrong-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(253, 224, 71, 0.35);
+    border-radius: 15px;
+    padding: 10px;
+  }
+  .w-item {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .w-item b { color: #fde047; }
+  .res-actions { display: flex; flex-direction: column; gap: 7px; }
+  .rbtn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 2.5px solid var(--ink);
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 0 4px 0 #020617;
+  }
+
+  /* ================= 36-VERB DICTIONARY MODAL ================= */
+  .modal-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-height: 84dvh;
+    background: #fff;
+    color: var(--ink);
+    border: 3.5px solid #dc2626;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-head {
+    background: #7f1d1d;
+    color: #fde047;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .modal-body {
+    padding: 8px 10px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dict-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12.5px;
+  }
+  .dict-row:nth-child(even) { background: #f8fafc; }
+  .d-play {
+    background: #fee2e2;
+    border: 1.5px solid #dc2626;
+    color: #991b1b;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="brand-bar" style="flex:0 0 auto;background:linear-gradient(90deg,#991b1b 0%,#dc2626 50%,#b91c1c 100%);color:#fff;padding:max(6px,env(safe-area-inset-top)) 8px 6px;font-size:clamp(11px,3.1vw,13.5px);font-weight:900;border-bottom:2px solid #facc15;display:flex;align-items:center;justify-content:space-between;z-index:30;white-space:nowrap;"><a href="index.html" style="color:#fff;text-decoration:none;background:rgba(15,23,42,0.48);border:1px solid rgba(253,224,71,0.75);border-radius:8px;padding:2px 7px;font-size:11px;font-weight:900;flex-shrink:0;">◀ 메뉴판</a><div style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 4px;">이제, 영어교육전문가에게! <span style="color:#fde047;">조은쌤클래스</span></div><span style="width:52px;flex-shrink:0;"></span></div>
+  <div class="brand-bar">
+    <a class="brand-back" href="index.html">◀ 메뉴판</a>
+    <div class="brand-title">이제, 영어교육전문가에게! <span>조은쌤클래스</span></div>
+    <span class="brand-spacer"></span>
+  </div>
 
+  <!-- ================= START SCREEN ================= -->
   <section id="startScreen" class="screen active">
-    <div class="hero">
-      <div class="badge">RED FORCE · MAX 300 km/h</div>
-      <h1>🚀 레드 포스 하이퍼 코스터<br>불규칙 과거동사 질주!</h1>
-      <p>90° 수직 급상승 & 360° 루프! 연속 정답으로 최고 속도 돌파!</p>
+    <div class="hero-card">
+      <div class="hero-art">
+        <!-- Preview SVG: Sleek Red Force Car + Clear Riders + Parachute -->
+        <svg width="150" height="72" viewBox="0 0 160 76" xmlns="http://www.w3.org/2000/svg">
+          <!-- Parachute Floating on Left -->
+          <path d="M12 22 A20 15 0 0 1 52 22 Z" fill="#ef4444" stroke="#0f172a" stroke-width="1.8"/>
+          <path d="M22 22 A11 15 0 0 1 42 22 Z" fill="#ffffff"/>
+          <line x1="14" y1="22" x2="32" y2="44" stroke="#e2e8f0" stroke-width="1.3"/>
+          <line x1="32" y1="22" x2="32" y2="44" stroke="#e2e8f0" stroke-width="1.3"/>
+          <line x1="50" y1="22" x2="32" y2="44" stroke="#e2e8f0" stroke-width="1.3"/>
+          <!-- Parachuting Rider -->
+          <circle cx="32" cy="46" r="6" fill="#fed7aa" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="27" y="52" width="10" height="10" rx="3" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M27 54 L20 47 M37 54 L44 47" stroke="#fed7aa" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- Red Force Rollercoaster Car on Right with 2 Big Clear Riders! -->
+          <path d="M72 68 Q115 62 156 54" stroke="#dc2626" stroke-width="5" fill="none"/>
+          <!-- Riders -->
+          <circle cx="96" cy="34" r="7.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.6"/>
+          <path d="M89 32 A7.5 6 0 0 1 103 32 Z" fill="#22c55e" stroke="#0f172a" stroke-width="1.4"/>
+          <path d="M90 42 L82 32 M102 42 L110 32" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+          <rect x="90" y="41" width="12" height="10" rx="3" fill="#facc15" stroke="#0f172a" stroke-width="1.4"/>
+
+          <circle cx="124" cy="31" r="7.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.6"/>
+          <path d="M117 29 A7.5 6 0 0 1 131 29 Z" fill="#ec4899" stroke="#0f172a" stroke-width="1.4"/>
+          <path d="M118 39 L111 29 M130 39 L138 29" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+          <rect x="118" y="38" width="12" height="10" rx="3" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"/>
+
+          <!-- Sleek Ferrari Red Chassis -->
+          <path d="M76 58 L82 46 L142 42 L152 50 L146 58 Z" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+          <path d="M84 52 L144 48" stroke="#fde047" stroke-width="2.5"/>
+          <circle cx="94" cy="60" r="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+          <circle cx="136" cy="56" r="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="hero-badge">RED FORCE · 불규칙 과거동사 36선</div>
+      <h1>🎢 레드 포스<br>불규칙 과거동사 질주!</h1>
+      <p>정답이면 시속 300km 터보 가속! 탑승자 전원 환호!<br>틀리면 탑승자가 낙하산을 펴고 하늘 아래로 탈출합니다!</p>
+      <div class="hero-chips">
+        <span class="hchip">🏔️ 사실적 해안·산맥 배경</span>
+        <span class="hchip">🧑‍🤝‍🧑 탑승자 5명 클로즈업</span>
+        <span class="hchip">🪂 오답 시 낙하산 탈출</span>
+      </div>
     </div>
-    <div class="course-grid" id="cGrid">
-      <button class="c-btn sel" data-c="basic"><b>🌿 기본 코스 12</b><small>go, eat, buy, see 등</small></button>
-      <button class="c-btn" data-c="adv"><b>🔥 심화 코스 12</b><small>teach, catch, break 등</small></button>
-      <button class="c-btn" data-c="trap"><b>⚡ 함정 집중 12</b><small>fall/feel, read, find 등</small></button>
-      <button class="c-btn" data-c="all"><b>🚀 전체 36 풀코스</b><small>36문항 논스톱 질주</small></button>
+
+    <div class="course-section">
+      <div class="sec-lbl">🏁 탑승할 코스를 선택하세요 (총 36개 불규칙 동사)</div>
+      <div class="course-grid" id="courseGrid">
+        <button class="cbtn-start sel" data-c="basic">
+          <b>🎢 기초 필수 12</b>
+          <small>go, eat, buy, see, write 등</small>
+        </button>
+        <button class="cbtn-start" data-c="adv">
+          <b>🔥 중급 확장 12</b>
+          <small>teach, think, catch, fly 등</small>
+        </button>
+        <button class="cbtn-start" data-c="trap">
+          <b>⚡ 내신 함정 12</b>
+          <small>fall/feel, find, read, wear 등</small>
+        </button>
+        <button class="cbtn-start" data-c="all">
+          <b>👑 전체 36 풀코스</b>
+          <small>36개 불규칙 과거 완전 정복!</small>
+        </button>
+      </div>
     </div>
-    <button class="go-btn" id="btnStart">🎢 레드 포스 출발하기!</button>
+
+    <div class="start-actions">
+      <button class="btn-launch" id="btnStart">🎢 안전바 내리고 레드 포스 출발!</button>
+      <button class="btn-dict" id="btnOpenDict">📖 탑승 전 불규칙 과거동사 36선 표 보기</button>
+    </div>
   </section>
 
+  <!-- ================= GAME SCREEN ================= -->
   <section id="gameScreen" class="screen">
     <div class="hud">
       <div class="hud-g">
         <button class="hbtn" id="btnHome">🏠</button>
-        <div class="pill sc" id="hScore">0 PT</div>
+        <div class="hpill sc" id="hudScore">0 PT</div>
+        <div class="hpill rd" id="hudRiders">🧑‍🤝‍🧑 5/5 탑승</div>
       </div>
       <div class="hud-g">
-        <button class="hbtn" id="btnSfx">🔊 효과음</button>
-        <button class="hbtn" id="btnRef">📖 동사표</button>
+        <button class="hbtn" id="btnSfx">🔊 사운드</button>
+        <button class="hbtn" id="btnDictIn">📖 동사표</button>
       </div>
     </div>
-    <div class="stage">
-      <canvas id="cv"></canvas>
-      <div class="tele">
-        <div class="tbox"><div class="tspeed" id="tSpd">100 km/h</div><div id="tZone" style="color:#7dd3fc;">LSM LAUNCH</div></div>
-        <div class="cbadge" id="cBadge">🔥 3 COMBO</div>
+
+    <!-- Realistic Scenic Rollercoaster + Parachuting Riders 60fps Canvas -->
+    <div class="coaster-stage">
+      <canvas id="coasterCanvas"></canvas>
+      <div class="speed-overlay">
+        <span class="speed-pill" id="speedPill">⚡ 110 km/h</span>
+        <span class="combo-pill" id="comboPill">🔥 3연속 TURBO</span>
       </div>
-      <div class="shout" id="shout">WOOHOO!!</div>
-      <div class="toast" id="toast">
-        <div class="t-top"><span class="t-forms" id="tForms"></span><button class="hbtn" id="btnPause">⏸ 멈춤</button></div>
-        <div class="t-tip" id="tTip"></div>
-        <div class="t-bar"><div class="t-fill" id="tFill"></div></div>
-      </div>
+      <div class="stage-shout" id="stageShout">TURBO BOOST!!</div>
     </div>
-    <div class="qpanel">
-      <div class="qcard">
-        <div class="qtop"><span class="qnum" id="qNum">Q 1/12</span><span style="color:#dc2626;">과거형(Past) 찾기!</span></div>
-        <div class="qline"><span class="qword" id="qWord">go</span><span style="color:#94a3b8;font-weight:900;">→</span><span class="qblank" id="qBlank">?</span></div>
-        <div class="qkor" id="qKor">가다</div>
+
+    <!-- Quiz Zone -->
+    <div class="quiz-panel">
+      <div class="verb-card">
+        <div class="vc-top">
+          <span class="vc-num" id="vcNum">1 / 12</span>
+          <button class="vc-speak" id="btnVerbSpeak">🔊 원형 발음</button>
+        </div>
+        <div class="vc-row">
+          <span class="vc-base" id="vcBase">go</span>
+          <span class="vc-arrow">→ 과거형?</span>
+        </div>
+        <div class="vc-kor" id="vcKor">가다</div>
       </div>
-      <div class="grid" id="grid"></div>
+
+      <div class="choices" id="choices"></div>
+
+      <!-- Explanation Overlay (stays inside bottom quiz-panel so parachuting rider stays fully visible above!) -->
+      <div class="exp-box" id="expBox">
+        <div class="exp-head" id="expHead">🎢 터보 가속! 전원 안전 탑승!</div>
+        <div class="exp-pair" id="expPair">go → went</div>
+        <div class="exp-tip" id="expTip"></div>
+        <div class="exp-btns">
+          <button class="ebtn sp" id="btnExpSpeak">🔊 원어민 듣기</button>
+          <button class="ebtn nx" id="btnNext">다음 질주 ▶</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="resScreen" class="screen">
-    <div class="rcard">
-      <div style="font-size:44px;" id="rEmoji">🏆</div>
-      <h2 style="margin:6px 0 4px;color:#fde047;" id="rTitle">레드 포스 완주!</h2>
-      <div class="stats">
-        <div class="sbox"><small>최종 점수</small><b id="rScore">0 PT</b></div>
-        <div class="sbox"><small>정답률</small><b id="rAcc">0%</b></div>
-        <div class="sbox"><small>최고 속도</small><b id="rSpd" style="color:#67e8f9;">0 km/h</b></div>
-        <div class="sbox"><small>최대 콤보</small><b id="rCombo" style="color:#4ade80;">0콤보</b></div>
+  <!-- ================= RESULT SCREEN ================= -->
+  <section id="resultScreen" class="screen">
+    <div class="res-card">
+      <div style="font-size:46px;line-height:1;" id="resEmoji">🏆</div>
+      <h2 id="resTitle">RED FORCE 완주 성공!</h2>
+      <p style="margin:2px 0 0;font-size:12.5px;color:#bae6fd;font-weight:700;" id="resSub"></p>
+      <div class="res-stats">
+        <div class="rstat"><small>최종 점수</small><b id="rScore" style="color:#fde047;">0 PT</b></div>
+        <div class="rstat"><small>정답률</small><b id="rAcc" style="color:#4ade80;">100%</b></div>
+        <div class="rstat"><small>안전 도착</small><b id="rRiders" style="color:#67e8f9;">5 / 5명</b></div>
       </div>
     </div>
-    <div class="wlist" id="wList"></div>
-    <div style="display:flex;flex-direction:column;gap:7px;">
-      <button class="go-btn" id="btnRetry" style="padding:13px;font-size:16px;">🎢 다시 질주하기</button>
-      <button class="hbtn" id="btnResHome" style="padding:11px;font-size:13px;">🏠 코스 선택으로</button>
+
+    <div class="wrong-box" id="wrongBox"></div>
+
+    <div class="res-actions">
+      <button class="rbtn" id="btnRetryWrong" style="background:linear-gradient(90deg,#f59e0b,#dc2626);display:none;">🪂 낙하산 탄 동사만 다시 탑승하기</button>
+      <button class="rbtn" id="btnRetrySame" style="background:linear-gradient(90deg,#dc2626,#ea580c);">🎢 같은 코스 다시 질주하기</button>
+      <button class="rbtn" id="btnResHome" style="background:#1e293b;">🏠 코스 선택 화면으로</button>
     </div>
   </section>
 
-  <div class="modal" id="refModal">
-    <div class="mcard">
-      <div class="mhead"><span>📖 불규칙 과거동사 36선</span><button class="hbtn" style="background:#dc2626;" id="btnCloseRef">닫기 ✕</button></div>
-      <div class="mbody"><table><thead><tr><th>원형</th><th>과거형</th><th>뜻</th></tr></thead><tbody id="refBody"></tbody></table></div>
+  <!-- ================= 36-VERB DICTIONARY MODAL ================= -->
+  <div class="modal-bg" id="dictModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>📖 중등 필수 불규칙 과거동사 36선</span>
+        <button class="hbtn" style="background:#dc2626;border-color:#fff;" id="btnCloseDict">닫기 ✕</button>
+      </div>
+      <div class="modal-body" id="dictBody"></div>
     </div>
   </div>
 </div>
 
 <script>
-(()=>{
+(() => {
+  /* Safe polyfill for Canvas roundRect on older mobile browsers */
+  if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+      var rad = typeof r === "number" ? r : (Array.isArray(r) ? r[0] : 4);
+      if (w < 2 * rad) rad = w / 2;
+      if (h < 2 * rad) rad = h / 2;
+      this.moveTo(x + rad, y);
+      this.arcTo(x + w, y, x + w, y + h, rad);
+      this.arcTo(x + w, y + h, x, y + h, rad);
+      this.arcTo(x, y + h, x, y, rad);
+      this.arcTo(x, y, x + w, y, rad);
+      this.closePath();
+      return this;
+    };
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* ================= 36 ESSENTIAL IRREGULAR PAST VERBS ================= */
   const DATA = [
-    {c:'basic',b:'go',p:'went',k:'가다',w:['goed','gone','want'],t:'go의 과거는 완전히 다른 모양 went!'},
-    {c:'basic',b:'eat',p:'ate',k:'먹다',w:['eated','eaten','et'],t:'eat - ate [에이트] - eaten'},
-    {c:'basic',b:'buy',p:'bought',k:'사다',w:['buyed','brought','baught'],t:'brought는 bring(가져오다)의 과거! 사다는 bought!'},
-    {c:'basic',b:'see',p:'saw',k:'보다',w:['seed','seen','sew'],t:'see - saw - seen'},
-    {c:'basic',b:'come',p:'came',k:'오다',w:['comed','come','cam'],t:'o가 a로 변신! come → came'},
-    {c:'basic',b:'make',p:'made',k:'만들다',w:['maked','maded','mad'],t:'make - made - made'},
-    {c:'basic',b:'take',p:'took',k:'가져가다/타다',w:['taked','taken','toke'],t:'take - took - taken'},
-    {c:'basic',b:'give',p:'gave',k:'주다',w:['gived','given','gove'],t:'i가 a로! give → gave'},
-    {c:'basic',b:'write',p:'wrote',k:'쓰다',w:['writed','written','wroted'],t:'write - wrote - written'},
-    {c:'basic',b:'drink',p:'drank',k:'마시다',w:['drinked','drunk','dronk'],t:'i → a 변신! drink → drank'},
-    {c:'basic',b:'swim',p:'swam',k:'수영하다',w:['swimmed','swum','swom'],t:'swim - swam - swum'},
-    {c:'basic',b:'sing',p:'sang',k:'노래하다',w:['singed','sung','song'],t:'sing - sang - sung'},
+    // 기초 필수 12
+    { c:"basic", b:"go", p:"went", k:"가다", w:["goed","gone","want"], t:"go의 과거형은 완전히 다른 모양인 went!" },
+    { c:"basic", b:"eat", p:"ate", k:"먹다", w:["eated","eaten","et"], t:"eat - ate [에이트] - eaten!" },
+    { c:"basic", b:"buy", p:"bought", k:"사다", w:["buyed","brought","baught"], t:"brought는 bring(가져오다)의 과거! 사다는 bought!" },
+    { c:"basic", b:"see", p:"saw", k:"보다", w:["seed","seen","sew"], t:"see - saw - seen!" },
+    { c:"basic", b:"come", p:"came", k:"오다", w:["comed","come","cam"], t:"o가 a로 변신! come → came!" },
+    { c:"basic", b:"make", p:"made", k:"만들다", w:["maked","maded","mad"], t:"make - made - made!" },
+    { c:"basic", b:"take", p:"took", k:"가져가다 / 타다", w:["taked","taken","toke"], t:"take - took - taken!" },
+    { c:"basic", b:"give", p:"gave", k:"주다", w:["gived","given","gove"], t:"i가 a로 변신! give → gave!" },
+    { c:"basic", b:"write", p:"wrote", k:"쓰다", w:["writed","written","wroted"], t:"write - wrote - written!" },
+    { c:"basic", b:"drink", p:"drank", k:"마시다", w:["drinked","drunk","dronk"], t:"i → a 변신! drink - drank - drunk!" },
+    { c:"basic", b:"swim", p:"swam", k:"수영하다", w:["swimmed","swum","swom"], t:"swim - swam - swum!" },
+    { c:"basic", b:"sing", p:"sang", k:"노래하다", w:["singed","sung","song"], t:"sing - sang - sung!" },
 
-    {c:'adv',b:'teach',p:'taught',k:'가르치다',w:['teached','thought','tought'],t:'thought는 think의 과거! 가르치다는 taught (a 주의!)'},
-    {c:'adv',b:'think',p:'thought',k:'생각하다',w:['thinked','taught','thank'],t:'think → thought (o가 들어감!)'},
-    {c:'adv',b:'catch',p:'caught',k:'잡다',w:['catched','cought','caut'],t:'teach-taught처럼 a가 들어간 caught!'},
-    {c:'adv',b:'bring',p:'brought',k:'가져오다',w:['bringed','bought','brang'],t:'r이 살아있는 brought! (bought는 사다)'},
-    {c:'adv',b:'break',p:'broke',k:'깨뜨리다',w:['breaked','broken','braked'],t:'break - broke - broken'},
-    {c:'adv',b:'speak',p:'spoke',k:'말하다',w:['speaked','spoken','spake'],t:'speak - spoke - spoken'},
-    {c:'adv',b:'sleep',p:'slept',k:'자다',w:['sleeped','slapt','slipped'],t:'e가 하나 줄고 t! sleep → slept'},
-    {c:'adv',b:'keep',p:'kept',k:'유지하다/지키다',w:['keeped','kapt','kepted'],t:'sleep-slept와 짝꿍! keep → kept'},
-    {c:'adv',b:'know',p:'knew',k:'알다',w:['knowed','known','knewed'],t:'-ow → -ew 변신! know → knew'},
-    {c:'adv',b:'grow',p:'grew',k:'자라다/키우다',w:['growed','grown','grewed'],t:'grow - grew - grown'},
-    {c:'adv',b:'throw',p:'threw',k:'던지다',w:['throwed','thrown','throught'],t:'throw - threw - thrown'},
-    {c:'adv',b:'fly',p:'flew',k:'날다',w:['flied','flown','flowed'],t:'fly → flew (flowed는 흐르다!)'},
+    // 중급 확장 12
+    { c:"adv", b:"teach", p:"taught", k:"가르치다", w:["teached","thought","tought"], t:"thought는 think의 과거! 가르치다는 a가 들어간 taught!" },
+    { c:"adv", b:"think", p:"thought", k:"생각하다", w:["thinked","taught","thank"], t:"think → thought (o가 들어감!)" },
+    { c:"adv", b:"catch", p:"caught", k:"잡다", w:["catched","cought","caut"], t:"teach-taught처럼 a가 들어간 caught!" },
+    { c:"adv", b:"bring", p:"brought", k:"가져오다", w:["bringed","bought","brang"], t:"r이 살아있는 brought! (bought는 사다)" },
+    { c:"adv", b:"break", p:"broke", k:"깨뜨리다", w:["breaked","broken","braked"], t:"break - broke - broken!" },
+    { c:"adv", b:"speak", p:"spoke", k:"말하다", w:["speaked","spoken","spake"], t:"speak - spoke - spoken!" },
+    { c:"adv", b:"sleep", p:"slept", k:"자다", w:["sleeped","slapt","slipped"], t:"e가 하나 줄고 t! sleep → slept!" },
+    { c:"adv", b:"keep", p:"kept", k:"유지하다 / 지키다", w:["keeped","kapt","kepted"], t:"sleep-slept와 짝꿍! keep → kept!" },
+    { c:"adv", b:"know", p:"knew", k:"알다", w:["knowed","known","knewed"], t:"-ow → -ew 변신! know → knew!" },
+    { c:"adv", b:"grow", p:"grew", k:"자라다 / 키우다", w:["growed","grown","grewed"], t:"grow - grew - grown!" },
+    { c:"adv", b:"throw", p:"threw", k:"던지다", w:["throwed","thrown","throught"], t:"throw - threw - thrown!" },
+    { c:"adv", b:"fly", p:"flew", k:"날다", w:["flied","flown","flowed"], t:"fly → flew! (flowed는 흐르다)" },
 
-    {c:'trap',b:'fall',p:'fell',k:'떨어지다/넘어지다',w:['felt','falled','fallen'],t:'felt는 feel(느끼다)의 과거! 떨어지다는 fell!'},
-    {c:'trap',b:'feel',p:'felt',k:'느끼다',w:['fell','feeled','feelt'],t:'feel → felt (fall-fell과 헷갈리지 마세요!)'},
-    {c:'trap',b:'find',p:'found',k:'찾다/발견하다',w:['finded','founded','fand'],t:'founded는 "설립하다"의 과거! 찾다는 found!'},
-    {c:'trap',b:'read',p:'read',k:'읽다',w:['readed','red','rode'],t:'철자는 read 그대로! 발음만 [레드]!'},
-    {c:'trap',b:'cut',p:'cut',k:'자르다',w:['cutted','cat','cot'],t:'A-A-A형! 모양 변화 없이 cut!'},
-    {c:'trap',b:'put',p:'put',k:'놓다/두다',w:['putted','pat','pot'],t:'A-A-A형! put - put - put'},
-    {c:'trap',b:'leave',p:'left',k:'떠나다/남기다',w:['leaved','lived','loft'],t:'leave → left (왼쪽과 철자 같음!)'},
-    {c:'trap',b:'lose',p:'lost',k:'잃어버리다/지다',w:['losed','loosed','last'],t:'lose → lost (잃어버린!)'},
-    {c:'trap',b:'win',p:'won',k:'이기다',w:['winned','wan','wone'],t:'win → won [원]!'},
-    {c:'trap',b:'wear',p:'wore',k:'입다/쓰다',w:['weared','worn','ware'],t:'wear - wore - worn'},
-    {c:'trap',b:'choose',p:'chose',k:'선택하다',w:['choosed','chosen','chosed'],t:'o가 하나 빠져서 chose!'},
-    {c:'trap',b:'build',p:'built',k:'짓다/건설하다',w:['builded','bold','bilt'],t:'끝의 d가 t로! build → built'}
+    // 내신 함정 12
+    { c:"trap", b:"fall", p:"fell", k:"떨어지다 / 넘어지다", w:["felt","falled","fallen"], t:"felt는 feel(느끼다)의 과거! 떨어지다는 fell!" },
+    { c:"trap", b:"feel", p:"felt", k:"느끼다", w:["fell","feeled","feelt"], t:"feel → felt! (fall-fell과 헷갈리지 마세요!)" },
+    { c:"trap", b:"find", p:"found", k:"찾다 / 발견하다", w:["finded","founded","fand"], t:"founded는 '설립하다'의 과거! 찾다는 found!" },
+    { c:"trap", b:"read", p:"read", k:"읽다", w:["readed","red","rode"], t:"철자는 read 그대로! 발음만 [레드]!" },
+    { c:"trap", b:"cut", p:"cut", k:"자르다", w:["cutted","cat","cot"], t:"A-A-A형! 모양 변화 없이 cut!" },
+    { c:"trap", b:"put", p:"put", k:"놓다 / 두다", w:["putted","pat","pot"], t:"A-A-A형! put - put - put!" },
+    { c:"trap", b:"leave", p:"left", k:"떠나다 / 남기다", w:["leaved","lived","loft"], t:"leave → left (왼쪽과 철자가 같아요!)" },
+    { c:"trap", b:"lose", p:"lost", k:"잃어버리다 / 지다", w:["losed","loosed","last"], t:"lose → lost!" },
+    { c:"trap", b:"win", p:"won", k:"이기다", w:["winned","wan","wone"], t:"win → won [원]!" },
+    { c:"trap", b:"wear", p:"wore", k:"입다 / 쓰다", w:["weared","worn","ware"], t:"wear - wore - worn!" },
+    { c:"trap", b:"choose", p:"chose", k:"선택하다", w:["choosed","chosen","chosed"], t:"o가 하나 빠져서 chose!" },
+    { c:"trap", b:"build", p:"built", k:"짓다 / 건설하다", w:["builded","bold","bilt"], t:"끝의 d가 t로! build → built!" }
   ];
 
-  const SHOUTS_OK = ['WOOHOO!!','AWESOME!!','SO FAST!!','YES!!','AMAZING!!'];
-  const SHOUTS_MAX = ['HYPER SPEED!!','MAX FORCE!!','UNBELIEVABLE!!','300 KM/H!!'];
-  const SHOUTS_NG = ['BRAKE!!','WHOA!!','UH-OH...','TOO SLOW!'];
+  /* ================= REALISTIC COASTER AUDIO (TRACK RUMBLE + WIND + TURBO + PARACHUTE POP!) ================= */
+  let ac = null, sfxOn = true, rNode = null, rGain = null, rFilt = null, wNode = null, wGain = null, ambOn = false;
 
-  let ac=null, sfxOn=true, rNode=null, rGain=null, rFilt=null, wNode=null, wGain=null, ambOn=false;
-  function initAC(){ if(!ac){const A=window.AudioContext||window.webkitAudioContext; if(A) ac=new A();} if(ac&&ac.state==='suspended') ac.resume(); }
-  function mkNoise(sec=1.5){ const b=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; }
-  function startAmb(){
-    if(!sfxOn) return; initAC(); if(!ac||ambOn) return;
-    const nb=mkNoise(2);
-    rNode=ac.createBufferSource(); rNode.buffer=nb; rNode.loop=true;
-    rFilt=ac.createBiquadFilter(); rFilt.type='bandpass'; rFilt.frequency.value=120;
-    rGain=ac.createGain(); rGain.gain.value=0.04;
+  function initAC() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ac = new AC();
+    }
+    if (ac && ac.state === "suspended") ac.resume();
+  }
+
+  function makeNoiseBuf(sec = 2.0) {
+    const b = ac.createBuffer(1, Math.floor(ac.sampleRate * sec), ac.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+
+  function startAmb() {
+    if (!sfxOn) return;
+    initAC();
+    if (!ac || ambOn) return;
+    const nb = makeNoiseBuf(2.0);
+    // Steel track rumble
+    rNode = ac.createBufferSource(); rNode.buffer = nb; rNode.loop = true;
+    rFilt = ac.createBiquadFilter(); rFilt.type = "bandpass"; rFilt.frequency.value = 115;
+    rGain = ac.createGain(); rGain.gain.value = 0.032;
     rNode.connect(rFilt); rFilt.connect(rGain); rGain.connect(ac.destination); rNode.start();
-    wNode=ac.createBufferSource(); wNode.buffer=nb; wNode.loop=true;
-    const wf=ac.createBiquadFilter(); wf.type='bandpass'; wf.frequency.value=700;
-    wGain=ac.createGain(); wGain.gain.value=0.02;
+    // High-altitude rushing wind
+    wNode = ac.createBufferSource(); wNode.buffer = nb; wNode.loop = true;
+    const wf = ac.createBiquadFilter(); wf.type = "bandpass"; wf.frequency.value = 740;
+    wGain = ac.createGain(); wGain.gain.value = 0.016;
     wNode.connect(wf); wf.connect(wGain); wGain.connect(ac.destination); wNode.start();
-    ambOn=true;
-  }
-  function stopAmb(){ if(!ambOn)return; try{rNode.stop();wNode.stop();}catch(e){} ambOn=false; }
-  function updAmb(kmh){
-    if(!ambOn||!ac||!sfxOn) return;
-    const n=Math.min(1,Math.max(0,(kmh-50)/250)), t=ac.currentTime;
-    rFilt.frequency.setTargetAtTime(90+n*220,t,0.08);
-    rGain.gain.setTargetAtTime(0.03+n*0.1,t,0.08);
-    wGain.gain.setTargetAtTime(0.01+n*0.075,t,0.08);
-  }
-  function playOK(cb){
-    if(!sfxOn)return; initAC(); if(!ac)return;
-    const t=ac.currentTime, fs=cb>=3?[523,659,784,1047,1319]:[523,659,784,1047];
-    fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t+i*0.05);g.gain.setValueAtTime(0.22,t+i*0.05);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.05+0.3);o.connect(g);g.connect(ac.destination);o.start(t+i*0.05);o.stop(t+i*0.05+0.32);});
-    const nb=mkNoise(0.25);
-    [0.02,0.14,0.26].forEach((d,i)=>{const s=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;bp.type='bandpass';bp.frequency.value=1000+i*350;g.gain.setValueAtTime(0.32,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.16);s.connect(bp);bp.connect(g);g.connect(ac.destination);s.start(t+d);s.stop(t+d+0.18);});
-  }
-  function playNG(){
-    if(!sfxOn)return; initAC(); if(!ac)return;
-    const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
-    o.type='sawtooth'; o.frequency.setValueAtTime(210,t); o.frequency.linearRampToValueAtTime(110,t+0.32);
-    g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.34);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+0.35);
-    const nb=mkNoise(0.3), s=ac.createBufferSource(), hp=ac.createBiquadFilter(), hg=ac.createGain();
-    s.buffer=nb; hp.type='highpass'; hp.frequency.value=2000; hg.gain.setValueAtTime(0.18,t); hg.gain.exponentialRampToValueAtTime(0.001,t+0.28);
-    s.connect(hp); hp.connect(hg); hg.connect(ac.destination); s.start(t); s.stop(t+0.3);
+    ambOn = true;
   }
 
-  const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
-  let course='basic', qs=[], qi=0, score=0, combo=0, maxC=0, maxS=100, okCnt=0, wrongs=[], locked=false;
-  let tTimer=null, tPaused=false, tRem=0, tDur=1400, tStart=0;
-
-  // Build ref table
-  const refB=document.getElementById('refBody');
-  DATA.forEach(v=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${v.b}</td><td style="color:#dc2626;font-weight:900;">${v.p}</td><td>${v.k}</td>`;refB.appendChild(tr);});
-
-  document.getElementById('cGrid').addEventListener('click',e=>{
-    const b=e.target.closest('.c-btn'); if(!b)return;
-    document.querySelectorAll('.c-btn').forEach(x=>x.classList.remove('sel'));
-    b.classList.add('sel'); course=b.dataset.c;
-  });
-
-  function showScr(id){
-    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    if(id!=='gameScreen'){ stopAmb(); clearTimeout(tTimer); }
+  function stopAmb() {
+    if (!ambOn) return;
+    try { rNode.stop(); wNode.stop(); } catch (e) {}
+    ambOn = false;
   }
 
-  // Canvas Coaster
-  const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
-  let cw=400, ch=250;
-  function rsz(){ const r=cv.parentElement.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); cw=Math.max(200,r.width); ch=Math.max(140,r.height); cv.width=cw*d; cv.height=ch*d; ctx.setTransform(d,0,0,d,0,0); }
-  addEventListener('resize',rsz);
-
-  const CLEN=2000, PTS=[];
-  for(let i=0;i<=400;i++){
-    const t=i/400; let x=t*CLEN, y=35, z='LSM LAUNCH';
-    if(t<0.15){y=35+(t/0.15)*15;}
-    else if(t<0.38){const u=(t-0.15)/0.23, s=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; y=50+s*260; z='⬆️ 90° CLIMB!';}
-    else if(t<0.46){const u=(t-0.38)/0.08; y=310+Math.sin(u*Math.PI)*12; z='🔥 TOP PEAK!';}
-    else if(t<0.65){const u=(t-0.46)/0.19, s=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; y=310-s*268; z='⬇️ MEGA DROP!';}
-    else if(t<0.82){const u=(t-0.65)/0.17, a=-Math.PI/2+u*Math.PI*2; x=0.735*CLEN+Math.cos(a)*85+(u-0.5)*110; y=42+85+Math.sin(a)*85; z='🔄 360° LOOP!';}
-    else{const u=(t-0.82)/0.18; x=(0.82+u*0.18)*CLEN; y=42+Math.sin(u*Math.PI)*95; z='⚡ HYPER BOOST';}
-    PTS.push({x,y,z,s:0});
-  }
-  let arc=0; for(let i=1;i<PTS.length;i++){arc+=Math.hypot(PTS[i].x-PTS[i-1].x,PTS[i].y-PTS[i-1].y);PTS[i].s=arc;}
-  function sample(sIn){
-    const cyc=Math.floor(sIn/arc), s=((sIn%arc)+arc)%arc;
-    let lo=0, hi=PTS.length-1;
-    while(lo<hi-1){const m=(lo+hi)>>1; if(PTS[m].s<=s)lo=m; else hi=m;}
-    const a=PTS[lo], b=PTS[hi], f=(s-a.s)/Math.max(1e-4,b.s-a.s);
-    return {x:cyc*CLEN+a.x+(b.x-a.x)*f, y:a.y+(b.y-a.y)*f, ang:Math.atan2(b.y-a.y,b.x-a.x), z:a.z};
+  function updateAmb(kmh) {
+    if (!ambOn || !ac || !sfxOn) return;
+    const n = Math.min(1, Math.max(0, (kmh - 60) / 240));
+    const t = ac.currentTime;
+    rFilt.frequency.setTargetAtTime(95 + n * 165, t, 0.08);
+    rGain.gain.setTargetAtTime(0.02 + n * 0.04, t, 0.08);
+    wGain.gain.setTargetAtTime(0.01 + n * 0.03, t, 0.08);
   }
 
-  let trS=80, trV=180, boostT=0, brakeT=0, camX=80, camY=100, parts=[], lastT=performance.now();
-  function burst(x,y){
-    const cs=['#fde047','#ef4444','#38bdf8','#4ade80','#fff'];
-    for(let i=0;i<30;i++){const a=Math.random()*Math.PI*2, sp=70+Math.random()*130; parts.push({x,y:y+15,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp+30,l:0.9,c:cs[i%5]});}
-  }
-  function loop(now){
-    requestAnimationFrame(loop);
-    if(!document.getElementById('gameScreen').classList.contains('active')){lastT=now;return;}
-    const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
-    boostT=Math.max(0,boostT-dt); brakeT=Math.max(0,brakeT-dt);
-    const h=sample(trS);
-    const tgt=brakeT>0?50:Math.max(130,190+Math.min(240,combo*40)+(boostT>0?210:0)-Math.sin(h.ang)*80);
-    trV+=(tgt-trV)*Math.min(1,dt*4.5); trS+=trV*dt;
-    const chd=sample(trS), kmh=Math.round(Math.min(300,Math.max(40,trV*0.55)));
-    if(kmh>maxS) maxS=kmh;
-    document.getElementById('tSpd').textContent=`${kmh} km/h${combo>=4?' ⚡MAX':''}`;
-    document.getElementById('tZone').textContent=chd.z;
-    updAmb(kmh);
+  function playTurboBoostSfx(combo) {
+    if (!sfxOn) return;
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    // Engine roar rev-up
+    const rev = ac.createOscillator(), rg = ac.createGain();
+    rev.type = "sawtooth";
+    rev.frequency.setValueAtTime(140, t);
+    rev.frequency.exponentialRampToValueAtTime(420, t + 0.28);
+    rg.gain.setValueAtTime(0.08, t);
+    rg.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    rev.connect(rg); rg.connect(ac.destination); rev.start(t); rev.stop(t + 0.34);
 
-    const z=cw<380?0.62:0.74;
-    camX+=(chd.x+50-camX)*Math.min(1,dt*6); camY+=(Math.max(105,chd.y+15)-camY)*Math.min(1,dt*5.5);
-    const sx=wx=>cw*0.42+(wx-camX)*z, sy=wy=>ch*0.66-(wy-camY)*z;
-
-    const sg=ctx.createLinearGradient(0,0,0,ch); sg.addColorStop(0,'#0284c7'); sg.addColorStop(0.65,'#38bdf8'); sg.addColorStop(1,'#e0f2fe');
-    ctx.fillStyle=sg; ctx.fillRect(0,0,cw,ch);
-    const gy=sy(0); if(gy<ch+20){ctx.fillStyle='#16a34a';ctx.fillRect(0,gy,cw,ch-gy+30);}
-
-    const cMin=Math.floor((camX-cw/z)/CLEN)-1, cMax=Math.floor((camX+cw/z)/CLEN)+1;
-    for(let cyc=cMin;cyc<=cMax;cyc++){
-      const ox=cyc*CLEN;
-      // Red truss tower
-      const tx=sx(ox+CLEN*0.42), ty=sy(310);
-      if(tx>-200&&tx<cw+200){
-        ctx.strokeStyle='#dc2626'; ctx.lineWidth=4;
-        ctx.beginPath(); ctx.moveTo(tx-10,ty); ctx.lineTo(tx-75,gy); ctx.moveTo(tx+10,ty); ctx.lineTo(tx+75,gy); ctx.stroke();
-      }
-      ctx.strokeStyle='#b91c1c'; ctx.lineWidth=3.5*z;
-      for(let i=0;i<PTS.length;i+=26){const p=PTS[i], px=sx(ox+p.x); if(px<-40||px>cw+40)continue; ctx.beginPath();ctx.moveTo(px,sy(p.y)+4);ctx.lineTo(px,gy);ctx.stroke();}
-      ctx.beginPath();
-      for(let i=0;i<PTS.length;i+=2){const p=PTS[i], px=sx(ox+p.x), py=sy(p.y); if(i===0)ctx.moveTo(px,py+5*z); else ctx.lineTo(px,py+5*z);}
-      ctx.strokeStyle='#dc2626'; ctx.lineWidth=7.5*z; ctx.stroke();
-      ctx.beginPath();
-      for(let i=0;i<PTS.length;i+=2){const p=PTS[i], px=sx(ox+p.x), py=sy(p.y); if(i===0)ctx.moveTo(px,py); else ctx.lineTo(px,py);}
-      ctx.strokeStyle='#1e293b'; ctx.lineWidth=5.5*z; ctx.stroke();
-      ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=2*z; ctx.stroke();
-    }
-
-    // 3-car F1 train
-    for(let car=2;car>=0;car--){
-      const pt=sample(trS-car*42);
-      ctx.save(); ctx.translate(sx(pt.x),sy(pt.y)); ctx.rotate(-pt.ang);
-      if(car===2&&(boostT>0||combo>=2)){
-        ctx.fillStyle='#f97316'; ctx.beginPath(); ctx.moveTo(-18*z,-7*z); ctx.lineTo(-48*z,-2*z); ctx.lineTo(-18*z,3*z); ctx.fill();
-      }
-      ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(0,-17*z,5*z,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#dc2626'; ctx.strokeStyle='#7f1d1d'; ctx.lineWidth=1.5;
-      ctx.beginPath(); ctx.roundRect(-18*z,-13*z,36*z,12*z,4*z); ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#fde047'; ctx.fillRect(-13*z,-7*z,26*z,2.5*z);
-      ctx.restore();
-    }
-    for(let i=parts.length-1;i>=0;i--){
-      const p=parts[i]; p.l-=dt; p.vy-=130*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
-      ctx.globalAlpha=Math.max(0,p.l); ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(sx(p.x),sy(p.y),4*z,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
-      if(p.l<=0) parts.splice(i,1);
-    }
-  }
-  requestAnimationFrame(loop);
-
-  function startGame(){
-    qs=shuf(course==='all'?DATA:DATA.filter(v=>v.c===course));
-    qi=0; score=0; combo=0; maxC=0; maxS=100; okCnt=0; wrongs=[]; locked=false;
-    showScr('gameScreen'); rsz(); startAmb(); updHUD(); renderQ();
-  }
-  function updHUD(){
-    document.getElementById('hScore').textContent=`${score.toLocaleString()} PT`;
-    const cb=document.getElementById('cBadge');
-    if(combo>=2){cb.textContent=combo>=4?`⚡ ${combo} COMBO MAX`:`🔥 ${combo} COMBO`;cb.classList.add('show');}
-    else cb.classList.remove('show');
-  }
-  function renderQ(){
-    clearTimeout(tTimer); document.getElementById('toast').classList.remove('show');
-    if(qi>=qs.length){ finish(); return; }
-    const q=qs[qi]; locked=false;
-    document.getElementById('qNum').textContent=`Q ${qi+1}/${qs.length}`;
-    document.getElementById('qWord').textContent=q.b;
-    const bl=document.getElementById('qBlank'); bl.textContent='?'; bl.style.color='#dc2626'; bl.style.background='#fee2e2';
-    document.getElementById('qKor').textContent=q.k;
-    const g=document.getElementById('grid'); g.innerHTML='';
-    shuf([q.p,...q.w]).forEach(o=>{
-      const b=document.createElement('button'); b.className='ch'; b.textContent=o;
-      b.onclick=()=>onAns(b,o,q); g.appendChild(b);
+    // Bright victory chime
+    const notes = combo >= 3 ? [523, 659, 784, 1047, 1319] : [523, 659, 784, 1047];
+    notes.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(f, t + i * 0.05);
+      g.gain.setValueAtTime(0.15, t + i * 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.05 + 0.22);
+      o.connect(g); g.connect(ac.destination); o.start(t + i * 0.05); o.stop(t + i * 0.05 + 0.24);
     });
   }
-  function showShout(txt,bad){
-    const s=document.getElementById('shout'); s.textContent=txt; s.classList.toggle('bad',bad); s.classList.add('show');
-    setTimeout(()=>s.classList.remove('show'),950);
-  }
-  function onAns(b,o,q){
-    if(locked)return; locked=true; initAC(); if(!ambOn&&sfxOn)startAmb();
-    document.querySelectorAll('#grid .ch').forEach(x=>x.disabled=true);
-    const bl=document.getElementById('qBlank'); bl.textContent=q.p;
-    const ok=o===q.p;
-    if(ok){
-      b.classList.add('ok'); bl.style.color='#15803d'; bl.style.background='#dcfce7';
-      combo++; if(combo>maxC)maxC=combo; okCnt++;
-      const pt=Math.min(500,100+(combo-1)*50); score+=pt;
-      boostT=1.4; playOK(combo); const h=sample(trS); burst(h.x,h.y);
-      showShout((combo>=3?SHOUTS_MAX[combo%SHOUTS_MAX.length]:SHOUTS_OK[qi%SHOUTS_OK.length])+` +${pt}`,false);
-      updHUD(); runToast(q,true,1250);
-    }else{
-      b.classList.add('ng'); document.querySelectorAll('#grid .ch').forEach(x=>{if(x.textContent===q.p)x.classList.add('ok');});
-      combo=0; wrongs.push(q); brakeT=1.0; playNG();
-      showShout(SHOUTS_NG[qi%SHOUTS_NG.length],true);
-      updHUD(); runToast(q,false,1900);
-    }
-  }
-  function runToast(q,ok,ms){
-    clearTimeout(tTimer); tPaused=false; tDur=ms; tRem=ms;
-    const el=document.getElementById('toast'); el.classList.toggle('bad',!ok); el.classList.add('show');
-    document.getElementById('tForms').textContent=`${ok?'✅':'❌'} ${q.b} → ${q.p} (${q.k})`;
-    document.getElementById('tTip').textContent='💡 '+q.t;
-    document.getElementById('btnPause').textContent='⏸ 멈춤';
-    goBar(ms);
-  }
-  function goBar(ms){
-    clearTimeout(tTimer); tStart=performance.now();
-    const f=document.getElementById('tFill'); f.style.transition='none'; f.style.transform=`scaleX(${ms/tDur})`; void f.offsetWidth;
-    f.style.transition=`transform ${ms}ms linear`; f.style.transform='scaleX(0)';
-    tTimer=setTimeout(()=>{qi++;renderQ();},ms);
-  }
-  document.getElementById('btnPause').onclick=()=>{
-    if(!tPaused){ tPaused=true; clearTimeout(tTimer); tRem=Math.max(300,tRem-(performance.now()-tStart)); const f=document.getElementById('tFill'); f.style.transition='none'; f.style.transform=`scaleX(${tRem/tDur})`; document.getElementById('btnPause').textContent='▶ 계속'; }
-    else{ tPaused=false; document.getElementById('btnPause').textContent='⏸ 멈춤'; goBar(Math.min(tRem,700)); }
-  };
-  function finish(){
-    stopAmb(); showScr('resScreen');
-    document.getElementById('rScore').textContent=`${score.toLocaleString()} PT`;
-    document.getElementById('rAcc').textContent=`${okCnt}/${qs.length} (${Math.round(okCnt/qs.length*100)}%)`;
-    document.getElementById('rSpd').textContent=`${maxS} km/h`;
-    document.getElementById('rCombo').textContent=`${maxC}콤보`;
-    const wl=document.getElementById('wList');
-    if(!wrongs.length) wl.innerHTML='<div style="text-align:center;padding:24px;color:#4ade80;font-weight:900;">🎉 단 하나도 틀리지 않고 완벽 완주!</div>';
-    else wl.innerHTML='<div style="color:#fda4af;font-weight:900;margin-bottom:6px;">❌ 틀린 불규칙 동사 복습</div>'+wrongs.map(v=>`<div class="witem"><span>${v.b} (${v.k})</span><span style="color:#fde047;">→ ${v.p}</span></div>`).join('');
+
+  function playParachuteEjectSfx() {
+    if (!sfxOn) return;
+    initAC(); if (!ac) return;
+    const t = ac.currentTime;
+    // 1. Ejection seat spring "BOING!"
+    const sp = ac.createOscillator(), sg = ac.createGain();
+    sp.type = "sine";
+    sp.frequency.setValueAtTime(220, t);
+    sp.frequency.exponentialRampToValueAtTime(760, t + 0.14);
+    sp.frequency.exponentialRampToValueAtTime(420, t + 0.24);
+    sg.gain.setValueAtTime(0.18, t);
+    sg.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+    sp.connect(sg); sg.connect(ac.destination); sp.start(t); sp.stop(t + 0.28);
+
+    // 2. Parachute canopy inflating "FWOOOSH-POP!" at t + 0.24s
+    const nb = makeNoiseBuf(0.45);
+    const ns = ac.createBufferSource(); ns.buffer = nb;
+    const lp = ac.createBiquadFilter(); lp.type = "bandpass";
+    lp.frequency.setValueAtTime(420, t + 0.22);
+    lp.frequency.exponentialRampToValueAtTime(1250, t + 0.34);
+    lp.frequency.exponentialRampToValueAtTime(320, t + 0.62);
+    const ng = ac.createGain();
+    ng.gain.setValueAtTime(0.001, t + 0.20);
+    ng.gain.linearRampToValueAtTime(0.28, t + 0.28);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.64);
+    ns.connect(lp); lp.connect(ng); ng.connect(ac.destination);
+    ns.start(t + 0.20); ns.stop(t + 0.66);
   }
 
-  document.getElementById('btnStart').onclick=startGame;
-  document.getElementById('btnRetry').onclick=startGame;
-  document.getElementById('btnHome').onclick=()=>showScr('startScreen');
-  document.getElementById('btnResHome').onclick=()=>showScr('startScreen');
-  document.getElementById('btnSfx').onclick=()=>{ sfxOn=!sfxOn; document.getElementById('btnSfx').textContent=sfxOn?'🔊 효과음':'🔇 음소거'; if(sfxOn)startAmb(); else stopAmb(); };
-  document.getElementById('btnRef').onclick=()=>document.getElementById('refModal').classList.add('open');
-  document.getElementById('btnCloseRef').onclick=()=>document.getElementById('refModal').classList.remove('open');
+  function speakEn(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ================= REALISTIC SCENERY + CLOSE-UP RIDERS + PARACHUTE CANVAS ================= */
+  const cv = document.getElementById("coasterCanvas");
+  const ctx = cv.getContext("2d");
+  let cw = 400, ch = 190, dpr = 1;
+
+  function resizeCoaster() {
+    const r = cv.parentElement.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(200, r.width);
+    ch = Math.max(145, r.height);
+    cv.width = Math.floor(cw * dpr);
+    cv.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeCoaster);
+
+  // 5 Distinct, Clearly Visible Riders seated along the Red Force train (index 0 = front, index 4 = rear)
+  const RIDER_CREW = [
+    { name:"민준", hair:"#1e293b", shirt:"#facc15", acc:"goggles", chute1:"#ef4444", chute2:"#ffffff" },
+    { name:"서연", hair:"#78350f", shirt:"#ec4899", acc:"bow",     chute1:"#38bdf8", chute2:"#fef08a" },
+    { name:"도윤", hair:"#451a03", shirt:"#22c55e", acc:"cap",     chute1:"#f97316", chute2:"#ffffff" },
+    { name:"하은", hair:"#92400e", shirt:"#a855f7", acc:"band",    chute1:"#ec4899", chute2:"#bae6fd" },
+    { name:"지호", hair:"#0f172a", shirt:"#38bdf8", acc:"beanie",  chute1:"#22c55e", chute2:"#fde047" }
+  ];
+
+  // Volumetric Realistic Clouds
+  const CLOUDS = [
+    { x: 0.12, y: 0.18, s: 1.05, sp: 0.008 },
+    { x: 0.48, y: 0.13, s: 1.25, sp: 0.006 },
+    { x: 0.82, y: 0.22, s: 0.92, sp: 0.010 },
+    { x: 0.30, y: 0.29, s: 0.78, sp: 0.013 },
+    { x: 0.70, y: 0.31, s: 0.85, sp: 0.011 }
+  ];
+
+  let worldDist = 0;
+  let kmh = 110;
+  let targetKmh = 110;
+  let ridersRemaining = 5;
+  let cheerTimer = 0;
+  let turboFlame = 0;
+  let windStreaks = [];
+  let sparks = [];
+  let parachutists = []; // Active ejecting / floating riders!
+
+  // Smooth Rollercoaster Track Elevation Function
+  function trackY(worldX) {
+    const base = ch * 0.77;
+    const amp = ch * 0.13;
+    return base
+      + Math.sin(worldX * 0.0052) * amp
+      + Math.sin(worldX * 0.0115 + 1.2) * (amp * 0.38);
+  }
+
+  function trackAngle(worldX) {
+    const dy = trackY(worldX + 4) - trackY(worldX - 4);
+    return Math.atan2(dy, 8);
+  }
+
+  // Launch the backmost remaining rider out of their seat with a big realistic parachute!
+  function ejectRiderWithParachute(seatIdx) {
+    const crew = RIDER_CREW[seatIdx];
+    const trainFrontX = cw * 0.72;
+    const seatOffsets = [0, -30, -64, -94, -124];
+    const sx = trainFrontX + (seatOffsets[seatIdx] || -60);
+    const sy = trackY(worldDist + sx) - 24;
+
+    parachutists.push({
+      crew,
+      x: sx,
+      y: sy,
+      vx: -38 - Math.random() * 18,
+      vy: -220, // Initial upward pop out of the coaster seat!
+      t: 0,
+      chuteOpen: 0, // 0 -> 1 smooth canopy inflation!
+      swayPhase: Math.random() * Math.PI * 2,
+      done: false
+    });
+
+    // Brake sparks from coaster wheels
+    for (let i = 0; i < 18; i++) {
+      sparks.push({
+        x: sx, y: sy + 20,
+        vx: -60 - Math.random() * 110,
+        vy: -30 - Math.random() * 70,
+        life: 0.65,
+        col: i % 2 === 0 ? "#fde047" : "#f97316"
+      });
+    }
+  }
+
+  function drawRealisticSkyAndMountains(now) {
+    // 1. Photographic Daylight Sky Gradient (deep cobalt -> cerulean -> pale horizon haze)
+    const sky = ctx.createLinearGradient(0, 0, 0, ch * 0.72);
+    sky.addColorStop(0.00, "#184682");
+    sky.addColorStop(0.38, "#3e82c4");
+    sky.addColorStop(0.74, "#8fc0e6");
+    sky.addColorStop(1.00, "#e5eef4");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // 2. Radiant Sun + Soft Atmospheric Scattering + Subtle Lens Flare
+    const sunX = cw * 0.80, sunY = ch * 0.20;
+    const sunGlow = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, cw * 0.34);
+    sunGlow.addColorStop(0.0, "rgba(255, 253, 235, 0.98)");
+    sunGlow.addColorStop(0.14, "rgba(255, 244, 200, 0.65)");
+    sunGlow.addColorStop(0.45, "rgba(255, 238, 195, 0.16)");
+    sunGlow.addColorStop(1.0, "rgba(255, 238, 195, 0)");
+    ctx.fillStyle = sunGlow;
+    ctx.fillRect(0, 0, cw, ch * 0.75);
+
+    // Subtle photographic lens flare orbs
+    ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
+    ctx.beginPath(); ctx.arc(sunX - cw * 0.16, sunY + ch * 0.12, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(sunX - cw * 0.28, sunY + ch * 0.21, 5.5, 0, Math.PI * 2); ctx.fill();
+
+    // 3. Multi-layered Volumetric Realistic Cumulus Clouds
+    CLOUDS.forEach((c, idx) => {
+      const cx = ((c.x * cw - worldDist * c.sp) % (cw + 160) + (cw + 160)) % (cw + 160) - 80;
+      const cy = c.y * ch;
+      const s = c.s;
+      ctx.save();
+      ctx.translate(cx, cy);
+      // Soft cool underside shadow
+      ctx.fillStyle = "rgba(130, 162, 192, 0.42)";
+      ctx.beginPath();
+      ctx.ellipse(0, 6 * s, 34 * s, 9 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Lit fluffy puffs with vertical shading
+      const cg = ctx.createLinearGradient(0, -18 * s, 0, 10 * s);
+      cg.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+      cg.addColorStop(0.7, "rgba(242, 248, 255, 0.88)");
+      cg.addColorStop(1, "rgba(182, 206, 228, 0.72)");
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(-20 * s, 2 * s, 12 * s, 0, Math.PI * 2);
+      ctx.arc(-6 * s, -6 * s, 16 * s, 0, Math.PI * 2);
+      ctx.arc(12 * s, -3 * s, 14 * s, 0, Math.PI * 2);
+      ctx.arc(24 * s, 3 * s, 10 * s, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // 4. Far Hazy Alpine Mountain Range (Atmospheric Perspective)
+    const farOff = (worldDist * 0.04) % cw;
+    const farGrad = ctx.createLinearGradient(0, ch * 0.36, 0, ch * 0.70);
+    farGrad.addColorStop(0, "#7b9ec0");
+    farGrad.addColorStop(0.55, "#98b6d1");
+    farGrad.addColorStop(1, "#c4d8e8");
+    ctx.fillStyle = farGrad;
+    for (let rep = -1; rep <= 1; rep++) {
+      const bx = rep * cw - farOff;
+      ctx.beginPath();
+      ctx.moveTo(bx, ch * 0.72);
+      ctx.lineTo(bx + cw * 0.14, ch * 0.45);
+      ctx.lineTo(bx + cw * 0.28, ch * 0.54);
+      ctx.lineTo(bx + cw * 0.46, ch * 0.38);
+      ctx.lineTo(bx + cw * 0.62, ch * 0.51);
+      ctx.lineTo(bx + cw * 0.79, ch * 0.41);
+      ctx.lineTo(bx + cw * 1.00, ch * 0.56);
+      ctx.lineTo(bx + cw, ch * 0.72);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle sunlit snow highlights on high alpine ridges
+      ctx.fillStyle = "rgba(255, 255, 255, 0.38)";
+      ctx.beginPath();
+      ctx.moveTo(bx + cw * 0.46, ch * 0.38);
+      ctx.lineTo(bx + cw * 0.52, ch * 0.45);
+      ctx.lineTo(bx + cw * 0.47, ch * 0.44);
+      ctx.lineTo(bx + cw * 0.42, ch * 0.46);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = farGrad;
+    }
+
+    // 5. Shimmering Realistic Coastal Sea / Lake at Horizon
+    const seaTop = ch * 0.62;
+    const seaGrad = ctx.createLinearGradient(0, seaTop, 0, ch * 0.80);
+    seaGrad.addColorStop(0, "#2f74a8");
+    seaGrad.addColorStop(0.5, "#1f5a8a");
+    seaGrad.addColorStop(1, "#163f64");
+    ctx.fillStyle = seaGrad;
+    ctx.fillRect(0, seaTop, cw, ch * 0.22);
+
+    // Animated Sunlight Sparkles on the Ocean Surface
+    ctx.fillStyle = "rgba(255, 250, 220, 0.45)";
+    for (let i = 0; i < 16; i++) {
+      const gx = sunX - 36 + ((i * 19 + Math.sin(now * 0.004 + i) * 8) % 76);
+      const gy = seaTop + 3 + (i * 2.1);
+      const gw = 12 - i * 0.45;
+      if (gw > 2) ctx.fillRect(gx, gy, gw, 1.4);
+    }
+
+    // 6. Distant Realistic Theme-Park Coastline (Ferris Wheel + Mid-Distance Forested Hills)
+    const midOff = (worldDist * 0.14) % (cw * 1.4);
+    const fwX = ((cw * 0.32 - midOff) % (cw * 1.4) + cw * 1.4) % (cw * 1.4) - 60;
+    const fwY = ch * 0.61;
+    // Realistic Ferris Wheel Silhouette
+    ctx.save();
+    ctx.strokeStyle = "rgba(38, 62, 86, 0.65)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(fwX - 11, ch * 0.78); ctx.lineTo(fwX, fwY); ctx.lineTo(fwX + 11, ch * 0.78); ctx.stroke();
+    ctx.beginPath(); ctx.arc(fwX, fwY, 21, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(fwX, fwY, 13, 0, Math.PI * 2); ctx.stroke();
+    for (let s = 0; s < 8; s++) {
+      const a = now * 0.0005 + (s * Math.PI) / 4;
+      ctx.beginPath(); ctx.moveTo(fwX, fwY); ctx.lineTo(fwX + Math.cos(a) * 21, fwY + Math.sin(a) * 21); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Lush Mid-Ground Evergreen Hills
+    const hillOff = (worldDist * 0.24) % cw;
+    const hillGrad = ctx.createLinearGradient(0, ch * 0.64, 0, ch);
+    hillGrad.addColorStop(0, "#2f6b4f");
+    hillGrad.addColorStop(0.55, "#1f4e3a");
+    hillGrad.addColorStop(1, "#123225");
+    ctx.fillStyle = hillGrad;
+    for (let rep = -1; rep <= 1; rep++) {
+      const hx = rep * cw - hillOff;
+      ctx.beginPath();
+      ctx.moveTo(hx, ch);
+      ctx.lineTo(hx, ch * 0.76);
+      ctx.quadraticCurveTo(hx + cw * 0.18, ch * 0.64, hx + cw * 0.36, ch * 0.74);
+      ctx.quadraticCurveTo(hx + cw * 0.58, ch * 0.82, hx + cw * 0.78, ch * 0.68);
+      ctx.quadraticCurveTo(hx + cw * 0.90, ch * 0.63, hx + cw, ch * 0.76);
+      ctx.lineTo(hx + cw, ch);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Foreground Pine Tree Silhouettes (realistic depth cues)
+    const treeOff = (worldDist * 0.42) % 90;
+    ctx.fillStyle = "#163c2c";
+    for (let x = -40; x < cw + 60; x += 45) {
+      const tx = x - treeOff;
+      const th = 22 + ((Math.abs(Math.floor(x)) * 7) % 14);
+      ctx.beginPath();
+      ctx.moveTo(tx, ch - th);
+      ctx.lineTo(tx - 11, ch);
+      ctx.lineTo(tx + 11, ch);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  function drawRealisticTrack() {
+    // 1. Tall Steel Lattice Support Pillars (Red Force real steel towers)
+    const pillarGap = 86;
+    const startP = Math.floor(worldDist / pillarGap) * pillarGap;
+    for (let wx = startP; wx < worldDist + cw + pillarGap; wx += pillarGap) {
+      const sx = wx - worldDist;
+      const ty = trackY(wx) + 6;
+      // Metallic steel column
+      const pg = ctx.createLinearGradient(sx - 5, 0, sx + 5, 0);
+      pg.addColorStop(0, "#475569");
+      pg.addColorStop(0.4, "#cbd5e1");
+      pg.addColorStop(1, "#1e293b");
+      ctx.fillStyle = pg;
+      ctx.fillRect(sx - 4.5, ty, 9, ch - ty + 4);
+      // Cross diagonal struts for realism
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.55)";
+      ctx.lineWidth = 1.4;
+      for (let y = ty + 6; y < ch; y += 14) {
+        ctx.beginPath();
+        ctx.moveTo(sx - 4.5, y); ctx.lineTo(sx + 4.5, y + 12);
+        ctx.moveTo(sx + 4.5, y); ctx.lineTo(sx - 4.5, y + 12);
+        ctx.stroke();
+      }
+    }
+
+    // 2. Lower Box-Spine Red Steel Truss
+    ctx.strokeStyle = "#7f1d1d";
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    for (let x = -10; x <= cw + 10; x += 8) {
+      const y = trackY(worldDist + x) + 7;
+      if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // 3. Upper Crimson Steel Rails + Specular Metallic Shine
+    ctx.strokeStyle = "#dc2626";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    for (let x = -10; x <= cw + 10; x += 8) {
+      const y = trackY(worldDist + x);
+      if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255, 225, 225, 0.65)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let x = -10; x <= cw + 10; x += 8) {
+      const y = trackY(worldDist + x) - 1.5;
+      if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // 4. White/Silver Cross Ties between upper and lower rail
+    const tieGap = 16;
+    const startTie = Math.floor(worldDist / tieGap) * tieGap;
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 2;
+    for (let wx = startTie; wx < worldDist + cw + tieGap; wx += tieGap) {
+      const sx = wx - worldDist;
+      const ty = trackY(wx);
+      ctx.beginPath(); ctx.moveTo(sx, ty + 1); ctx.lineTo(sx, ty + 8); ctx.stroke();
+    }
+  }
+
+  // Draw ONE Large, Crystal-Clear Expressive Rider (used both in coaster seats & under parachute!)
+  function drawClearRider(crew, mode, now) {
+    // mode: 'seated' | 'cheer' | 'chute'
+    const isCheer = mode === "cheer";
+    const isChute = mode === "chute";
+    const kick = isChute ? Math.sin(now * 0.025) * 5 : 0;
+    const wave = isCheer ? Math.sin(now * 0.024) * 5 : (isChute ? Math.sin(now * 0.02) * 4 : Math.sin(now * 0.008) * 1.5);
+
+    // Legs (only visible when parachuting!)
+    if (isChute) {
+      ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 4.2; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-4, 6); ctx.lineTo(-7 - kick * 0.5, 17);
+      ctx.moveTo(4, 6);  ctx.lineTo(7 + kick * 0.5, 17);
+      ctx.stroke();
+      // Little white sneakers
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(-8 - kick * 0.5, 18, 4, 2.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(8 + kick * 0.5, 18, 4, 2.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    // Raised / Waving Arms (Drawn behind torso/head for clean silhouette)
+    ctx.strokeStyle = "#fed7aa"; ctx.lineWidth = 4.2; ctx.lineCap = "round";
+    if (isCheer || isChute) {
+      ctx.beginPath();
+      ctx.moveTo(-7, -2); ctx.lineTo(-14, -18 + wave);
+      ctx.moveTo(7, -2);  ctx.lineTo(14, -18 - wave);
+      ctx.stroke();
+    } else {
+      // Holding safety bar / wind-excited slight raise
+      ctx.beginPath();
+      ctx.moveTo(-7, -2); ctx.lineTo(-12, -10 + wave);
+      ctx.moveTo(7, -2);  ctx.lineTo(12, -10 - wave);
+      ctx.stroke();
+    }
+
+    // Torso / Jacket
+    ctx.fillStyle = crew.shirt; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(-8.5, -5, 17, 13, 5); ctx.fill(); ctx.stroke();
+
+    // Safety harness straps when seated OR parachute harness straps when floating
+    ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-5, -5); ctx.lineTo(-5, 6);
+    ctx.moveTo(5, -5);  ctx.lineTo(5, 6);
+    ctx.stroke();
+
+    // BIG Clear Head!
+    ctx.fillStyle = "#fed7aa"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, -14.5, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Rosy cheeks
+    ctx.fillStyle = "rgba(244, 114, 182, 0.55)";
+    ctx.beginPath(); ctx.arc(-5.5, -12, 2.2, 0, Math.PI * 2); ctx.arc(5.5, -12, 2.2, 0, Math.PI * 2); ctx.fill();
+
+    // Hair & Accessories (distinct for each of the 5 riders!)
+    ctx.fillStyle = crew.hair;
+    ctx.beginPath(); ctx.arc(0, -18, 9.8, Math.PI * 1.02, Math.PI * 1.98); ctx.closePath(); ctx.fill();
+
+    if (crew.acc === "cap") {
+      ctx.fillStyle = "#16a34a"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(0, -19, 10, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillRect(0, -20.5, 13, 3); ctx.strokeRect(0, -20.5, 13, 3);
+    } else if (crew.acc === "bow") {
+      ctx.fillStyle = "#f43f5e"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(-7, -23, 3.8, 0, Math.PI * 2); ctx.arc(-1, -24, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (crew.acc === "beanie") {
+      ctx.fillStyle = "#2563eb"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(0, -19.5, 10, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(0, -30, 3, 0, Math.PI * 2); ctx.fill();
+    } else if (crew.acc === "band") {
+      ctx.fillStyle = "#facc15"; ctx.fillRect(-9.5, -21, 19, 3);
+    }
+
+    // Expressive Face!
+    if (crew.acc === "goggles" && !isChute) {
+      // Cool Pilot Sunglasses!
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.roundRect(-7.5, -17.5, 7, 4.5, 1.5); ctx.roundRect(1, -17.5, 7, 4.5, 1.5); ctx.fill();
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(-6, -16.8, 2.5, 1.6); ctx.fillRect(2.5, -16.8, 2.5, 1.6);
+    } else if (isChute) {
+      // Wide-eyed surprised face while parachuting!
+      ctx.fillStyle = "#fff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(-3.5, -15, 2.8, 0, Math.PI * 2); ctx.arc(3.8, -15, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(-3.5, -15, 1.2, 0, Math.PI * 2); ctx.arc(3.8, -15, 1.2, 0, Math.PI * 2); ctx.fill();
+    } else {
+      // Happy shining eyes facing right along the coaster!
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(-2.5, -15.2, 1.8, 0, Math.PI * 2); ctx.arc(4.2, -15.2, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillRect(-3.2, -16.2, 0.9, 0.9); ctx.fillRect(3.5, -16.2, 0.9, 0.9);
+    }
+
+    // Mouth
+    if (isChute) {
+      ctx.fillStyle = "#e11d48"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(0.5, -9.5, 2.8, 3.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (isCheer) {
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath(); ctx.arc(1.2, -10.5, 4.2, 0, Math.PI); ctx.fill();
+    } else {
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(1.2, -11.5, 3.2, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+    }
+  }
+
+  function drawRedForceTrain(now) {
+    const trainFrontX = cw * 0.72;
+    // 3 sleek articulated Ferrari-red cars following the exact track curvature!
+    // Car 2 (Rear: seats 3, 4), Car 1 (Mid: seats 1, 2), Car 0 (Front Nose: seat 0)
+    const cars = [
+      { cxOff: -109, len: 56, nose: false, seats: [{ idx: 4, dx: -15 }, { idx: 3, dx: 15 }] },
+      { cxOff: -48,  len: 56, nose: false, seats: [{ idx: 2, dx: -15 }, { idx: 1, dx: 15 }] },
+      { cxOff: 10,   len: 52, nose: true,  seats: [{ idx: 0, dx: -8 }] }
+    ];
+
+    cars.forEach(car => {
+      const sx = trainFrontX + car.cxOff;
+      const wx = worldDist + sx;
+      const sy = trackY(wx);
+      const ang = trackAngle(wx);
+
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(ang);
+
+      // Turbo Booster Flame behind rear car!
+      if (!car.nose && car.cxOff < -90 && turboFlame > 0.05) {
+        const flLen = 20 + turboFlame * 36 + Math.sin(now * 0.05) * 8;
+        const fg = ctx.createLinearGradient(-car.len / 2, -10, -car.len / 2 - flLen, -10);
+        fg.addColorStop(0, "rgba(255, 255, 220, 0.98)");
+        fg.addColorStop(0.4, "rgba(250, 204, 21, 0.9)");
+        fg.addColorStop(1, "rgba(239, 68, 68, 0)");
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(-car.len / 2, -16);
+        ctx.lineTo(-car.len / 2 - flLen, -10);
+        ctx.lineTo(-car.len / 2, -4);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Draw Seat Backs behind riders
+      car.seats.forEach(s => {
+        ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(s.dx - 11, -30, 7, 18, 3); ctx.fill(); ctx.stroke();
+      });
+
+      // Draw Visible Riders seated in this car!
+      car.seats.forEach(s => {
+        if (s.idx < ridersRemaining) {
+          ctx.save();
+          ctx.translate(s.dx, -20);
+          drawClearRider(RIDER_CREW[s.idx], cheerTimer > 0 ? "cheer" : "seated", now);
+          ctx.restore();
+        }
+      });
+
+      // Sleek Metallic Ferrari-Red Open-Top Chassis (low side-wall so riders remain HUGE & clearly visible!)
+      const cg = ctx.createLinearGradient(0, -18, 0, -2);
+      cg.addColorStop(0, "#ef4444");
+      cg.addColorStop(0.45, "#dc2626");
+      cg.addColorStop(1, "#7f1d1d");
+      ctx.fillStyle = cg;
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2;
+
+      if (car.nose) {
+        // Aerodynamic Ferrari F1-style front nose cone!
+        ctx.beginPath();
+        ctx.moveTo(-car.len / 2, -16);
+        ctx.lineTo(6, -16);
+        ctx.quadraticCurveTo(car.len / 2 + 8, -12, car.len / 2 + 12, -4);
+        ctx.lineTo(car.len / 2 + 6, -1);
+        ctx.lineTo(-car.len / 2, -1);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Front Windscreen
+        ctx.fillStyle = "rgba(186, 230, 253, 0.72)";
+        ctx.beginPath(); ctx.moveTo(4, -16); ctx.lineTo(13, -24); ctx.lineTo(18, -14); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Ferrari Yellow Shield Emblem!
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(6, -12, 7, 7);
+      } else {
+        ctx.beginPath();
+        ctx.roundRect(-car.len / 2, -16, car.len, 15, 5);
+        ctx.fill(); ctx.stroke();
+      }
+
+      // Racing Gold Stripe & Specular Highlight
+      ctx.fillStyle = "#fde047";
+      ctx.fillRect(-car.len / 2 + 3, -9, car.len - 6, 2.5);
+
+      // Steel Bogie Wheels gripping the track
+      [-car.len * 0.3, car.len * 0.3].forEach(wxOff => {
+        ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(wxOff, 0, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+
+      ctx.restore();
+    });
+  }
+
+  function drawParachutist(p, now) {
+    const sway = Math.sin(now * 0.0045 + p.swayPhase) * (0.22 * p.chuteOpen);
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(sway);
+
+    // Draw Big Realistic 3D-Shaded Parachute Canopy once inflated!
+    if (p.chuteOpen > 0.05) {
+      const sc = p.chuteOpen;
+      const canopyY = -52 * sc;
+      const radX = 30 * sc;
+      const radY = 21 * sc;
+
+      // Suspension Lines (6 crisp cords from canopy rim down to rider's harness!)
+      ctx.strokeStyle = "rgba(248, 250, 252, 0.9)";
+      ctx.lineWidth = 1.4;
+      [-0.92, -0.58, -0.22, 0.22, 0.58, 0.92].forEach(f => {
+        ctx.beginPath();
+        ctx.moveTo(f * radX, canopyY);
+        ctx.lineTo(f * 6, -4);
+        ctx.stroke();
+      });
+
+      // Canopy Shadow Underbelly
+      ctx.fillStyle = "rgba(15, 23, 42, 0.32)";
+      ctx.beginPath();
+      ctx.ellipse(0, canopyY, radX, 4.5 * sc, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Main Striped Canopy Dome (5 curved panels!)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, canopyY, radX, Math.PI, 0);
+      ctx.quadraticCurveTo(radX * 0.5, canopyY - 4 * sc, 0, canopyY - 2 * sc);
+      ctx.quadraticCurveTo(-radX * 0.5, canopyY - 4 * sc, -radX, canopyY);
+      ctx.closePath();
+      ctx.clip();
+
+      // Fill base color
+      ctx.fillStyle = p.crew.chute1;
+      ctx.fillRect(-radX - 2, canopyY - radX - 2, radX * 2 + 4, radX + 8);
+      // Alternating white/gold curved center & side gores
+      ctx.fillStyle = p.crew.chute2;
+      ctx.beginPath(); ctx.ellipse(0, canopyY, radX * 0.36, radX, 0, Math.PI, 0); ctx.fill();
+      // Top sunlit highlight gradient for realistic 3D parachute volume
+      const pg = ctx.createRadialGradient(-radX * 0.3, canopyY - radX * 0.65, 2, 0, canopyY - radX * 0.3, radX * 1.1);
+      pg.addColorStop(0, "rgba(255, 255, 255, 0.45)");
+      pg.addColorStop(0.6, "rgba(255, 255, 255, 0)");
+      pg.addColorStop(1, "rgba(15, 23, 42, 0.25)");
+      ctx.fillStyle = pg;
+      ctx.fillRect(-radX - 2, canopyY - radX - 2, radX * 2 + 4, radX + 8);
+      ctx.restore();
+
+      // Crisp Canopy Outline
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, canopyY, radX, Math.PI, 0);
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    // Draw Clearly Visible Rider dangling under the parachute (scaled 1.12x so they stand out!)
+    ctx.save();
+    ctx.scale(1.12, 1.12);
+    drawClearRider(p.crew, "chute", now);
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  let lastFrame = performance.now();
+  function renderCoaster(now) {
+    requestAnimationFrame(renderCoaster);
+    if (!document.getElementById("gameScreen").classList.contains("active")) {
+      lastFrame = now;
+      return;
+    }
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+
+    // Smooth speed & world motion
+    kmh += (targetKmh - kmh) * Math.min(1, dt * 4);
+    worldDist += (kmh * 2.15) * dt;
+    updateAmb(kmh);
+    document.getElementById("speedPill").textContent = `⚡ ${Math.round(kmh)} km/h`;
+
+    if (cheerTimer > 0) cheerTimer = Math.max(0, cheerTimer - dt);
+    if (turboFlame > 0) turboFlame = Math.max(0, turboFlame - dt * 1.1);
+
+    // 1. Draw Realistic Sky, Clouds, Snow Mountains, Ocean, Theme Park & Forest Hills
+    drawRealisticSkyAndMountains(now);
+
+    // 2. Draw Realistic Steel Red Force Track & Lattice Towers
+    drawRealisticTrack();
+
+    // 3. Draw Close-up Red Force Train & Clear Visible Riders
+    drawRedForceTrain(now);
+
+    // 4. Update & Draw Parachuting Riders (drawn IN FRONT so they are 100% clearly visible!)
+    for (let i = parachutists.length - 1; i >= 0; i--) {
+      const p = parachutists[i];
+      p.t += dt;
+      if (p.t < 0.24) {
+        // Eject upward cleanly out of coaster seat
+        p.vy += 460 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+      } else {
+        // Parachute inflates & slows descent dramatically into a gentle swaying float!
+        p.chuteOpen = Math.min(1, p.chuteOpen + dt * 5.2);
+        p.vy += (36 - p.vy) * Math.min(1, dt * 5.5); // Gentle terminal velocity (36 px/s) so kids enjoy watching!
+        p.vx *= Math.pow(0.25, dt);
+        p.x += (p.vx + Math.sin(now * 0.004 + p.swayPhase) * 22) * dt;
+        p.y += p.vy * dt;
+      }
+      // Keep rider nicely inside horizontal bounds so they don't fly off the left edge too quickly
+      if (p.x < 34) p.x = 34;
+      drawParachutist(p, now);
+      if (p.y > ch + 95) parachutists.splice(i, 1);
+    }
+
+    // 5. High-Speed Wind Streaks & Brake Sparks
+    if (kmh > 150 && Math.random() < (kmh - 130) / 220) {
+      windStreaks.push({ x: cw + 10, y: 15 + Math.random() * (ch - 30), len: 24 + Math.random() * 44, life: 0.45 });
+    }
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+    ctx.lineWidth = 1.6;
+    for (let i = windStreaks.length - 1; i >= 0; i--) {
+      const w = windStreaks[i];
+      w.life -= dt; w.x -= (kmh * 4.5) * dt;
+      ctx.globalAlpha = Math.max(0, w.life * 1.4);
+      ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(w.x + w.len, w.y); ctx.stroke();
+      if (w.life <= 0 || w.x + w.len < 0) windStreaks.splice(i, 1);
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.life -= dt; s.vy += 320 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      ctx.globalAlpha = Math.max(0, s.life);
+      ctx.fillStyle = s.col;
+      ctx.beginPath(); ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2); ctx.fill();
+      if (s.life <= 0) sparks.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(renderCoaster);
+
+  /* ================= GAMEPLAY LOGIC ================= */
+  let selectedCourse = "basic";
+  let deck = [];
+  let qi = 0;
+  let score = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let okCnt = 0;
+  let wrongs = [];
+  let locked = false;
+  let curQ = null;
+
+  // Build 36-verb reference table once
+  (function buildDict() {
+    const body = document.getElementById("dictBody");
+    DATA.forEach((d, i) => {
+      const row = document.createElement("div");
+      row.className = "dict-row";
+      row.innerHTML = `<div><b>${i + 1}. ${d.b} → <span style="color:#dc2626;">${d.p}</span></b> (${d.k})<div style="font-size:11px;color:#64748b;margin-top:2px;">💡 ${d.t}</div></div>`;
+      const btn = document.createElement("button");
+      btn.className = "d-play";
+      btn.textContent = "🔊";
+      btn.onclick = () => speakEn(d.b + ", " + d.p);
+      row.appendChild(btn);
+      body.appendChild(row);
+    });
+  })();
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (id !== "gameScreen") {
+      stopAmb();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+  }
+
+  function showShout(text, isBad) {
+    const el = document.getElementById("stageShout");
+    el.textContent = text;
+    el.classList.toggle("bad", !!isBad);
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 950);
+  }
+
+  function startRide(courseKey, customList) {
+    selectedCourse = courseKey;
+    if (customList && customList.length) {
+      deck = shuffle(customList);
+    } else if (courseKey === "all") {
+      deck = shuffle(DATA);
+    } else {
+      deck = shuffle(DATA.filter(x => x.c === courseKey));
+    }
+
+    qi = 0; score = 0; combo = 0; maxCombo = 0; okCnt = 0; wrongs = []; locked = false;
+    ridersRemaining = 5;
+    kmh = 110; targetKmh = 110;
+    cheerTimer = 0; turboFlame = 0;
+    parachutists = []; sparks = []; windStreaks = [];
+
+    showScreen("gameScreen");
+    resizeCoaster();
+    startAmb();
+    updateHud();
+    renderQuestion();
+  }
+
+  function updateHud() {
+    document.getElementById("hudScore").textContent = `${score.toLocaleString()} PT`;
+    const rd = document.getElementById("hudRiders");
+    rd.classList.remove("warn", "danger");
+    if (ridersRemaining >= 4) {
+      rd.textContent = `🧑‍🤝‍🧑 ${ridersRemaining}/5 탑승`;
+    } else if (ridersRemaining >= 2) {
+      rd.textContent = `🪂 ${ridersRemaining}/5 남음`;
+      rd.classList.add("warn");
+    } else if (ridersRemaining === 1) {
+      rd.textContent = `🚨 1/5 마지막!`;
+      rd.classList.add("danger");
+    } else {
+      rd.textContent = `🪂 전원 탈출!`;
+      rd.classList.add("danger");
+    }
+
+    const cp = document.getElementById("comboPill");
+    if (combo >= 2) {
+      cp.textContent = combo >= 3 ? `🔥 ${combo}연속 TURBO!` : `⚡ ${combo}연속`;
+      cp.classList.add("show");
+    } else {
+      cp.classList.remove("show");
+    }
+  }
+
+  function renderQuestion() {
+    document.getElementById("expBox").classList.remove("show");
+    if (qi >= deck.length || ridersRemaining <= 0) {
+      showResult();
+      return;
+    }
+
+    curQ = deck[qi];
+    locked = false;
+    updateHud();
+
+    document.getElementById("vcNum").textContent = `${qi + 1} / ${deck.length}`;
+    document.getElementById("vcBase").textContent = curQ.b;
+    document.getElementById("vcKor").textContent = curQ.k;
+
+    const ch = document.getElementById("choices");
+    ch.innerHTML = "";
+    shuffle([curQ.p, ...curQ.w]).forEach(opt => {
+      const b = document.createElement("button");
+      b.className = "cbtn";
+      b.textContent = opt;
+      b.addEventListener("click", () => onAnswer(b, opt));
+      ch.appendChild(b);
+    });
+  }
+
+  function onAnswer(btn, opt) {
+    if (locked) return;
+    locked = true;
+    initAC();
+    if (!ambOn && sfxOn) startAmb();
+
+    const ok = opt === curQ.p;
+    document.querySelectorAll("#choices .cbtn").forEach(x => x.disabled = true);
+    btn.classList.add(ok ? "ok" : "ng");
+    if (!ok) {
+      document.querySelectorAll("#choices .cbtn").forEach(x => {
+        if (x.textContent === curQ.p) x.classList.add("ok");
+      });
+    }
+
+    if (ok) {
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+      okCnt++;
+      const pt = 100 + Math.min(150, (combo - 1) * 25);
+      score += pt;
+      targetKmh = Math.min(300, targetKmh + 32);
+      cheerTimer = 1.4;
+      turboFlame = 1.2;
+      playTurboBoostSfx(combo);
+      showShout(combo >= 3 ? `🔥 MAX TURBO! +${pt}` : `🎢 BOOST UP! +${pt}`, false);
+      updateHud();
+
+      document.getElementById("expHead").textContent = combo >= 3 ? `🔥 ${combo}연속 최고 속도 질주! (+${pt} PT)` : `🎢 정답! 전원 안전 가속! (+${pt} PT)`;
+      document.getElementById("expHead").style.color = "#15803d";
+      document.getElementById("expPair").textContent = `${curQ.b} → ${curQ.p}`;
+      document.getElementById("expTip").textContent = "💡 " + curQ.t;
+      document.getElementById("btnNext").textContent = (qi + 1 >= deck.length) ? "🏆 완주 결과 보기 ▶" : "다음 질주 ▶";
+
+      setTimeout(() => {
+        document.getElementById("expBox").classList.add("show");
+        speakEn(`${curQ.b}, ${curQ.p}`);
+      }, 320);
+    } else {
+      combo = 0;
+      if (!wrongs.includes(curQ)) wrongs.push(curQ);
+      targetKmh = Math.max(85, targetKmh - 55);
+      const ejectIdx = Math.max(0, ridersRemaining - 1);
+      ridersRemaining = Math.max(0, ridersRemaining - 1);
+
+      playParachuteEjectSfx();
+      ejectRiderWithParachute(ejectIdx);
+      const app = document.getElementById("app");
+      app.classList.remove("brake-shake"); void app.offsetWidth; app.classList.add("brake-shake");
+      showShout(ridersRemaining === 0 ? "🪂 ALL PARACHUTED!!" : "🪂 PARACHUTE EJECT!!", true);
+      updateHud();
+
+      document.getElementById("expHead").textContent = ridersRemaining === 0
+        ? "🪂 마지막 탑승자까지 낙하산 비상 탈출!"
+        : `🪂 앗! 탑승자 1명 낙하산 탈출! (남은 탑승자 ${ridersRemaining}명)`;
+      document.getElementById("expHead").style.color = "#dc2626";
+      document.getElementById("expPair").textContent = `${curQ.b} → ${curQ.p}`;
+      document.getElementById("expTip").textContent = "💡 " + curQ.t;
+      document.getElementById("btnNext").textContent = (ridersRemaining <= 0 || qi + 1 >= deck.length) ? "📊 결과 확인하기 ▶" : "남은 탑승자와 계속 질주 ▶";
+
+      // Delay slightly so students watch the parachute open above before explanation covers bottom quiz area!
+      setTimeout(() => {
+        document.getElementById("expBox").classList.add("show");
+        speakEn(`${curQ.b}, ${curQ.p}`);
+      }, 520);
+    }
+  }
+
+  function showResult() {
+    stopAmb();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+    const answered = Math.max(1, qi);
+    const acc = Math.round((okCnt / answered) * 100);
+
+    if (ridersRemaining === 5 && wrongs.length === 0) {
+      document.getElementById("resEmoji").textContent = "👑";
+      document.getElementById("resTitle").textContent = "PERFECT! 5명 전원 무사 완주!";
+      document.getElementById("resSub").textContent = "단 한 명도 낙하산을 타지 않고 최고 속도로 완주했어요!";
+    } else if (ridersRemaining > 0) {
+      document.getElementById("resEmoji").textContent = "🎢";
+      document.getElementById("resTitle").textContent = `RED FORCE 완주! (${ridersRemaining}/5명 도착)`;
+      document.getElementById("resSub").textContent = "끝까지 달렸어요! 낙하산 탄 동사만 다시 탑승해 볼까요?";
+    } else {
+      document.getElementById("resEmoji").textContent = "🪂";
+      document.getElementById("resTitle").textContent = "전원 낙하산 탈출!";
+      document.getElementById("resSub").textContent = "하늘에서 안전하게 착지했어요! 틀린 동사를 복습하고 다시 탑승해요!";
+    }
+
+    document.getElementById("rScore").textContent = `${score.toLocaleString()} PT`;
+    document.getElementById("rAcc").textContent = `${okCnt}/${answered} (${acc}%)`;
+    document.getElementById("rRiders").textContent = `${ridersRemaining} / 5명`;
+
+    const wb = document.getElementById("wrongBox");
+    const rwBtn = document.getElementById("btnRetryWrong");
+    if (wrongs.length === 0) {
+      wb.innerHTML = "<div style=\"text-align:center;padding:28px 10px;color:#4ade80;font-size:15px;font-weight:900;\">✨ 낙하산 탈출 0명! 불규칙 과거동사 완벽 정복!</div>";
+      rwBtn.style.display = "none";
+    } else {
+      wb.innerHTML = `<div style="color:#fda4af;font-weight:900;font-size:13px;margin-bottom:7px;">🪂 낙하산 탈출 동사 복습 (${wrongs.length}개)</div>` +
+        wrongs.map(d => `<div class="w-item"><div><b>${d.b} → ${d.p}</b> (${d.k})</div><div style="color:#cbd5e1;font-size:11.5px;margin-top:2px;">💡 ${d.t}</div></div>`).join("");
+      rwBtn.style.display = "block";
+    }
+    showScreen("resultScreen");
+  }
+
+  /* ================= EVENTS ================= */
+  document.getElementById("courseGrid").addEventListener("click", (e) => {
+    const b = e.target.closest(".cbtn-start"); if (!b) return;
+    document.querySelectorAll(".cbtn-start").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel"); selectedCourse = b.dataset.c;
+  });
+
+  document.getElementById("btnStart").addEventListener("click", () => startRide(selectedCourse, null));
+  document.getElementById("btnRetrySame").addEventListener("click", () => startRide(selectedCourse, null));
+  document.getElementById("btnRetryWrong").addEventListener("click", () => startRide(selectedCourse, wrongs));
+  document.getElementById("btnHome").addEventListener("click", () => showScreen("startScreen"));
+  document.getElementById("btnResHome").addEventListener("click", () => showScreen("startScreen"));
+
+  document.getElementById("btnVerbSpeak").addEventListener("click", () => { if (curQ) speakEn(curQ.b); });
+  document.getElementById("btnExpSpeak").addEventListener("click", () => { if (curQ) speakEn(`${curQ.b}, ${curQ.p}`); });
+  document.getElementById("btnNext").addEventListener("click", () => {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    qi++;
+    renderQuestion();
+  });
+
+  document.getElementById("btnSfx").addEventListener("click", () => {
+    sfxOn = !sfxOn;
+    const b = document.getElementById("btnSfx");
+    b.textContent = sfxOn ? "🔊 사운드" : "🔇 음소거";
+    b.classList.toggle("off", !sfxOn);
+    if (sfxOn) startAmb(); else stopAmb();
+  });
+
+  document.getElementById("btnOpenDict").addEventListener("click", () => document.getElementById("dictModal").classList.add("open"));
+  document.getElementById("btnDictIn").addEventListener("click", () => document.getElementById("dictModal").classList.add("open"));
+  document.getElementById("btnCloseDict").addEventListener("click", () => {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    document.getElementById("dictModal").classList.remove("open");
+  });
 })();
 </script>
 </body>
