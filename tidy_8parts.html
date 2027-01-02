@@ -287,7 +287,7 @@
   /* Animated Messy-to-Sparkling Room Canvas */
   .room-stage {
     position: relative;
-    flex: 0 0 clamp(128px, 24dvh, 174px);
+    flex: 0 0 clamp(148px, 27dvh, 198px);
     width: 100%;
     overflow: hidden;
     border-bottom: 3px solid #0284c7;
@@ -1091,16 +1091,16 @@
     window.speechSynthesis.speak(u);
   }
 
-  /* ================= REAL-TIME MESSY-TO-SPARKLING ROOM CANVAS ================= */
+  /* ================= REAL-TIME MESSY-TO-SPARKLING ROOM CANVAS (BIGGER ITEMS · BIGGER ROBO · GROWING DUST GOBLIN) ================= */
   const cv = document.getElementById("roomCanvas");
   const ctx = cv.getContext("2d");
-  let cw = 400, ch = 155, dpr = 1;
+  let cw = 400, ch = 180, dpr = 1;
 
   function resizeRoom() {
     const r = cv.parentElement.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cw = Math.max(200, r.width);
-    ch = Math.max(115, r.height);
+    ch = Math.max(130, r.height);
     cv.width = Math.floor(cw * dpr);
     cv.height = Math.floor(ch * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1124,38 +1124,46 @@
 
   let cleanRatio = 0;
   let smoothClean = 0;
-  let roboX = 60, roboDir = 1, roboBoost = 0;
+  let roboX = 80, roboDir = 1, roboBoost = 0;
+  let goblinLevel = 0;     // grows BIGGER every time an answer is wrong!
+  let smoothGoblin = 0;
+  let goblinAngry = 0;
   let sparkles = [];
   let flyingBoxes = [];
   let angryDust = [];
 
   function triggerCleanBurst(ok, fever) {
     if (ok) {
-      roboBoost = fever ? 1.2 : 0.75;
+      roboBoost = fever ? 1.25 : 0.8;
+      // Right answer shrinks the dust goblin slightly as the room gets cleaner
+      goblinLevel = Math.max(0, goblinLevel - 0.55);
       flyingBoxes.push({
         x: cw * 0.5, y: ch * 0.95,
-        tx: cw * 0.14, ty: ch * 0.48,
+        tx: cw * 0.16, ty: ch * 0.44,
         t: 0,
         col: fever ? "#fde047" : "#38bdf8"
       });
       const cols = fever ? ["#fde047", "#38bdf8", "#4ade80", "#f472b6", "#fff"] : ["#fde047", "#38bdf8", "#fff"];
-      for (let i = 0; i < (fever ? 32 : 20); i++) {
+      for (let i = 0; i < (fever ? 34 : 22); i++) {
         const a = Math.random() * Math.PI * 2;
-        const sp = 40 + Math.random() * 110;
+        const sp = 45 + Math.random() * 120;
         sparkles.push({
           x: roboX, y: ch * 0.76,
-          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 35,
-          life: 0.85, sz: 2.5 + Math.random() * 3.5, col: cols[i % cols.length]
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 38,
+          life: 0.9, sz: 3.5 + Math.random() * 4.5, col: cols[i % cols.length]
         });
       }
     } else {
-      for (let i = 0; i < 14; i++) {
+      // Wrong answer makes the dust goblin grow MUCH BIGGER!
+      goblinLevel = Math.min(5, goblinLevel + 1.15);
+      goblinAngry = 1.1;
+      for (let i = 0; i < 18; i++) {
         const a = Math.random() * Math.PI * 2;
-        const sp = 35 + Math.random() * 85;
+        const sp = 40 + Math.random() * 95;
         angryDust.push({
-          x: cw * 0.5, y: ch * 0.72,
-          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 25,
-          life: 0.95, sz: 5 + Math.random() * 6
+          x: cw * 0.5, y: ch * 0.62,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 28,
+          life: 1.0, sz: 6 + Math.random() * 8
         });
       }
     }
@@ -1172,122 +1180,150 @@
     roomLast = now;
 
     smoothClean += (cleanRatio - smoothClean) * Math.min(1, dt * 4.5);
+    smoothGoblin += (goblinLevel - smoothGoblin) * Math.min(1, dt * 5.0);
     if (roboBoost > 0) roboBoost = Math.max(0, roboBoost - dt);
+    if (goblinAngry > 0) goblinAngry = Math.max(0, goblinAngry - dt * 1.4);
 
-    const floorY = ch * 0.72;
+    const floorY = ch * 0.70;
 
+    // 1. Bright Wall (gets visibly sparkling sunny yellow as room gets clean!)
     const wallGrad = ctx.createLinearGradient(0, 0, 0, floorY);
-    wallGrad.addColorStop(0, smoothClean > 0.65 ? "#fef9c3" : "#e2e8f0");
-    wallGrad.addColorStop(1, smoothClean > 0.65 ? "#fffbeb" : "#f1f5f9");
+    wallGrad.addColorStop(0, smoothClean > 0.55 ? "#fef08a" : "#cbd5e1");
+    wallGrad.addColorStop(1, smoothClean > 0.55 ? "#fffbeb" : "#e2e8f0");
     ctx.fillStyle = wallGrad;
     ctx.fillRect(0, 0, cw, floorY);
 
-    ctx.fillStyle = smoothClean > 0.65 ? "rgba(250, 204, 21, 0.14)" : "rgba(148, 163, 184, 0.12)";
+    ctx.fillStyle = smoothClean > 0.55 ? "rgba(250, 204, 21, 0.18)" : "rgba(100, 116, 139, 0.12)";
     for (let x = 0; x < cw; x += 28) ctx.fillRect(x, 0, 12, floorY);
 
+    // 2. Warm Wooden Floor
     ctx.fillStyle = "#d97706";
     ctx.fillRect(0, floorY, cw, ch - floorY);
-    ctx.fillStyle = "#f59e0b";
+    ctx.fillStyle = smoothClean > 0.55 ? "#fbbf24" : "#f59e0b";
     ctx.fillRect(0, floorY + 3, cw, ch - floorY);
-    ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2;
+    ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.moveTo(0, floorY); ctx.lineTo(cw, floorY); ctx.stroke();
 
-    ctx.fillStyle = "#38bdf8"; ctx.strokeStyle = "#0369a1"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.ellipse(cw * 0.52, floorY + (ch - floorY) * 0.52, cw * 0.28, (ch - floorY) * 0.34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // 3. BIGGER Rug (center)
+    ctx.fillStyle = smoothClean > 0.55 ? "#38bdf8" : "#64748b";
+    ctx.strokeStyle = smoothClean > 0.55 ? "#0369a1" : "#334155";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cw * 0.50, floorY + (ch - floorY) * 0.55, cw * 0.34, (ch - floorY) * 0.38, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    const wx = cw * 0.42, wy = 24, ww = cw * 0.24, wh = floorY - 38;
-    ctx.fillStyle = smoothClean > 0.5 ? "#38bdf8" : "#94a3b8";
-    ctx.strokeStyle = "#78350f"; ctx.lineWidth = 3;
+    // 4. BIGGER Window (center-back)
+    const wx = cw * 0.36, wy = 14, ww = cw * 0.28, wh = floorY - 26;
+    ctx.fillStyle = smoothClean > 0.4 ? "#38bdf8" : "#64748b";
+    ctx.strokeStyle = "#78350f"; ctx.lineWidth = 4;
     ctx.fillRect(wx, wy, ww, wh); ctx.strokeRect(wx, wy, ww, wh);
-    if (smoothClean > 0.35) {
+    if (smoothClean > 0.25) {
       ctx.fillStyle = "#fde047";
-      ctx.beginPath(); ctx.arc(wx + ww * 0.72, wy + wh * 0.3, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(wx + ww * 0.72, wy + wh * 0.30, 12, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh);
     ctx.moveTo(wx, wy + wh / 2); ctx.lineTo(wx + ww, wy + wh / 2);
     ctx.stroke();
 
-    const sx = 12, sy = 30, sw = Math.min(76, cw * 0.21), sh = floorY - 30;
-    ctx.fillStyle = "#b45309"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    // 5. BIGGER Bookshelf (left) — neatly fills with big colorful books as you answer correctly!
+    const sx = 10, sy = 16, sw = Math.min(108, cw * 0.28), sh = floorY - 16;
+    ctx.fillStyle = "#b45309"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.4;
     ctx.fillRect(sx, sy, sw, sh); ctx.strokeRect(sx, sy, sw, sh);
     ctx.fillStyle = "#78350f";
-    ctx.fillRect(sx + 4, sy + 4, sw - 8, sh - 8);
+    ctx.fillRect(sx + 5, sy + 5, sw - 10, sh - 10);
     const shelves = 3;
     const bookColors = ["#3b82f6","#ef4444","#22c55e","#facc15","#a855f7","#06b6d4","#ec4899","#f97316"];
     const filledBooks = Math.round(smoothClean * 15);
     let bCount = 0;
     for (let r = 0; r < shelves; r++) {
-      const rowY = sy + 4 + ((sh - 8) / shelves) * (r + 1);
+      const rowY = sy + 5 + ((sh - 10) / shelves) * (r + 1);
       ctx.fillStyle = "#d97706";
-      ctx.fillRect(sx + 3, rowY - 3, sw - 6, 4);
+      ctx.fillRect(sx + 4, rowY - 4, sw - 8, 5);
       for (let c = 0; c < 5; c++) {
         if (bCount < filledBooks) {
-          const bw = (sw - 14) / 5;
+          const bw = (sw - 16) / 5;
           ctx.fillStyle = bookColors[(r * 5 + c) % bookColors.length];
-          ctx.fillRect(sx + 6 + c * bw, rowY - 17, bw - 2, 14);
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.2;
+          ctx.fillRect(sx + 7 + c * bw, rowY - 25, bw - 2, 21);
+          ctx.strokeRect(sx + 7 + c * bw, rowY - 25, bw - 2, 21);
         }
         bCount++;
       }
     }
 
-    const dx = cw - Math.min(96, cw * 0.26), dy = floorY - 32, dw = Math.min(84, cw * 0.23);
-    ctx.fillStyle = "#fde68a"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-    ctx.fillRect(dx, dy, dw, 8); ctx.strokeRect(dx, dy, dw, 8);
-    ctx.fillRect(dx + 4, dy + 8, 6, 24); ctx.strokeRect(dx + 4, dy + 8, 6, 24);
-    ctx.fillRect(dx + dw - 10, dy + 8, 6, 24); ctx.strokeRect(dx + dw - 10, dy + 8, 6, 24);
+    // 6. BIGGER Study Desk + Green Lamp (right)
+    const dw = Math.min(114, cw * 0.30);
+    const dx = cw - dw - 10;
+    const dy = floorY - 44;
+    ctx.fillStyle = "#fde68a"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.4;
+    ctx.fillRect(dx, dy, dw, 11); ctx.strokeRect(dx, dy, dw, 11);
+    ctx.fillRect(dx + 6, dy + 11, 8, 33); ctx.strokeRect(dx + 6, dy + 11, 8, 33);
+    ctx.fillRect(dx + dw - 14, dy + 11, 8, 33); ctx.strokeRect(dx + dw - 14, dy + 11, 8, 33);
+    // Bigger Lamp
     ctx.fillStyle = "#22c55e";
-    ctx.beginPath(); ctx.moveTo(dx + dw - 24, dy - 16); ctx.lineTo(dx + dw - 8, dy - 16); ctx.lineTo(dx + dw - 4, dy - 6); ctx.lineTo(dx + dw - 28, dy - 6); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#0f172a"; ctx.fillRect(dx + dw - 18, dy - 6, 4, 6);
+    ctx.beginPath();
+    ctx.moveTo(dx + dw - 34, dy - 26); ctx.lineTo(dx + dw - 10, dy - 26);
+    ctx.lineTo(dx + dw - 4, dy - 10); ctx.lineTo(dx + dw - 40, dy - 10);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#0f172a"; ctx.fillRect(dx + dw - 25, dy - 10, 6, 10);
 
-    if (smoothClean < 0.75) {
+    // 7. Cobweb in top corner when messy
+    if (smoothClean < 0.72) {
       ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - smoothClean / 0.75) * 0.65;
-      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+      ctx.globalAlpha = Math.max(0, 1 - smoothClean / 0.72) * 0.75;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(cw, 0); ctx.lineTo(cw - 40, 20);
-      ctx.moveTo(cw, 0); ctx.lineTo(cw - 24, 38);
-      ctx.arc(cw, 0, 26, Math.PI * 0.5, Math.PI);
+      ctx.moveTo(cw, 0); ctx.lineTo(cw - 52, 26);
+      ctx.moveTo(cw, 0); ctx.lineTo(cw - 32, 48);
+      ctx.arc(cw, 0, 34, Math.PI * 0.5, Math.PI);
       ctx.stroke();
       ctx.restore();
     }
 
+    // 8. BIGGER Mess items on the floor (clear visual reward as they disappear!)
     MESS_ITEMS.forEach(item => {
       if (smoothClean >= item.th) return;
       const mx = cw * item.rx;
       const my = ch * item.ry;
       ctx.save();
       ctx.translate(mx, my);
+      ctx.scale(1.38, 1.38);
       if (item.type === "dust") {
         ctx.fillStyle = item.col;
-        ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.arc(-5, 2, 5, 0, Math.PI * 2); ctx.arc(5, 2, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.arc(-5.5, 2, 5.5, 0, Math.PI * 2); ctx.arc(5.5, 2, 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-2.5, -1, 2.2, 0, Math.PI * 2); ctx.arc(2.5, -1, 2.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#0f172a"; ctx.fillRect(-3, -1.5, 1.5, 1.5); ctx.fillRect(2, -1.5, 1.5, 1.5);
       } else if (item.type === "paper") {
         ctx.fillStyle = item.col; ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(-6, -3); ctx.lineTo(2, -7); ctx.lineTo(7, 1); ctx.lineTo(-1, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-7, -3.5); ctx.lineTo(2, -8); ctx.lineTo(8, 1.5); ctx.lineTo(-1, 6.5); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (item.type === "sock") {
         ctx.fillStyle = item.col; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.roundRect(-7, -4, 10, 6, 3); ctx.roundRect(-1, -1, 9, 5, 2.5); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-8, -4.5, 11, 6.5, 3); ctx.roundRect(-1, -1, 10, 5.5, 2.5); ctx.fill(); ctx.stroke();
       } else {
         ctx.fillStyle = item.col; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4;
-        ctx.rotate(-0.2); ctx.fillRect(-9, -4, 18, 8); ctx.strokeRect(-9, -4, 18, 8);
+        ctx.rotate(-0.2); ctx.fillRect(-10, -4.5, 20, 9); ctx.strokeRect(-10, -4.5, 20, 9);
       }
       ctx.restore();
     });
 
-    const roboSpd = 58 + roboBoost * 155;
-    roboX += roboDir * roboSpd * dt;
-    if (roboX > cw - 34) { roboX = cw - 34; roboDir = -1; }
-    if (roboX < 34) { roboX = 34; roboDir = 1; }
-    drawRoboCat(roboX, floorY + (ch - floorY) * 0.45, roboDir, roboBoost > 0, now);
+    // 9. GIANT GROWING DUST GOBLIN (gets HUGE on wrong answers!)
+    if (smoothGoblin > 0.08) {
+      drawDustGoblin(cw * 0.50, floorY + 6, smoothGoblin, goblinAngry > 0, now);
+    }
 
-    if (smoothClean > 0.65 && Math.random() < 0.08) {
+    // 10. MUCH BIGGER Cat Robot Vacuum sweeping the floor!
+    const roboSpd = 68 + roboBoost * 165;
+    roboX += roboDir * roboSpd * dt;
+    if (roboX > cw - 52) { roboX = cw - 52; roboDir = -1; }
+    if (roboX < 52) { roboX = 52; roboDir = 1; }
+    drawRoboCat(roboX, floorY + (ch - floorY) * 0.48, roboDir, roboBoost > 0, now);
+
+    // 11. Sparkles when room gets clean
+    if (smoothClean > 0.55 && Math.random() < 0.14) {
       sparkles.push({
         x: 20 + Math.random() * (cw - 40),
-        y: 25 + Math.random() * (ch - 45),
-        vx: 0, vy: -14, life: 0.75, sz: 3, col: "#fde047"
+        y: 22 + Math.random() * (ch - 42),
+        vx: 0, vy: -16, life: 0.8, sz: 4, col: "#fde047"
       });
     }
 
@@ -1297,8 +1333,8 @@
       const u = Math.min(1, fb.t);
       const bx = fb.x + (fb.tx - fb.x) * u;
       const by = fb.y + (fb.ty - fb.y) * u - Math.sin(u * Math.PI) * 58;
-      ctx.fillStyle = fb.col; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-      ctx.fillRect(bx - 8, by - 8, 16, 16); ctx.strokeRect(bx - 8, by - 8, 16, 16);
+      ctx.fillStyle = fb.col; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+      ctx.fillRect(bx - 10, by - 10, 20, 20); ctx.strokeRect(bx - 10, by - 10, 20, 20);
       if (fb.t >= 1) flyingBoxes.splice(i, 1);
     }
 
@@ -1314,19 +1350,60 @@
       const ad = angryDust[i];
       ad.life -= dt; ad.x += ad.vx * dt; ad.y += ad.vy * dt;
       ctx.globalAlpha = Math.max(0, ad.life * 0.85);
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = "#475569";
       ctx.beginPath(); ctx.arc(ad.x, ad.y, ad.sz, 0, Math.PI * 2); ctx.fill();
       if (ad.life <= 0) angryDust.splice(i, 1);
     }
     ctx.globalAlpha = 1;
   }
 
+  function drawDustGoblin(x, y, lvl, angry, t) {
+    const scale = 0.85 + lvl * 0.42; // grows REALLY big on wrong answers!
+    const bounce = angry ? Math.sin(t * 0.04) * 5 : Math.sin(t * 0.008) * 3;
+    ctx.save();
+    ctx.translate(x, y - 22 * scale + bounce);
+    ctx.scale(scale, scale);
+
+    // Shadow
+    ctx.fillStyle = "rgba(15, 23, 42, 0.35)";
+    ctx.beginPath(); ctx.ellipse(0, 22, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Fluffy dark-gray dust goblin body
+    ctx.fillStyle = angry ? "#334155" : "#475569";
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 17, 0, Math.PI * 2);
+    ctx.arc(-13, 6, 10, 0, Math.PI * 2);
+    ctx.arc(13, 6, 10, 0, Math.PI * 2);
+    ctx.arc(-10, -10, 8, 0, Math.PI * 2);
+    ctx.arc(10, -10, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Little goblin horns
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath(); ctx.moveTo(-10, -14); ctx.lineTo(-16, -26); ctx.lineTo(-4, -18); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(10, -14); ctx.lineTo(16, -26); ctx.lineTo(4, -18); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Glowing mischievous eyes
+    ctx.fillStyle = angry ? "#ef4444" : "#fde047";
+    ctx.beginPath(); ctx.arc(-6, -2, 4.2, 0, Math.PI * 2); ctx.arc(6, -2, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath(); ctx.arc(-5.5, -2, 1.8, 0, Math.PI * 2); ctx.arc(6.5, -2, 1.8, 0, Math.PI * 2); ctx.fill();
+
+    // Grumpy / grinning mouth
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath(); ctx.arc(0, 6, 6.5, 0, Math.PI); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(-4, 6, 2.5, 3); ctx.fillRect(1.5, 6, 2.5, 3);
+    ctx.restore();
+  }
+
   function drawRoboCat(x, y, dir, fever, t) {
     ctx.save();
-    ctx.translate(x, y + Math.sin(t * 0.015) * 1.5);
-    ctx.scale(dir, 1);
-    if (fever) { ctx.shadowColor = "#fde047"; ctx.shadowBlur = 12; }
-    ctx.fillStyle = fever ? "#facc15" : "#38bdf8"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+    ctx.translate(x, y + Math.sin(t * 0.015) * 2);
+    ctx.scale(dir * 1.95, 1.95); // MUCH BIGGER Robot Vacuum!
+    if (fever) { ctx.shadowColor = "#fde047"; ctx.shadowBlur = 14; }
+    ctx.fillStyle = fever ? "#facc15" : "#38bdf8"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-10, -8); ctx.lineTo(-7, -16); ctx.lineTo(-2, -9); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(10, -8); ctx.lineTo(7, -16); ctx.lineTo(2, -9); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = fever ? "#f59e0b" : "#0284c7";
